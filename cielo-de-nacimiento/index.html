@@ -1,0 +1,980 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cielo de Nacimiento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Karla:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column under a living night sky; readings stack as plates, the voyage is a portolan chart */
+:root{
+  --night:#060918; --deep:#101838; --plate:#131c44; --line:#2c3a72; --dusk:#e7a55f;
+  --star:#f1e6c4; --gold:#d9b46a; --nile:#6fb3b8; --mist:#a9acc9; --violet:#b48ad9;
+  --f-display:"Cinzel","Trajan Pro",Georgia,serif;
+  --f-body:"Karla","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--star);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{padding-top:28px;display:flex;flex-direction:column;gap:6px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--nile)}
+.langs{display:flex;gap:4px}
+.langs button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;padding:5px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--mist);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--gold);color:var(--night);border-color:var(--gold)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,8vw,46px);line-height:1.1;margin:4px 0;text-wrap:balance}
+.lede{color:var(--mist);max-width:62ch;margin:0}
+form{display:flex;flex-direction:column;gap:12px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:4px}
+legend{font-size:13px;color:var(--mist);padding:0;margin-bottom:4px}
+.trio{display:grid;grid-template-columns:.8fr 1.6fr 1fr;gap:6px}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.duo span{color:var(--mist);font-weight:700}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:26px!important}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+#detail{position:fixed;inset:0;z-index:20;background:var(--night);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dwrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;display:flex;flex-direction:column;gap:18px}
+.dhead{position:sticky;top:0;z-index:2;background:var(--night);display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dhead h2{font-family:var(--f-display);font-size:20px;margin:0;color:var(--gold)}
+.scene{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.scene svg{display:block;width:100%;height:auto}
+.bobbing{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box}
+.waves{animation:wave 6s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(3px) rotate(.6deg)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@media (prefers-reduced-motion:reduce){.bobbing,.waves{animation:none}}
+.manifest{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.manifest li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.manifest .q{font-family:var(--f-display);color:var(--gold);font-size:14px;font-variant-numeric:tabular-nums}
+.manifest b{display:block}
+.manifest .o{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--nile)}
+.manifest p{margin:2px 0 0;font-size:14px;color:var(--mist)}
+.gods{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.god{background:var(--plate);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.god .fn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.god h4{font-family:var(--f-display);font-size:19px;margin:0;color:var(--gold)}
+.god .eq{font-size:13px;color:var(--nile)}
+.god p{margin:0;font-size:14.5px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mist);min-width:0}
+input,select{font:inherit;font-size:16px;padding:10px 11px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--star);width:100%}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:8px;border:0;background:var(--gold);color:var(--night);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--nile);outline-offset:2px}
+.hero{background:linear-gradient(180deg,var(--deep),transparent);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center}
+.hero svg{width:100%;height:auto;max-width:140px}
+.hero h2{font-family:var(--f-display);font-size:28px;margin:0;color:var(--gold)}
+.meta{font-size:13px;color:var(--mist);letter-spacing:.04em}
+h2.sec{font-family:var(--f-display);font-size:21px;margin:12px 0 0;color:var(--gold);letter-spacing:.03em;text-wrap:balance}
+.plates{display:flex;flex-direction:column;gap:12px}
+.plate{background:color-mix(in srgb,var(--plate) 74%,transparent);backdrop-filter:blur(2px);border-left:3px solid var(--line);padding:14px 16px;border-radius:0 10px 10px 0;min-width:0}
+.plate.moon{border-left-color:var(--star)}.plate.nile{border-left-color:var(--nile)}.plate.east{border-left-color:var(--gold)}.plate.mind{border-left-color:var(--violet)}
+.plate h3{font-family:var(--f-display);font-size:17px;margin:0 0 2px;letter-spacing:.03em}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mist)}
+.plate p{margin:6px 0 0;max-width:62ch}
+#chron p{margin:8px 0 0}
+.ancient{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ancient .an{font-family:var(--f-display);font-size:17px;color:var(--star);line-height:1.35;text-wrap:balance;margin-top:2px}
+#chron p b{color:var(--gold);font-weight:700}
+.moonrow{display:flex;gap:14px;align-items:center}
+.moonrow canvas{flex:none;width:56px;height:56px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--deep);color:var(--mist);cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.echo{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.echo li{display:grid;grid-template-columns:92px 1fr;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.echo .yr{font-family:var(--f-display);color:var(--gold);font-variant-numeric:tabular-nums;font-size:15px}
+.echo .role{color:var(--violet);font-size:14px;margin-top:2px}
+.minerals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.minerals span{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--deep);border:1px solid var(--line);color:var(--star)}
+.voyage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--deep)}
+#chart{display:block;width:100%;height:320px}
+.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line)}
+.hud div{background:var(--deep);padding:10px 12px;min-width:0}
+.hud b{display:block;font-size:15px;font-variant-numeric:tabular-nums;color:var(--star)}
+.station{padding:14px 16px;border-top:1px solid var(--line)}
+.station h3{font-family:var(--f-display);font-size:17px;margin:0;color:var(--nile)}
+.station p{margin:4px 0 0}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mission{background:linear-gradient(135deg,color-mix(in srgb,var(--nile) 22%,var(--plate)),var(--plate));border-radius:12px;padding:16px}
+.mission h3{font-family:var(--f-display);margin:0;font-size:18px}
+.mission p{margin:6px 0 0;max-width:62ch}
+.note{font-size:13px;color:var(--mist);border-top:1px solid var(--line);padding-top:14px;max-width:62ch;margin:0}
+footer{font-family:var(--f-display);font-size:13px;letter-spacing:.12em;color:var(--gold);text-align:center;padding-top:6px}
+@media (max-width:460px){.hero{grid-template-columns:1fr}.hero svg{max-width:110px}.echo li{grid-template-columns:1fr;gap:2px}#chart{height:260px}}
+#warp{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(circle at 50% 50%,rgba(6,9,24,.35),rgba(6,9,24,0) 60%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+#warp.on{opacity:1;pointer-events:auto}
+main{transition:opacity .6s ease}
+body.warping main{opacity:0}
+#warp .wk{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--nile)}
+#warp .wy{font-family:var(--f-display);font-size:clamp(44px,14vw,88px);color:var(--star);font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(217,180,106,.55);line-height:1}
+#warp .ws{font-family:var(--f-display);font-size:18px;color:var(--gold);min-height:1.4em}
+#warp .wl{width:min(260px,70vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+#warp .wl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--nile),var(--gold))}
+#music{position:fixed;z-index:15;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:24px;border:1px solid var(--gold);background:rgba(6,9,24,.82);color:var(--gold);font:inherit;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
+#music svg{width:18px;height:18px}
+#music .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+#music .bars i{width:3px;background:var(--gold);height:4px;border-radius:1px}
+#music[aria-pressed="true"] .bars i{animation:eq 1.1s ease-in-out infinite}
+#music[aria-pressed="true"] .bars i:nth-child(2){animation-delay:.25s}#music[aria-pressed="true"] .bars i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){#music .bars i{animation:none!important}}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="warp" aria-live="polite" hidden><div class="wk" id="wK"></div><div class="wy" id="wY"></div><div class="ws" id="wS"></div><div class="wl"><i id="wL"></i></div></div>
+<button id="music" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicL"></span></button>
+<main>
+  <header>
+    <div class="topbar">
+      <div class="eyebrow" data-i="brand"></div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button>
+      </div>
+    </div>
+    <h1 data-i="title"></h1>
+    <p class="lede" data-i="lede"></p>
+  </header>
+
+  <form id="f">
+    <label for="nm"><span data-i="lName"></span><input id="nm" type="text" maxlength="40" autocomplete="given-name"></label>
+    <fieldset><legend data-i="lDate"></legend>
+      <div class="trio">
+        <select id="dd" aria-label="Día"></select>
+        <select id="mm" aria-label="Mes"></select>
+        <select id="yy" aria-label="Año"></select>
+      </div>
+    </fieldset>
+    <div class="frow">
+      <fieldset><legend data-i="lTime"></legend>
+        <div class="duo"><select id="hh" aria-label="Hora"></select><span>:</span><select id="mi" aria-label="Minutos"></select></div>
+      </fieldset>
+      <label for="pl"><span data-i="lPlace"></span><select id="pl"></select></label>
+    </div>
+    <button class="btn" type="submit" data-i="go"></button>
+  </form>
+
+  <section class="hero" aria-live="polite">
+    <svg id="const" viewBox="0 0 100 100" role="img"></svg>
+    <div><div class="meta" id="dateTxt"></div><h2 id="sign"></h2><div class="meta" id="signMeta"></div>
+      <div class="ancient" id="ancBox" hidden><div class="k" data-i="kAnc"></div><div class="an" id="anc"></div></div></div>
+  </section>
+
+  <div class="plates">
+    <article class="plate"><div class="k" data-i="kSun"></div><h3 id="t1"></h3><p id="p1"></p></article>
+    <article class="plate moon"><div class="k" data-i="kMoon"></div>
+      <div class="moonrow"><canvas id="mc" width="112" height="112"></canvas><div><h3 id="t2"></h3><p id="p2" style="margin:2px 0 0"></p></div></div></article>
+    <article class="plate"><div class="k" data-i="kAsc"></div><h3 id="tA"></h3><p id="pA"></p></article>
+    <article class="plate nile"><div class="k" data-i="kNile"></div><h3 id="t3"></h3><p id="p3"></p></article>
+    <article class="plate east"><div class="k" data-i="kEast"></div><h3 id="t4"></h3><p id="p4"></p></article>
+    <article class="plate mind"><div class="k" data-i="kMind"></div><p id="p5"></p></article>
+    <article class="plate east"><div class="k" data-i="kChron"></div><div id="chron"></div></article>
+  </div>
+
+  <h2 class="sec" data-i="h3000"></h2>
+  <div class="plates">
+    <article class="plate nile"><div class="k" data-i="kSky3000"></div><p id="p6"></p></article>
+    <article class="plate east"><div class="k" data-i="kBible"></div><p id="p7"></p></article>
+  </div>
+
+  <h2 class="sec" data-i="hEcho"></h2>
+  <div class="plate">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="cn" data-i="tabCn"></button>
+      <button type="button" role="tab" data-t="pr" data-i="tabPr"></button>
+      <button type="button" role="tab" data-t="so" data-i="tabSo"></button>
+    </div>
+    <p id="lensIntro"></p>
+    <ul class="echo" id="echo"></ul>
+  </div>
+
+  <section id="landSec" hidden>
+    <h2 class="sec" data-i="hLand"></h2>
+    <div class="plate nile" style="margin-top:10px"><h3 id="tL"></h3><p id="pL"></p>
+      <div class="k" style="margin-top:10px" data-i="kMin"></div><div class="minerals" id="mins"></div></div>
+  </section>
+
+  <h2 class="sec" data-i="hVoy"></h2>
+  <div class="voyage">
+    <canvas id="chart" aria-label="Voyage"></canvas>
+    <div class="hud">
+      <div><span class="k" data-i="hudNm"></span><b id="hNm">0</b></div>
+      <div><span class="k" data-i="hudStar"></span><b id="hStar"></b></div>
+      <div><span class="k" data-i="hudTide"></span><b id="hTide"></b></div>
+    </div>
+    <div class="station" aria-live="polite"><div class="k" data-i="hudSt"></div><h3 id="stN"></h3><p id="stP"></p></div>
+    <div class="vbar"><span class="meta" id="tideTxt"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" type="button" id="sail" data-i="sail"></button><button class="btn" type="button" id="openDet" data-i="detBtn"></button></div></div>
+  </div>
+  <div class="mission"><div class="k" data-i="kMission"></div><h3 id="mT"></h3><p id="mP"></p></div>
+
+  <p class="note" data-i="note"></p>
+  <div id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detT">
+    <div class="dwrap">
+      <div class="dhead"><h2 id="detT" data-i="detTitle"></h2><button class="btn ghost" type="button" id="closeDet" data-i="close"></button></div>
+      <div class="scene"><svg viewBox="0 0 360 230" role="img" aria-label="Egyptian boat on the Nile at dawn">
+<defs>
+<linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a38"/><stop offset=".55" stop-color="#4a3f7a"/><stop offset="1" stop-color="#e7a55f"/></linearGradient>
+<linearGradient id="gwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8794"/><stop offset="1" stop-color="#173a46"/></linearGradient>
+</defs>
+<rect width="360" height="170" fill="url(#gsky)"/>
+<path d="M14 168 Q180 -42 346 168" fill="none" stroke="#2f3d8a" stroke-width="15" stroke-linecap="round"/>
+<g fill="#f1e6c4"><circle cx="78" cy="72" r="1.6"/><circle cx="129" cy="50" r="1.3"/><circle cx="180" cy="43" r="1.8"/><circle cx="231" cy="50" r="1.3"/><circle cx="282" cy="72" r="1.6"/><circle cx="104" cy="60" r="1"/><circle cx="256" cy="60" r="1"/></g>
+<circle cx="340" cy="150" r="10" fill="#2f3d8a"/><circle cx="337" cy="147" r="1.8" fill="#f1e6c4"/><path d="M332 154 q4 3 8 0" stroke="#f1e6c4" stroke-width="1.2" fill="none"/>
+<text x="180" y="30" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="10" fill="#f1e6c4" letter-spacing="2">NUT</text>
+<g transform="translate(68 112)"><path d="M0-9 L2-2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2-2Z" fill="#f1e6c4"/><text y="-13" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8" fill="#f1e6c4" letter-spacing="1.5">SOPDET</text></g>
+<g transform="translate(292 156)"><g stroke="#f2c14e" stroke-width="2" stroke-linecap="round"><line x1="0" y1="-26" x2="0" y2="-32"/><line x1="18" y1="-18" x2="23" y2="-23"/><line x1="-18" y1="-18" x2="-23" y2="-23"/><line x1="26" y1="0" x2="32" y2="0"/><line x1="-26" y1="0" x2="-32" y2="0"/></g>
+<circle r="20" fill="#f2c14e"/><path d="M-9 -2 Q0 -9 9 -2 Q0 5 -9 -2Z" fill="#fff6dc"/><circle cy="-2" r="3" fill="#2e3768"/><path d="M-3 4 L-5 12" stroke="#2e3768" stroke-width="1.6"/><text y="-36" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="9" fill="#151a38" letter-spacing="2">RA</text></g>
+<path d="M0 162 L360 160 L360 172 L0 172Z" fill="#c7955a"/>
+<path d="M196 162 L216 140 L236 162Z" fill="#e0b070"/><path d="M216 140 L236 162 L226 162Z" fill="#b8854c"/>
+<path d="M240 162 L252 149 L264 162Z" fill="#e0b070"/>
+<g transform="translate(30 162)"><path d="M0 0 Q2 -14 0 -26" stroke="#7a5532" stroke-width="2.5" fill="none"/><path d="M0 -26 q-12 -2 -16 6 M0 -26 q12 -2 16 6 M0 -26 q-6 -8 -14 -6 M0 -26 q6 -8 14 -6" stroke="#4d8a5a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<rect y="170" width="360" height="60" fill="url(#gwat)"/>
+<g class="waves" stroke="rgba(241,230,196,.35)" stroke-width="1.3" fill="none">
+<path d="M0 186 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+<path d="M-20 208 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+<g transform="translate(250 196)"><circle cx="-6" cy="-2" r="3" fill="#4f6b3a"/><circle cx="6" cy="-2" r="3" fill="#4f6b3a"/><circle cx="-6" cy="-3" r="1.2" fill="#f2c14e"/><circle cx="6" cy="-3" r="1.2" fill="#f2c14e"/></g>
+<g transform="translate(316 204)"><ellipse rx="18" ry="11" fill="#8d7fa6"/><circle cx="-10" cy="-10" r="4" fill="#8d7fa6"/><circle cx="10" cy="-10" r="4" fill="#8d7fa6"/><circle cx="-6" cy="-4" r="2.4" fill="#fff"/><circle cx="6" cy="-4" r="2.4" fill="#fff"/><circle cx="-6" cy="-4" r="1.1" fill="#151a38"/><circle cx="6" cy="-4" r="1.1" fill="#151a38"/><ellipse cx="-4" cy="4" rx="1.4" ry="1" fill="#5a4d72"/><ellipse cx="4" cy="4" rx="1.4" ry="1" fill="#5a4d72"/>
+<text y="-18" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8" fill="#f1e6c4" letter-spacing="1.5">TAWERET</text></g>
+<g transform="translate(58 182) scale(1.2)"><g class="bobbing">
+<line x1="-2" y1="-2" x2="-16" y2="26" stroke="#7a5532" stroke-width="2.4"/>
+<line x1="44" y1="-2" x2="32" y2="24" stroke="#7a5532" stroke-width="2"/><line x1="74" y1="-2" x2="62" y2="24" stroke="#7a5532" stroke-width="2"/>
+<path d="M-8 -26 Q-6 -2 4 6 Q64 24 124 6 Q134 0 140 -14 Q130 -6 120 -4 L6 -4 Q-2 -10 -8 -26Z" fill="#c89b55" stroke="#8a6a3a" stroke-width="1.2"/>
+<path d="M-8 -26 L-14 -36 L-8 -34 L-3 -37Z" fill="#4d8a5a"/>
+<path d="M8 4 Q64 16 120 2" stroke="#8a6a3a" stroke-width="1" fill="none"/>
+<line x1="62" y1="-4" x2="62" y2="-86" stroke="#7a5532" stroke-width="2.4"/>
+<line x1="40" y1="-82" x2="84" y2="-82" stroke="#7a5532" stroke-width="2"/><line x1="40" y1="-36" x2="84" y2="-36" stroke="#7a5532" stroke-width="2"/>
+<rect x="42" y="-81" width="40" height="44" fill="#f1e6c4"/>
+<path d="M52 -60 Q62 -68 72 -60 Q62 -54 52 -60Z" fill="none" stroke="#2e3768" stroke-width="1.6"/><circle cx="62" cy="-60" r="2.6" fill="#2e3768"/><path d="M51 -66 Q62 -72 73 -66" stroke="#2e3768" stroke-width="1.6" fill="none"/><path d="M60 -55 L57 -46 M65 -55 Q70 -47 74 -50" stroke="#2e3768" stroke-width="1.4" fill="none"/>
+<g fill="#d9c08a" stroke="#8a6a3a" stroke-width=".8"><rect x="14" y="-16" width="14" height="12" rx="4"/><rect x="24" y="-18" width="14" height="14" rx="4"/><rect x="88" y="-14" width="12" height="10" rx="4"/></g>
+<g fill="#8a6a3a"><circle cx="21" cy="-18" r=".9"/><circle cx="31" cy="-20" r=".9"/><circle cx="94" cy="-16" r=".9"/></g>
+<g fill="#b5653c" stroke="#7a3f22" stroke-width=".8"><path d="M102 -4 q-5 -6 -2 -14 q1 -3 0 -5 h5 q-1 2 0 5 q3 8 -2 14Z"/><path d="M110 -4 q-5 -6 -2 -14 q1 -3 0 -5 h5 q-1 2 0 5 q3 8 -2 14Z"/></g>
+<g transform="translate(0 -4)"><rect x="-6" y="-12" width="10" height="12" rx="2" fill="#f1e6c4"/><circle cx="-1" cy="-17" r="5.5" fill="#b9784a"/><path d="M-7 -19 Q-1 -27 5 -19 L6 -11 L-8 -11Z" fill="#2e3768"/><path d="M-6 -17 h10 M-6 -14 h11" stroke="#d9b46a" stroke-width="1"/><circle cx="1" cy="-17" r=".9" fill="#151a38"/></g>
+<g transform="translate(46 -4)"><rect x="-5" y="-11" width="10" height="11" rx="2" fill="#f1e6c4"/><circle cy="-16" r="5.5" fill="#a9693f"/><path d="M-6 -18 Q0 -25 6 -18 L7 -11 L-7 -11Z" fill="#d9b46a"/><path d="M-6 -16 h12 M-6 -13 h12" stroke="#2e3768" stroke-width="1"/><circle cx="2" cy="-16" r=".9" fill="#151a38"/><path d="M0 -15 q2 2 4 0" stroke="#151a38" stroke-width=".7" fill="none"/></g>
+<g transform="translate(76 -4)"><rect x="-5" y="-11" width="10" height="11" rx="2" fill="#f1e6c4"/><circle cy="-16" r="5.5" fill="#b9784a"/><path d="M-6 -18 Q0 -25 6 -18 L7 -11 L-7 -11Z" fill="#2e3768"/><path d="M-6 -16 h12 M-6 -13 h12" stroke="#d9b46a" stroke-width="1"/><circle cx="2" cy="-16" r=".9" fill="#151a38"/></g>
+<g transform="translate(128 -12)"><ellipse cx="0" cy="0" rx="5" ry="6" fill="#3a3150"/><circle cx="1" cy="-8" r="4" fill="#3a3150"/><path d="M-2 -11 L-1 -15 L1 -11Z M2 -11 L4 -15 L5 -10Z" fill="#3a3150"/><circle cx="2.5" cy="-8.5" r=".9" fill="#f2c14e"/><path d="M-5 4 q-6 -2 -5 -9" stroke="#3a3150" stroke-width="1.6" fill="none"/><circle cx="2" cy="-4" r="1.2" fill="#d9b46a"/></g>
+</g></g>
+</svg></div>
+      <p class="lede" id="detIntro" style="margin:0"></p>
+      <div class="plate east"><div class="k" data-i="aboard"></div><h3 id="detRole" style="font-family:var(--f-display);margin:2px 0 0"></h3></div>
+      <h2 class="sec" data-i="kCargo"></h2>
+      <ul class="manifest" id="manifest"></ul>
+      <h2 class="sec" data-i="kGods"></h2>
+      <div class="gods" id="gods"></div>
+      <footer data-i="foot"></footer>
+    </div>
+  </div>
+  <footer data-i="foot"></footer>
+</main>
+
+<script>
+let LANG="es";
+const tr=o=>o==null?"":(typeof o==="string"?o:(o[LANG]||o.es));
+const U={
+ brand:{es:"Ingerus Inc · Creación astral",en:"Ingerus Inc · Astral creation",fr:"Ingerus Inc · Création astrale"},
+ title:{es:"Cielo de Nacimiento",en:"Birth Sky",fr:"Ciel de naissance"},
+ lede:{es:"Pon tu fecha y, si quieres, tu hora y lugar. Mira el cielo de tu día, cómo se veía hace 5000 años, y navega desde Egipto hasta tu tierra.",en:"Enter your date and, if you like, your time and place. See the sky of your day, how it looked 5,000 years ago, and sail from Egypt to your homeland.",fr:"Entre ta date et, si tu veux, ton heure et ton lieu. Découvre le ciel de ton jour, celui d'il y a 5 000 ans, et navigue de l'Égypte jusqu'à ta terre."},
+ lDate:{es:"Fecha de nacimiento",en:"Date of birth",fr:"Date de naissance"},
+ lTime:{es:"Hora de nacimiento (opcional)",en:"Time of birth (optional)",fr:"Heure de naissance (facultatif)"},
+ lPlace:{es:"Lugar (opcional)",en:"Place (optional)",fr:"Lieu (facultatif)"},
+ none:{es:"Prefiero no decir",en:"Prefer not to say",fr:"Je préfère ne pas dire"},
+ go:{es:"Leer mi cielo",en:"Read my sky",fr:"Lire mon ciel"},
+ kSun:{es:"El Sol en tu signo",en:"The Sun in your sign",fr:"Le Soleil dans ton signe"},
+ kMoon:{es:"La Luna esa noche",en:"The Moon that night",fr:"La Lune cette nuit-là"},
+ kAsc:{es:"Tu ascendente",en:"Your rising sign",fr:"Ton ascendant"},
+ kNile:{es:"Egipto · el río y Sirio",en:"Egypt · the river and Sirius",fr:"Égypte · le fleuve et Sirius"},
+ kEast:{es:"Calendario chino",en:"Chinese calendar",fr:"Calendrier chinois"},
+ kMind:{es:"Encontrando tu identidad en el pasado",en:"Finding yourself in the past",fr:"À la recherche de ton identité passée"},
+ h3000:{es:"Hace 5000 años · 3000 a.C.",en:"5,000 years ago · 3000 BC",fr:"Il y a 5 000 ans · 3000 av. J.-C."},
+ kSky3000:{es:"Tu cielo en aquella época",en:"Your sky back then",fr:"Ton ciel à cette époque"},
+ kBible:{es:"El mundo de las Escrituras",en:"The world of the Scriptures",fr:"Le monde des Écritures"},
+ hEcho:{es:"Ecos en el tiempo",en:"Echoes in time",fr:"Échos dans le temps"},
+ tabCn:{es:"Ciclo chino",en:"Chinese cycle",fr:"Cycle chinois"},
+ tabPr:{es:"Precesión",en:"Precession",fr:"Précession"},
+ tabSo:{es:"Ciclo de Sirio",en:"Sirius cycle",fr:"Cycle de Sirius"},
+ hLand:{es:"Tu tierra",en:"Your land",fr:"Ta terre"},
+ kMin:{es:"Minerales de la zona",en:"Local minerals",fr:"Minéraux de la région"},
+ hVoy:{es:"Travesía desde Egipto",en:"Voyage from Egypt",fr:"Traversée depuis l'Égypte"},
+ hudNm:{es:"Millas náuticas",en:"Nautical miles",fr:"Milles nautiques"},
+ hudStar:{es:"Estrella guía",en:"Guide star",fr:"Étoile guide"},
+ hudTide:{es:"Marea al nacer",en:"Tide at birth",fr:"Marée à la naissance"},
+ hudSt:{es:"Escala",en:"Waypoint",fr:"Escale"},
+ sail:{es:"Zarpar de nuevo",en:"Set sail again",fr:"Reprendre la mer"},
+ kMission:{es:"Misión de las aguas",en:"Mission of the Waters",fr:"Mission des eaux"},
+ note:{es:"Esto es un espacio de entretención y búsqueda personal, no una prueba de vidas pasadas. Las fases lunares, la precesión y las estaciones son cálculos astronómicos reales (aproximados); los rasgos y ecos vienen de la tradición.",en:"This is a space for entertainment and personal exploration, not proof of past lives. Moon phases, precession and seasons are real (approximate) astronomical calculations; the traits and echoes come from tradition.",fr:"Ceci est un espace de divertissement et de quête personnelle, pas une preuve de vies antérieures. Les phases lunaires, la précession et les saisons sont de vrais calculs astronomiques (approximatifs) ; les traits et les échos viennent de la tradition."},
+ foot:{es:"Creado por Ingerus Inc · Creación astral",en:"Created by Ingerus Inc · Astral creation",fr:"Créé par Ingerus Inc · Création astrale"},
+ ruled:{es:"regido por",en:"ruled by",fr:"gouverné par"},
+ elem:{es:"Elemento",en:"Element",fr:"Élément"},
+ lit:{es:"iluminada",en:"illuminated",fr:"éclairée"},
+ ascNo:{es:"Agrega tu hora y lugar para calcularlo.",en:"Add your time and place to calculate it.",fr:"Ajoute ton heure et ton lieu pour le calculer."},
+ ascYes:{es:"El signo que subía por el horizonte este en el momento en que naciste (cálculo aproximado, sin horario de verano).",en:"The sign rising on the eastern horizon at the moment you were born (approximate, without daylight saving).",fr:"Le signe qui se levait à l'horizon est au moment de ta naissance (calcul approximatif, sans heure d'été)."},
+ approx:{es:"aprox.",en:"approx.",fr:"env."},
+ energy:{es:"Tu energía de",en:"Your energy of",fr:"Ton énergie de"},
+ open:{es:"Mar abierto",en:"Open sea",fr:"Haute mer"},
+ openP:{es:"Sin puerto elegido, el viaje sigue el sol hacia el oeste. Elige un lugar arriba para llegar a tu tierra.",en:"With no port chosen, the voyage follows the sun west. Pick a place above to reach your homeland.",fr:"Sans port choisi, le voyage suit le soleil vers l'ouest. Choisis un lieu plus haut pour rejoindre ta terre."},
+ detBtn:{es:"Mira el viaje en detalle",en:"See the voyage in detail",fr:"Voir le voyage en détail"},
+ detTitle:{es:"El viaje en detalle · 3000 a.C.",en:"The voyage in detail · 3000 BC",fr:"Le voyage en détail · 3000 av. J.-C."},
+ close:{es:"Cerrar",en:"Close",fr:"Fermer"},
+ detIntro:{es:"Amanece sobre el Nilo, hacia el año 3000 a.C., en tiempos de la primera dinastía. Sirio acaba de reaparecer en el horizonte: la crecida viene en camino. Tu barco baja el río rumbo al «Gran Verde», como los egipcios llamaban al Mediterráneo, con esta carga a bordo.",en:"Dawn over the Nile, around 3000 BC, in the time of the First Dynasty. Sirius has just reappeared on the horizon: the flood is on its way. Your boat heads downriver toward the «Great Green», as Egyptians called the Mediterranean, with this cargo on board.",fr:"L'aube se lève sur le Nil, vers 3000 av. J.-C., au temps de la première dynastie. Sirius vient de réapparaître à l'horizon : la crue arrive. Ton bateau descend le fleuve vers le « Grand Vert », comme les Égyptiens appelaient la Méditerranée, avec cette cargaison."},
+ aboard:{es:"Tu lugar a bordo",en:"Your place on board",fr:"Ta place à bord"},
+ kCargo:{es:"Manifiesto de carga",en:"Cargo manifest",fr:"Manifeste de cargaison"},
+ kGods:{es:"Los dioses de la travesía",en:"Gods of the voyage",fr:"Les dieux de la traversée"},
+ lDay:{es:"Día",en:"Day",fr:"Jour"},lMon:{es:"Mes",en:"Month",fr:"Mois"},lYear:{es:"Año",en:"Year",fr:"Année"},
+ noTime:{es:"No sé",en:"Unknown",fr:"Je ne sais pas"},
+ lName:{es:"Tu nombre, o cómo te gustaría que te llamen",en:"Your name, or what you'd like to be called",fr:"Ton prénom, ou comment tu aimerais qu'on t'appelle"},
+ nmPh:{es:"Ej.: Sofía, Capitán Nilo…",en:"E.g. Sophie, Captain Nile…",fr:"Ex. : Sophie, Capitaine Nil…"},
+ skyOf:{es:"El cielo de",en:"The sky of",fr:"Le ciel de"},
+ welcome:{es:"Te damos la bienvenida a tu cielo",en:"Welcome to your sky",fr:"Bienvenue dans ton ciel"},
+ kAnc:{es:"Tu nombre en la Antigüedad",en:"Your name in Antiquity",fr:"Ton nom dans l'Antiquité"},
+ kChron:{es:"Crónica sarcástica de viaje",en:"A sarcastic travel chronicle",fr:"Chronique sarcastique de voyage"},
+ music:{es:"Música",en:"Music",fr:"Musique"},
+ warpK:{es:"Traspaso de tiempo personalizado",en:"Personal time passage",fr:"Passage du temps personnalisé"},
+ warp1:{es:"Viajando al año 3000 a.C.…",en:"Travelling to 3000 BC…",fr:"Voyage vers 3000 av. J.-C.…"},
+ warp2:{es:"Regresando a tu cielo…",en:"Returning to your sky…",fr:"Retour vers ton ciel…"},
+ star:{es:"Thuban (3000 a.C.) · hoy Polaris",en:"Thuban (3000 BC) · today Polaris",fr:"Thuban (3000 av. J.-C.) · aujourd'hui Polaris"}
+};
+const MON={es:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],en:["January","February","March","April","May","June","July","August","September","October","November","December"],fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]};
+const ELN={fire:{es:"Fuego",en:"Fire",fr:"Feu"},earth:{es:"Tierra",en:"Earth",fr:"Terre"},air:{es:"Aire",en:"Air",fr:"Air"},water:{es:"Agua",en:"Water",fr:"Eau"}};
+const SIGNS=[
+ {n:{es:"Aries",en:"Aries",fr:"Bélier"},e:"fire",r:{es:"Marte",en:"Mars",fr:"Mars"},L:[[[12,62],[40,44],[62,40],[84,48]]],t:{es:"El iniciador",en:"The initiator",fr:"L'initiateur"},p:{es:"Impulso puro: empieza cosas y vive mejor con un reto delante.",en:"Pure drive: starts things and thrives with a challenge ahead.",fr:"Élan pur : lance des projets et s'épanouit face à un défi."},m:{es:"En una vida pasada fuiste quien gritó «¡vamos!» antes de saber adónde. Probablemente empujaste el primer barco al Nilo sin revisar si tenía remos.",en:"In a past life you were the one who shouted «let's go!» before knowing where. You probably pushed the first boat into the Nile without checking for oars.",fr:"Dans une vie antérieure, tu criais « on y va ! » avant de savoir où. Tu as sûrement poussé la première barque sur le Nil sans vérifier les rames."}},
+ {n:{es:"Tauro",en:"Taurus",fr:"Taureau"},e:"earth",r:{es:"Venus",en:"Venus",fr:"Vénus"},L:[[[15,15],[42,48],[52,56],[60,48],[85,18]],[[52,56],[48,72],[30,86]]],t:{es:"El constructor",en:"The builder",fr:"Le bâtisseur"},p:{es:"Paciencia, sentidos y raíces: lo que se construye despacio y dura.",en:"Patience, senses and roots: what is built slowly and lasts.",fr:"Patience, sens et racines : ce qui se bâtit lentement et dure."},m:{es:"Fuiste el panadero oficial de las pirámides: los obreros cobraban en pan y cerveza, y tú siempre te quedabas con la mejor hogaza.",en:"You were the official baker of the pyramids: workers were paid in bread and beer, and you always kept the best loaf.",fr:"Tu étais le boulanger officiel des pyramides : les ouvriers étaient payés en pain et en bière, et tu gardais toujours la meilleure miche."}},
+ {n:{es:"Géminis",en:"Gemini",fr:"Gémeaux"},e:"air",r:{es:"Mercurio",en:"Mercury",fr:"Mercure"},L:[[[25,12],[28,40],[24,70],[18,90]],[[55,10],[58,38],[60,68],[70,90]],[[28,40],[58,38]]],t:{es:"El mensajero",en:"The messenger",fr:"Le messager"},p:{es:"Curiosidad doble y mil ideas a la vez: mente en movimiento.",en:"Double curiosity and a thousand ideas: a mind in motion.",fr:"Double curiosité et mille idées : un esprit en mouvement."},m:{es:"Fuiste escriba en Sumer y escribiste dos versiones de cada tablilla, por si acaso. Algunas todavía no se ponen de acuerdo.",en:"You were a scribe in Sumer and wrote two versions of every tablet, just in case. Some still disagree with each other.",fr:"Tu étais scribe à Sumer et tu écrivais deux versions de chaque tablette, au cas où. Certaines ne sont toujours pas d'accord."}},
+ {n:{es:"Cáncer",en:"Cancer",fr:"Cancer"},e:"water",r:{es:"la Luna",en:"the Moon",fr:"la Lune"},L:[[[50,12],[50,48],[30,82]],[[50,48],[78,74]],[[50,48],[44,40],[56,38],[50,48]]],t:{es:"El guardián del hogar",en:"The keeper of home",fr:"Le gardien du foyer"},p:{es:"Signo de agua gobernado por la Luna: memoria, intuición y protección de los suyos. Siente las mareas antes que nadie.",en:"A water sign ruled by the Moon: memory, intuition and care for its own. It feels the tides before anyone else.",fr:"Signe d'eau gouverné par la Lune : mémoire, intuition et protection des siens. Il sent les marées avant tout le monde."},m:{es:"Fuiste guardián del granero de José. Durante los siete años de abundancia guardaste todo… incluso lo que nadie te pidió guardar.",en:"You were keeper of Joseph's granary. During the seven years of plenty you stored everything… even what nobody asked you to keep.",fr:"Tu gardais le grenier de Joseph. Pendant les sept années d'abondance, tu as tout stocké… même ce que personne ne t'avait demandé."}},
+ {n:{es:"Leo",en:"Leo",fr:"Lion"},e:"fire",r:{es:"el Sol",en:"the Sun",fr:"le Soleil"},L:[[[80,30],[70,18],[56,20],[54,34],[62,44],[60,62],[35,66],[15,58]],[[60,62],[38,48],[35,66]]],t:{es:"El que brilla",en:"The one who shines",fr:"Celui qui brille"},p:{es:"Corazón, creatividad y presencia en el centro del escenario.",en:"Heart, creativity and presence at center stage.",fr:"Cœur, créativité et présence au centre de la scène."},m:{es:"Posaste para la Esfinge. Bueno, al menos eso le cuentas a todo el mundo.",en:"You posed for the Sphinx. Well, at least that's what you tell everyone.",fr:"Tu as posé pour le Sphinx. Enfin, c'est ce que tu racontes à tout le monde."}},
+ {n:{es:"Virgo",en:"Virgo",fr:"Vierge"},e:"earth",r:{es:"Mercurio",en:"Mercury",fr:"Mercure"},L:[[[15,20],[32,32],[48,40],[62,52],[80,80]],[[48,40],[44,62],[30,78]],[[62,52],[80,44]]],t:{es:"El que ordena",en:"The organizer",fr:"Celui qui ordonne"},p:{es:"Detalle, servicio y análisis: separar el grano de la paja.",en:"Detail, service and analysis: separating wheat from chaff.",fr:"Détail, service et analyse : séparer le bon grain de l'ivraie."},m:{es:"Revisabas que cada piedra de las pirámides quedara perfectamente alineada. Todavía te molesta una que quedó torcida.",en:"You checked that every pyramid stone was perfectly aligned. One crooked block still bothers you.",fr:"Tu vérifiais que chaque pierre des pyramides soit parfaitement alignée. Un bloc de travers te dérange encore."}},
+ {n:{es:"Libra",en:"Libra",fr:"Balance"},e:"air",r:{es:"Venus",en:"Venus",fr:"Vénus"},L:[[[50,15],[25,45],[75,45],[50,15]],[[25,45],[20,75]],[[75,45],[82,72]]],t:{es:"La balanza",en:"The scales",fr:"La balance"},p:{es:"Armonía, belleza y justicia entre dos fuerzas.",en:"Harmony, beauty and justice between two forces.",fr:"Harmonie, beauté et justice entre deux forces."},m:{es:"Fuiste juez en Babilonia y tardabas tanto en decidir que Hammurabi escribió su código para no tener que esperarte.",en:"You were a judge in Babylon and took so long to decide that Hammurabi wrote his code so he wouldn't have to wait for you.",fr:"Tu étais juge à Babylone et tu mettais tant de temps à trancher qu'Hammurabi écrivit son code pour ne plus t'attendre."}},
+ {n:{es:"Escorpio",en:"Scorpio",fr:"Scorpion"},e:"water",r:{es:"Marte y Plutón",en:"Mars and Pluto",fr:"Mars et Pluton"},L:[[[20,20],[28,32],[22,44]],[[28,32],[42,40],[50,52],[52,66],[60,80],[75,84],[84,74],[80,64]]],t:{es:"El que transforma",en:"The transformer",fr:"Celui qui transforme"},p:{es:"Intensidad, misterio y renacimiento: la profundidad del agua quieta.",en:"Intensity, mystery and rebirth: the depth of still water.",fr:"Intensité, mystère et renaissance : la profondeur de l'eau calme."},m:{es:"Guardabas los secretos de las tumbas reales. Nunca dijiste dónde estaban, y sigues sin decirlo.",en:"You kept the secrets of the royal tombs. You never said where they were, and you still won't.",fr:"Tu gardais les secrets des tombes royales. Tu n'as jamais dit où elles étaient, et tu ne le diras toujours pas."}},
+ {n:{es:"Sagitario",en:"Sagittarius",fr:"Sagittaire"},e:"fire",r:{es:"Júpiter",en:"Jupiter",fr:"Jupiter"},L:[[[20,70],[40,55],[60,50],[80,30]],[[40,55],[48,35],[66,30]],[[40,55],[50,72],[70,70]]],t:{es:"El arquero viajero",en:"The traveling archer",fr:"L'archer voyageur"},p:{es:"Búsqueda, viaje y filosofía, apuntando más allá del horizonte.",en:"Quest, travel and philosophy, aiming beyond the horizon.",fr:"Quête, voyage et philosophie, visant au-delà de l'horizon."},m:{es:"Fuiste quien preguntó «¿y qué hay más allá de las Columnas de Hércules?» justo cuando todos querían volver a casa.",en:"You were the one who asked «and what's beyond the Pillars of Hercules?» just when everyone wanted to go home.",fr:"C'est toi qui as demandé « et qu'y a-t-il après les colonnes d'Hercule ? » juste quand tout le monde voulait rentrer."}},
+ {n:{es:"Capricornio",en:"Capricorn",fr:"Capricorne"},e:"earth",r:{es:"Saturno",en:"Saturn",fr:"Saturne"},L:[[[15,30],[40,45],[70,70],[85,40],[60,30],[15,30]]],t:{es:"El que escala",en:"The climber",fr:"Le grimpeur"},p:{es:"Disciplina y tiempo: la cabra sube la montaña paso a paso.",en:"Discipline and time: the goat climbs the mountain step by step.",fr:"Discipline et temps : la chèvre gravit la montagne pas à pas."},m:{es:"Fuiste capataz de pirámides: llegabas antes del amanecer y te ibas después de que saliera Sirio.",en:"You were a pyramid foreman: you arrived before dawn and left after Sirius rose.",fr:"Tu étais contremaître des pyramides : arrivé avant l'aube, reparti après le lever de Sirius."}},
+ {n:{es:"Acuario",en:"Aquarius",fr:"Verseau"},e:"air",r:{es:"Saturno y Urano",en:"Saturn and Uranus",fr:"Saturne et Uranus"},L:[[[15,25],[35,30],[50,22],[62,35],[58,55],[70,72],[85,80]],[[58,55],[40,62],[30,80]]],t:{es:"El visionario",en:"The visionary",fr:"Le visionnaire"},p:{es:"Ideas nuevas y comunidad: el aguador vierte conocimiento para todos.",en:"New ideas and community: the water-bearer pours knowledge for all.",fr:"Idées neuves et communauté : le porteur d'eau verse le savoir pour tous."},m:{es:"Inventaste algo genial en Sumer, pero nadie lo entendió hasta cuatro mil años después.",en:"You invented something brilliant in Sumer, but nobody understood it for another four thousand years.",fr:"Tu as inventé quelque chose de génial à Sumer, mais personne ne l'a compris avant quatre mille ans."}},
+ {n:{es:"Piscis",en:"Pisces",fr:"Poissons"},e:"water",r:{es:"Júpiter y Neptuno",en:"Jupiter and Neptune",fr:"Jupiter et Neptune"},L:[[[15,20],[25,15],[30,25],[22,30],[15,20]],[[22,30],[40,55],[55,78],[70,62],[80,48],[90,50],[85,40],[80,48]]],t:{es:"El soñador",en:"The dreamer",fr:"Le rêveur"},p:{es:"Intuición y compasión: peces que nadan entre dos mundos.",en:"Intuition and compassion: fish swimming between two worlds.",fr:"Intuition et compassion : des poissons entre deux mondes."},m:{es:"Fuiste intérprete de sueños en el templo, aunque la mitad de las veces el que se dormía primero eras tú.",en:"You were a dream interpreter at the temple, though half the time you were the first to fall asleep.",fr:"Tu interprétais les songes au temple, même si la moitié du temps c'est toi qui t'endormais le premier."}}
+];
+const SIGN_START=[[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22],[1,20],[2,19]];
+function signOf(m,d){let res=9;const o=SIGN_START.map((s,i)=>({i,m:s[0],d:s[1]})).sort((a,b)=>a.m-b.m||a.d-b.d);for(const s of o)if(m>s.m||(m===s.m&&d>=s.d))res=s.i;return res}
+const SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+function moonAge(ms){const x=(ms-REF)/864e5;return((x%SYN)+SYN)%SYN}
+const MP=[
+ [1.5,{es:"Luna nueva",en:"New Moon",fr:"Nouvelle Lune"},{es:"Naciste en la Luna oscura, cuando el cielo descansa antes de un nuevo ciclo: comienzos, intuición, lo que se gesta en silencio.",en:"You were born in the dark Moon, when the sky rests before a new cycle: beginnings, intuition, what grows in silence.",fr:"Tu es né à la Lune noire, quand le ciel se repose avant un nouveau cycle : commencements, intuition, ce qui germe en silence."}],
+ [7.4,{es:"Luna creciente",en:"Waxing crescent",fr:"Premier croissant"},{es:"La Luna crecía: impulso de empezar y aprender.",en:"The Moon was growing: the urge to begin and learn.",fr:"La Lune croissait : élan de commencer et d'apprendre."}],
+ [8.4,{es:"Cuarto creciente",en:"First quarter",fr:"Premier quartier"},{es:"Media Luna creciente: decisión y acción.",en:"Half Moon growing: decision and action.",fr:"Demi-Lune croissante : décision et action."}],
+ [14.3,{es:"Gibosa creciente",en:"Waxing gibbous",fr:"Gibbeuse croissante"},{es:"Casi llena: perfeccionar y preparar.",en:"Nearly full: refining and preparing.",fr:"Presque pleine : peaufiner et préparer."}],
+ [15.8,{es:"Luna llena",en:"Full Moon",fr:"Pleine Lune"},{es:"Plenitud, emoción visible y claridad.",en:"Fullness, visible emotion and clarity.",fr:"Plénitude, émotion visible et clarté."}],
+ [22,{es:"Gibosa menguante",en:"Waning gibbous",fr:"Gibbeuse décroissante"},{es:"Compartir lo aprendido.",en:"Sharing what was learned.",fr:"Partager ce qui a été appris."}],
+ [23,{es:"Cuarto menguante",en:"Last quarter",fr:"Dernier quartier"},{es:"Soltar y revisar.",en:"Letting go and reviewing.",fr:"Lâcher prise et revoir."}],
+ [28,{es:"Menguante final",en:"Waning crescent",fr:"Dernier croissant"},{es:"La Luna sabia: cierre, sueño y visión.",en:"The wise Moon: closure, dreams and vision.",fr:"La Lune sage : clôture, rêve et vision."}],
+ [99,{es:"Luna nueva",en:"New Moon",fr:"Nouvelle Lune"},{es:"Naciste en la Luna oscura, justo antes de un nuevo ciclo: comienzos, intuición, lo que se gesta en silencio.",en:"You were born in the dark Moon, just before a new cycle: beginnings, intuition, what grows in silence.",fr:"Tu es né à la Lune noire, juste avant un nouveau cycle : commencements, intuition, ce qui germe en silence."}]
+];
+function moonInfo(a){const ill=Math.round((1-Math.cos(2*Math.PI*a/SYN))/2*100);const r=MP.find(x=>a<x[0]);return{n:r[1],p:r[2],ill}}
+function nile(m,d){
+ const doy=(Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5;
+ if(doy>=166&&doy<200)return[{es:"La espera de la crecida",en:"Awaiting the flood",fr:"L'attente de la crue"},{es:"Últimas semanas de Shemu, la estación seca, justo antes de que Sirio reapareciera al amanecer y anunciara la inundación del Nilo. Tiempo de vigilar el cielo y leer señales: el mundo de José y los sueños del Faraón sobre sequía y abundancia.",en:"The last weeks of Shemu, the dry season, just before Sirius reappeared at dawn to announce the Nile flood. A time to watch the sky and read signs: the world of Joseph and Pharaoh's dreams of drought and plenty.",fr:"Dernières semaines de Shemou, la saison sèche, juste avant que Sirius réapparaisse à l'aube pour annoncer la crue du Nil. Le temps de guetter le ciel : le monde de Joseph et des songes de Pharaon sur la sécheresse et l'abondance."}];
+ if(doy>=200&&doy<320)return[{es:"Akhet, la inundación",en:"Akhet, the inundation",fr:"Akhet, l'inondation"},{es:"Estación de la crecida, cuando el Nilo cubría los campos de tierra fértil, anunciada por Sirio.",en:"The flood season, when the Nile covered the fields with fertile soil, heralded by Sirius.",fr:"La saison de la crue, quand le Nil couvrait les champs de limon fertile, annoncée par Sirius."}];
+ if(doy>=320||doy<75)return[{es:"Peret, la siembra",en:"Peret, the sowing",fr:"Peret, les semailles"},{es:"Las aguas bajaban y se sembraba la tierra negra.",en:"The waters receded and the black earth was sown.",fr:"Les eaux baissaient et l'on semait la terre noire."}];
+ return[{es:"Shemu, la cosecha",en:"Shemu, the harvest",fr:"Shemou, la récolte"},{es:"Estación de cosecha y calor: se guardaba para los años difíciles.",en:"Harvest and heat: storing up for the hard years.",fr:"Récolte et chaleur : on stockait pour les années difficiles."}];
+}
+const ANIM=[["Rata","Rat","Rat"],["Buey","Ox","Buffle"],["Tigre","Tiger","Tigre"],["Conejo","Rabbit","Lapin"],["Dragón","Dragon","Dragon"],["Serpiente","Snake","Serpent"],["Caballo","Horse","Cheval"],["Cabra","Goat","Chèvre"],["Mono","Monkey","Singe"],["Gallo","Rooster","Coq"],["Perro","Dog","Chien"],["Cerdo","Pig","Cochon"]];
+const CEL=[["Metal","Metal","Métal"],["Metal","Metal","Métal"],["Agua","Water","Eau"],["Agua","Water","Eau"],["Madera","Wood","Bois"],["Madera","Wood","Bois"],["Fuego","Fire","Feu"],["Fuego","Fire","Feu"],["Tierra","Earth","Terre"],["Tierra","Earth","Terre"]];
+const li=()=>({es:0,en:1,fr:2})[LANG];
+function chYear(y,m,d){return(m<2||(m===2&&d<4))?y-1:y}
+function chName(y){const a=ANIM[((y-1900)%12+12)%12][li()],e=CEL[((y%10)+10)%10][li()];return LANG==="es"?`${a} de ${e}`:LANG==="en"?`${e} ${a}`:`${a} de ${e}`}
+const CHP={es:"En la tradición china, cada animal marca un carácter y el elemento le da su matiz. El ciclo completo de animal y elemento se repite cada 60 años.",en:"In Chinese tradition each animal marks a character and the element gives its shade. The full animal-and-element cycle repeats every 60 years.",fr:"Dans la tradition chinoise, chaque animal marque un caractère et l'élément lui donne sa nuance. Le cycle complet se répète tous les 60 ans."};
+// eras (astronomical years)
+const ERAS=[
+ [-3200,{es:"Neolítico tardío: primeras aldeas agrícolas y primeros registros del cielo.",en:"Late Neolithic: first farming villages and first records of the sky.",fr:"Néolithique tardif : premiers villages agricoles et premières observations du ciel."}],
+ [-2900,{es:"Nace la escritura en Sumer y Egipto se unifica bajo Narmer; el año se mide con Sirio y el Nilo.",en:"Writing is born in Sumer and Egypt unites under Narmer; the year is measured by Sirius and the Nile.",fr:"L'écriture naît à Sumer et l'Égypte s'unifie sous Narmer ; l'année se mesure avec Sirius et le Nil."}],
+ [-2600,{es:"Stonehenge toma forma y Uruk es la ciudad más grande del mundo.",en:"Stonehenge takes shape and Uruk is the largest city on Earth.",fr:"Stonehenge prend forme et Uruk est la plus grande ville du monde."}],
+ [-2400,{es:"Era de las pirámides de Giza, alineadas con los puntos cardinales.",en:"The age of the Giza pyramids, aligned to the cardinal points.",fr:"L'âge des pyramides de Gizeh, alignées sur les points cardinaux."}],
+ [-2000,{es:"Sargón funda el imperio acadio; Ur florece en Mesopotamia.",en:"Sargon founds the Akkadian empire; Ur flourishes in Mesopotamia.",fr:"Sargon fonde l'empire akkadien ; Ur prospère en Mésopotamie."}],
+ [-1600,{es:"La tradición bíblica sitúa aquí a Abraham saliendo de Ur; Hammurabi escribe su código.",en:"Biblical tradition places Abraham leaving Ur here; Hammurabi writes his code.",fr:"La tradition biblique situe ici Abraham quittant Ur ; Hammurabi rédige son code."}],
+ [-1200,{es:"Imperio Nuevo de Egipto: Hatshepsut, Akhenatón, Ramsés II; la tradición ubica el Éxodo.",en:"Egypt's New Kingdom: Hatshepsut, Akhenaten, Ramesses II; tradition places the Exodus.",fr:"Nouvel Empire égyptien : Hatchepsout, Akhenaton, Ramsès II ; la tradition situe l'Exode."}],
+ [-900,{es:"Colapso de la Edad del Bronce; la tradición ubica los reinos de David y Salomón.",en:"Bronze Age collapse; tradition places the kingdoms of David and Solomon.",fr:"Effondrement de l'âge du bronze ; la tradition situe les royaumes de David et Salomon."}],
+ [-600,{es:"Profetas de Israel; los babilonios registran el cielo noche a noche.",en:"Prophets of Israel; Babylonians record the sky night after night.",fr:"Prophètes d'Israël ; les Babyloniens notent le ciel nuit après nuit."}],
+ [-300,{es:"Exilio en Babilonia; Buda, Confucio y Pitágoras; nace el zodiaco de doce signos.",en:"Exile in Babylon; Buddha, Confucius and Pythagoras; the twelve-sign zodiac is born.",fr:"Exil à Babylone ; Bouddha, Confucius et Pythagore ; naissance du zodiaque à douze signes."}],
+ [0,{es:"Mundo helenístico: Alejandría; Hiparco descubre la precesión.",en:"Hellenistic world: Alexandria; Hipparchus discovers precession.",fr:"Monde hellénistique : Alexandrie ; Hipparque découvre la précession."}],
+ [100,{es:"Época de Jesús de Nazaret y del Imperio romano.",en:"The time of Jesus of Nazareth and the Roman Empire.",fr:"L'époque de Jésus de Nazareth et de l'Empire romain."}],
+ [500,{es:"Ptolomeo escribe el Almagesto, base de la astrología occidental por 1.400 años.",en:"Ptolemy writes the Almagest, basis of Western astrology for 1,400 years.",fr:"Ptolémée écrit l'Almageste, base de l'astrologie occidentale pendant 1 400 ans."}],
+ [1000,{es:"La astronomía florece en Bagdad; los mayas calculan los ciclos de Venus.",en:"Astronomy flourishes in Baghdad; the Maya calculate the cycles of Venus.",fr:"L'astronomie fleurit à Bagdad ; les Mayas calculent les cycles de Vénus."}],
+ [1450,{es:"Catedrales, Ruta de la Seda; incas y aztecas levantan imperios.",en:"Cathedrals and the Silk Road; Inca and Aztec empires rise.",fr:"Cathédrales et route de la soie ; essor des empires inca et aztèque."}],
+ [1600,{es:"La imprenta, los viajes a América y Potosí; Copérnico pone el Sol al centro.",en:"Printing, voyages to the Americas and Potosí; Copernicus puts the Sun at the center.",fr:"L'imprimerie, les voyages vers l'Amérique et Potosí ; Copernic place le Soleil au centre."}],
+ [1700,{es:"Galileo, Kepler y Newton cambian la forma de ver el cielo.",en:"Galileo, Kepler and Newton change how we see the sky.",fr:"Galilée, Kepler et Newton changent notre regard sur le ciel."}],
+ [1850,{es:"Ilustración, revoluciones y Revolución Industrial.",en:"Enlightenment, revolutions and the Industrial Revolution.",fr:"Lumières, révolutions et révolution industrielle."}],
+ [1e9,{es:"El mundo moderno.",en:"The modern world.",fr:"Le monde moderne."}]
+];
+const era=y=>ERAS.find(e=>y<e[0])[1];
+const ROLES={
+ water:[{es:"intérprete de sueños en los templos del Nilo",en:"dream interpreter in the temples of the Nile",fr:"interprète des songes dans les temples du Nil"},{es:"guardián de pozos y oráculos",en:"keeper of wells and oracles",fr:"gardien des puits et des oracles"},{es:"navegante o curandero",en:"navigator or healer",fr:"navigateur ou guérisseur"},{es:"marino, músico o cuidador",en:"sailor, musician or caregiver",fr:"marin, musicien ou soignant"}],
+ fire:[{es:"sacerdote del fuego o guerrero",en:"fire priest or warrior",fr:"prêtre du feu ou guerrier"},{es:"orador o general",en:"orator or general",fr:"orateur ou général"},{es:"caballero o explorador",en:"knight or explorer",fr:"chevalier ou explorateur"},{es:"líder o artista de escenario",en:"leader or stage artist",fr:"leader ou artiste de scène"}],
+ earth:[{es:"constructor de pirámides o agricultor del Nilo",en:"pyramid builder or Nile farmer",fr:"bâtisseur de pyramides ou paysan du Nil"},{es:"arquitecto o guardián de graneros",en:"architect or granary keeper",fr:"architecte ou gardien des greniers"},{es:"artesano o minero",en:"craftsman or miner",fr:"artisan ou mineur"},{es:"ingeniero o emprendedor",en:"engineer or entrepreneur",fr:"ingénieur ou entrepreneur"}],
+ air:[{es:"escriba o astrónomo de los zigurats",en:"scribe or ziggurat astronomer",fr:"scribe ou astronome des ziggourats"},{es:"filósofo o mensajero",en:"philosopher or messenger",fr:"philosophe ou messager"},{es:"trovador o traductor",en:"troubadour or translator",fr:"troubadour ou traducteur"},{es:"inventor o comunicador",en:"inventor or communicator",fr:"inventeur ou communicant"}]
+};
+const period=y=>y<-1200?0:y<500?1:y<1700?2:3;
+function fmtY(y){if(y<=0)return `${1-y} ${({es:"a.C.",en:"BC",fr:"av. J.-C."})[LANG]}`;return y<1000?`${y} ${({es:"d.C.",en:"AD",fr:"apr. J.-C."})[LANG]}`:`${y}`}
+// precession: constellation behind the Sun
+function sidSign(doy0,Y){const L=((doy0-78)*0.9856+360)%360;const ay=(Y-285)*50.29/3600;return Math.floor((((L-ay)%360)+360)%360/30)}
+// places: lat, lon, std UTC offset (1960s), route, history, minerals
+const PLACES={
+ cl:{n:{es:"Chile",en:"Chile",fr:"Chili"},c:[-33.45,-70.66],tz:-4,r:"cl",h:{es:"Hacia el 3000 a.C., la cultura Chinchorro, en la costa de Arica, ya preparaba las momias artificiales más antiguas del mundo, miles de años antes que Egipto. Eran pescadores: un pueblo del mar.",en:"Around 3000 BC, the Chinchorro culture on the Arica coast was already making the world's oldest artificial mummies, thousands of years before Egypt. They were fishers: a people of the sea.",fr:"Vers 3000 av. J.-C., la culture Chinchorro, sur la côte d'Arica, fabriquait déjà les plus anciennes momies artificielles du monde, des millénaires avant l'Égypte. Un peuple de pêcheurs, un peuple de la mer."},m:[{es:"Cobre",en:"Copper",fr:"Cuivre"},{es:"Litio (Atacama)",en:"Lithium (Atacama)",fr:"Lithium (Atacama)"},{es:"Lapislázuli",en:"Lapis lazuli",fr:"Lapis-lazuli"}]},
+ pe:{n:{es:"Perú",en:"Peru",fr:"Pérou"},c:[-12.05,-77.04],tz:-5,r:"pe",h:{es:"Caral, la ciudad más antigua de América, levantaba sus pirámides hacia el 3000 a.C., al mismo tiempo que Egipto. Vivían del algodón y del pescado del Pacífico.",en:"Caral, the oldest city in the Americas, was raising its pyramids around 3000 BC, at the same time as Egypt. It lived on cotton and Pacific fish.",fr:"Caral, la plus ancienne ville des Amériques, élevait ses pyramides vers 3000 av. J.-C., en même temps que l'Égypte. Elle vivait du coton et du poisson du Pacifique."},m:[{es:"Plata",en:"Silver",fr:"Argent"},{es:"Cobre",en:"Copper",fr:"Cuivre"},{es:"Oro",en:"Gold",fr:"Or"},{es:"Crisocola",en:"Chrysocolla",fr:"Chrysocolle"}]},
+ ar:{n:{es:"Argentina",en:"Argentina",fr:"Argentine"},c:[-34.6,-58.4],tz:-3,r:"ar",h:{es:"En la Cueva de las Manos, en Santa Cruz, generaciones de cazadores pintaron sus manos durante milenios, también hacia el 3000 a.C.",en:"In the Cave of the Hands, in Santa Cruz, generations of hunters painted their hands for millennia, including around 3000 BC.",fr:"Dans la Cueva de las Manos, à Santa Cruz, des générations de chasseurs ont peint leurs mains pendant des millénaires, y compris vers 3000 av. J.-C."},m:[{es:"Rodocrosita (piedra nacional)",en:"Rhodochrosite (national stone)",fr:"Rhodochrosite (pierre nationale)"},{es:"Litio",en:"Lithium",fr:"Lithium"},{es:"Plata",en:"Silver",fr:"Argent"}]},
+ mx:{n:{es:"México",en:"Mexico",fr:"Mexique"},c:[19.43,-99.13],tz:-6,r:"cb_mx",h:{es:"Hacia el 3000 a.C., los agricultores de Mesoamérica seguían refinando el maíz, domesticado miles de años antes: el grano que luego alimentaría a mayas y aztecas.",en:"Around 3000 BC, Mesoamerican farmers kept refining maize, domesticated thousands of years earlier: the grain that would later feed the Maya and Aztecs.",fr:"Vers 3000 av. J.-C., les agriculteurs de Mésoamérique perfectionnaient le maïs, domestiqué des millénaires plus tôt : la céréale qui nourrira les Mayas et les Aztèques."},m:[{es:"Plata",en:"Silver",fr:"Argent"},{es:"Ópalo de fuego",en:"Fire opal",fr:"Opale de feu"},{es:"Obsidiana",en:"Obsidian",fr:"Obsidienne"}]},
+ co:{n:{es:"Colombia",en:"Colombia",fr:"Colombie"},c:[4.71,-74.07],tz:-5,r:"cb_co",h:{es:"En Puerto Hormiga, en la costa del Caribe, se hacía hacia el 3000 a.C. una de las cerámicas más antiguas de América.",en:"At Puerto Hormiga, on the Caribbean coast, some of the oldest pottery in the Americas was made around 3000 BC.",fr:"À Puerto Hormiga, sur la côte caraïbe, on fabriquait vers 3000 av. J.-C. l'une des plus anciennes céramiques des Amériques."},m:[{es:"Esmeralda (Muzo)",en:"Emerald (Muzo)",fr:"Émeraude (Muzo)"},{es:"Oro",en:"Gold",fr:"Or"},{es:"Sal (Zipaquirá)",en:"Salt (Zipaquirá)",fr:"Sel (Zipaquirá)"}]},
+ br:{n:{es:"Brasil",en:"Brazil",fr:"Brésil"},c:[-22.9,-43.2],tz:-3,r:"br",h:{es:"Los pueblos de los sambaquis levantaban montículos monumentales de conchas en la costa atlántica, algunos de decenas de metros.",en:"The sambaqui peoples built monumental shell mounds along the Atlantic coast, some tens of metres high.",fr:"Les peuples des sambaquis élevaient d'immenses amas de coquillages sur la côte atlantique, certains hauts de dizaines de mètres."},m:[{es:"Amatista",en:"Amethyst",fr:"Améthyste"},{es:"Turmalina",en:"Tourmaline",fr:"Tourmaline"},{es:"Hierro",en:"Iron",fr:"Fer"}]},
+ ca:{n:{es:"Canadá",en:"Canada",fr:"Canada"},c:[45.42,-75.7],tz:-5,r:"an_ca",h:{es:"Alrededor de los Grandes Lagos, la cultura del Cobre Antiguo trabajaba cobre nativo: uno de los primeros trabajos en metal de América.",en:"Around the Great Lakes, the Old Copper culture worked native copper: some of the earliest metalwork in the Americas.",fr:"Autour des Grands Lacs, la culture du Cuivre ancien travaillait le cuivre natif : l'un des premiers travaux du métal des Amériques."},m:[{es:"Amatista (mineral de Ontario)",en:"Amethyst (Ontario's mineral)",fr:"Améthyste (minéral de l'Ontario)"},{es:"Níquel (Sudbury)",en:"Nickel (Sudbury)",fr:"Nickel (Sudbury)"},{es:"Oro",en:"Gold",fr:"Or"}]},
+ us:{n:{es:"Estados Unidos",en:"United States",fr:"États-Unis"},c:[38.9,-77.04],tz:-5,r:"an_us",h:{es:"Watson Brake, en Luisiana, es el complejo de montículos más antiguo de Norteamérica, levantado siglos antes del 3000 a.C.",en:"Watson Brake, in Louisiana, is the oldest mound complex in North America, built centuries before 3000 BC.",fr:"Watson Brake, en Louisiane, est le plus ancien ensemble de tertres d'Amérique du Nord, bâti des siècles avant 3000 av. J.-C."},m:[{es:"Turquesa",en:"Turquoise",fr:"Turquoise"},{es:"Cobre",en:"Copper",fr:"Cuivre"}]},
+ es:{n:{es:"España",en:"Spain",fr:"Espagne"},c:[40.42,-3.7],tz:1,r:"md",h:{es:"Los Millares, en Almería, fue un poblado fortificado de la Edad del Cobre, hacia el 3200 a.C.",en:"Los Millares, in Almería, was a fortified Copper Age settlement around 3200 BC.",fr:"Los Millares, en Almería, était un village fortifié de l'âge du cuivre, vers 3200 av. J.-C."},m:[{es:"Mercurio (Almadén)",en:"Mercury (Almadén)",fr:"Mercure (Almadén)"},{es:"Cobre (Río Tinto)",en:"Copper (Río Tinto)",fr:"Cuivre (Río Tinto)"}]},
+ fr:{n:{es:"Francia",en:"France",fr:"France"},c:[48.85,2.35],tz:1,r:"ea",h:{es:"Los alineamientos de Carnac, en Bretaña, miles de piedras erguidas mirando al cielo, se levantaron antes y alrededor del 3000 a.C.",en:"The Carnac alignments in Brittany, thousands of standing stones facing the sky, were raised before and around 3000 BC.",fr:"Les alignements de Carnac, en Bretagne, des milliers de pierres dressées vers le ciel, furent élevés avant et vers 3000 av. J.-C."},m:[{es:"Bauxita (de Les Baux)",en:"Bauxite (named after Les Baux)",fr:"Bauxite (des Baux-de-Provence)"},{es:"Sal marina (Guérande)",en:"Sea salt (Guérande)",fr:"Sel marin (Guérande)"}]},
+ it:{n:{es:"Italia",en:"Italy",fr:"Italie"},c:[41.9,12.5],tz:1,r:"it",h:{es:"Ötzi, el hombre de los hielos, cruzaba los Alpes hacia el 3300 a.C. con un hacha de cobre.",en:"Ötzi the Iceman crossed the Alps around 3300 BC carrying a copper axe.",fr:"Ötzi, l'homme des glaces, traversait les Alpes vers 3300 av. J.-C. avec une hache de cuivre."},m:[{es:"Mármol de Carrara",en:"Carrara marble",fr:"Marbre de Carrare"},{es:"Azufre (Sicilia)",en:"Sulfur (Sicily)",fr:"Soufre (Sicile)"}]},
+ uk:{n:{es:"Reino Unido",en:"United Kingdom",fr:"Royaume-Uni"},c:[51.5,-0.13],tz:0,r:"ea",h:{es:"Hacia el 3000 a.C. comenzaba Stonehenge, alineado con los solsticios.",en:"Around 3000 BC Stonehenge began, aligned with the solstices.",fr:"Vers 3000 av. J.-C. commençait Stonehenge, aligné sur les solstices."},m:[{es:"Estaño (Cornualles)",en:"Tin (Cornwall)",fr:"Étain (Cornouailles)"},{es:"Azabache (Whitby)",en:"Jet (Whitby)",fr:"Jais (Whitby)"}]},
+ eg:{n:{es:"Egipto",en:"Egypt",fr:"Égypte"},c:[30.04,31.24],tz:2,r:"eg",h:{es:"Hacia el 3100 a.C., Narmer unificó el Alto y el Bajo Egipto y nacieron los jeroglíficos.",en:"Around 3100 BC, Narmer unified Upper and Lower Egypt and hieroglyphs were born.",fr:"Vers 3100 av. J.-C., Narmer unifia la Haute et la Basse-Égypte et les hiéroglyphes apparurent."},m:[{es:"Turquesa del Sinaí",en:"Sinai turquoise",fr:"Turquoise du Sinaï"},{es:"Oro de Nubia",en:"Nubian gold",fr:"Or de Nubie"},{es:"Granito de Asuán",en:"Aswan granite",fr:"Granit d'Assouan"}]},
+ il:{n:{es:"Israel / Palestina",en:"Israel / Palestine",fr:"Israël / Palestine"},c:[31.77,35.21],tz:2,r:"me",h:{es:"Ciudades de la Edad del Bronce como Arad ya existían; mil años después, esta tierra sería el escenario de los relatos bíblicos.",en:"Bronze Age cities like Arad already existed; a thousand years later this land would be the setting of the biblical stories.",fr:"Des villes de l'âge du bronze comme Arad existaient déjà ; mille ans plus tard, cette terre serait le décor des récits bibliques."},m:[{es:"Cobre de Timna",en:"Timna copper",fr:"Cuivre de Timna"},{es:"Sales y betún del mar Muerto",en:"Dead Sea salts and bitumen",fr:"Sels et bitume de la mer Morte"}]},
+ iq:{n:{es:"Irak",en:"Iraq",fr:"Irak"},c:[33.3,44.4],tz:3,r:"gu",h:{es:"En Uruk se inventó la escritura cuneiforme hacia el 3200 a.C. Cerca está Ur, la ciudad de la que la Biblia dice que salió Abraham.",en:"Cuneiform writing was invented in Uruk around 3200 BC. Nearby is Ur, the city the Bible says Abraham left.",fr:"L'écriture cunéiforme fut inventée à Uruk vers 3200 av. J.-C. Tout près se trouve Ur, la ville que la Bible dit qu'Abraham quitta."},m:[{es:"Betún",en:"Bitumen",fr:"Bitume"},{es:"Lapislázuli (llegado de Afganistán)",en:"Lapis lazuli (traded from Afghanistan)",fr:"Lapis-lazuli (venu d'Afghanistan)"}]},
+ gr:{n:{es:"Grecia",en:"Greece",fr:"Grèce"},c:[37.98,23.73],tz:2,r:"gr",h:{es:"Hacia el 3000 a.C. florecía la cultura cicládica, con sus figuras de mármol de líneas puras, y en Creta despertaba la civilización minoica.",en:"Around 3000 BC the Cycladic culture flourished, with its pure-lined marble figures, and Minoan civilization was awakening on Crete.",fr:"Vers 3000 av. J.-C. fleurissait la culture cycladique, avec ses figurines de marbre aux lignes pures, et la civilisation minoenne s'éveillait en Crète."},m:[{es:"Mármol de Paros",en:"Parian marble",fr:"Marbre de Paros"},{es:"Plata de Laurión",en:"Laurion silver",fr:"Argent du Laurion"},{es:"Esmeril de Naxos",en:"Naxos emery",fr:"Émeri de Naxos"}]},
+ tr:{n:{es:"Turquía",en:"Turkey",fr:"Turquie"},c:[41.01,28.97],tz:2,r:"tr",h:{es:"Hacia el 3000 a.C. se fundaba Troya, vigilando el estrecho de los Dardanelos entre Europa y Asia.",en:"Around 3000 BC Troy was founded, watching over the Dardanelles between Europe and Asia.",fr:"Vers 3000 av. J.-C. était fondée Troie, gardienne des Dardanelles entre l'Europe et l'Asie."},m:[{es:"Espuma de mar (meerschaum)",en:"Meerschaum",fr:"Écume de mer"},{es:"Cobre (Ergani)",en:"Copper (Ergani)",fr:"Cuivre (Ergani)"},{es:"Esmeril",en:"Emery",fr:"Émeri"}]},
+ jo:{n:{es:"Jordania",en:"Jordan",fr:"Jordanie"},c:[31.95,35.93],tz:2,r:"me",h:{es:"En Faynan, al sur del mar Muerto, se fundía cobre desde antes del 3000 a.C.: una de las industrias del metal más antiguas del mundo.",en:"At Faynan, south of the Dead Sea, copper was smelted before 3000 BC: one of the oldest metal industries in the world.",fr:"À Faynan, au sud de la mer Morte, on fondait le cuivre avant 3000 av. J.-C. : l'une des plus anciennes industries du métal."},m:[{es:"Cobre (Faynan)",en:"Copper (Faynan)",fr:"Cuivre (Faynan)"},{es:"Potasa del mar Muerto",en:"Dead Sea potash",fr:"Potasse de la mer Morte"},{es:"Fosfato",en:"Phosphate",fr:"Phosphate"}]},
+ ir:{n:{es:"Irán",en:"Iran",fr:"Iran"},c:[35.69,51.39],tz:3.5,r:"ir",h:{es:"Hacia el 3100 a.C., en Susa, nacía la escritura protoelamita, y en Jiroft se tallaban vasos de clorita decorados con escenas del cielo y la naturaleza.",en:"Around 3100 BC Proto-Elamite writing was born at Susa, and at Jiroft artisans carved chlorite vessels with scenes of sky and nature.",fr:"Vers 3100 av. J.-C. naissait à Suse l'écriture proto-élamite, et à Jiroft on sculptait des vases de chlorite ornés de scènes du ciel et de la nature."},m:[{es:"Turquesa (Nishapur)",en:"Turquoise (Nishapur)",fr:"Turquoise (Nichapour)"},{es:"Cobre",en:"Copper",fr:"Cuivre"},{es:"Clorita",en:"Chlorite",fr:"Chlorite"}]},
+ cn:{n:{es:"China",en:"China",fr:"Chine"},c:[39.9,116.4],tz:8,r:"as2",h:{es:"La cultura Liangzhu (3300–2300 a.C.) tallaba jade ritual: discos bi para el cielo y tubos cong para la tierra.",en:"The Liangzhu culture (3300–2300 BC) carved ritual jade: bi discs for heaven and cong tubes for earth.",fr:"La culture Liangzhu (3300–2300 av. J.-C.) taillait le jade rituel : disques bi pour le ciel et tubes cong pour la terre."},m:[{es:"Jade",en:"Jade",fr:"Jade"},{es:"Cinabrio",en:"Cinnabar",fr:"Cinabre"}]}
+};
+const WP={
+ alx:[[31.2,29.9],{es:"Alejandría · delta del Nilo",en:"Alexandria · Nile delta",fr:"Alexandrie · delta du Nil"},{es:"Hace 5000 años los egipcios ya navegaban el Nilo en barcos de papiro y madera; el barco solar de Keops (c. 2500 a.C.) aún existe.",en:"5,000 years ago Egyptians already sailed the Nile in papyrus and wooden boats; Khufu's solar ship (c. 2500 BC) still survives.",fr:"Il y a 5 000 ans, les Égyptiens naviguaient déjà sur le Nil en bateaux de papyrus et de bois ; la barque solaire de Khéops (v. 2500 av. J.-C.) existe encore."}],
+ cai:[[30.04,31.24],{es:"El Cairo · Menfis",en:"Cairo · Memphis",fr:"Le Caire · Memphis"},{es:"Menfis fue la primera capital del Egipto unificado.",en:"Memphis was the first capital of unified Egypt.",fr:"Memphis fut la première capitale de l'Égypte unifiée."}],
+ cre:[[35.2,25.0],{es:"Creta",en:"Crete",fr:"Crète"},{es:"Los minoicos fueron la primera gran potencia marítima del Egeo.",en:"The Minoans were the first great sea power of the Aegean.",fr:"Les Minoens furent la première grande puissance maritime de l'Égée."}],
+ mal:[[35.9,14.4],{es:"Malta",en:"Malta",fr:"Malte"},{es:"Sus templos megalíticos son más antiguos que las pirámides.",en:"Its megalithic temples are older than the pyramids.",fr:"Ses temples mégalithiques sont plus anciens que les pyramides."}],
+ gib:[[36.0,-5.6],{es:"Columnas de Hércules",en:"Pillars of Hercules",fr:"Colonnes d'Hercule"},{es:"Para los antiguos, el fin del mundo conocido.",en:"For the ancients, the end of the known world.",fr:"Pour les Anciens, la fin du monde connu."}],
+ can:[[28.3,-15.6],{es:"Canarias",en:"Canary Islands",fr:"Canaries"},{es:"La corriente de Canarias y los alisios: el camino de Colón en 1492.",en:"The Canary Current and trade winds: Columbus's route in 1492.",fr:"Le courant des Canaries et les alizés : la route de Colomb en 1492."}],
+ cv:[[15.0,-23.5],{es:"Cabo Verde",en:"Cape Verde",fr:"Cap-Vert"},{es:"Escala clave de los navegantes portugueses del siglo XV.",en:"A key stop for 15th-century Portuguese navigators.",fr:"Escale clé des navigateurs portugais du XVe siècle."}],
+ rec:[[-8.0,-34.9],{es:"Recife",en:"Recife",fr:"Recife"},{es:"El punto de América más cercano a África.",en:"The point of the Americas closest to Africa.",fr:"Le point des Amériques le plus proche de l'Afrique."}],
+ rio:[[-23.3,-43.0],{es:"Río de Janeiro",en:"Rio de Janeiro",fr:"Rio de Janeiro"},{es:"Una de las bahías más bellas del Atlántico.",en:"One of the most beautiful bays of the Atlantic.",fr:"L'une des plus belles baies de l'Atlantique."}],
+ pla:[[-35.5,-55.5],{es:"Río de la Plata",en:"Río de la Plata",fr:"Río de la Plata"},{es:"El 'río de la plata', nombrado por el metal que soñaban los navegantes.",en:"The 'river of silver', named for the metal sailors dreamed of.",fr:"Le « fleuve d'argent », nommé d'après le métal dont rêvaient les marins."}],
+ hor:[[-56.0,-67.3],{es:"Cabo de Hornos",en:"Cape Horn",fr:"Cap Horn"},{es:"El cabo más temido por los veleros, donde se juntan Atlántico y Pacífico.",en:"The cape most feared by sailing ships, where the Atlantic meets the Pacific.",fr:"Le cap le plus redouté des voiliers, où l'Atlantique rencontre le Pacifique."}],
+ valpo:[[-33.05,-71.6],{es:"Valparaíso",en:"Valparaíso",fr:"Valparaíso"},{es:"Gran puerto del Pacífico sur antes del Canal de Panamá.",en:"The great port of the South Pacific before the Panama Canal.",fr:"Grand port du Pacifique Sud avant le canal de Panama."}],
+ callao:[[-12.05,-77.15],{es:"El Callao",en:"Callao",fr:"Callao"},{es:"Puerto de Lima, por donde salía la plata de los Andes.",en:"Lima's port, where Andean silver set sail.",fr:"Port de Lima, d'où partait l'argent des Andes."}],
+ car:[[15.0,-62.0],{es:"Mar Caribe",en:"Caribbean Sea",fr:"Mer des Caraïbes"},{es:"Los taínos navegaban entre islas en grandes canoas.",en:"The Taíno sailed between islands in large canoes.",fr:"Les Taïnos naviguaient entre les îles en grands canoës."}],
+ vera:[[19.2,-96.1],{es:"Veracruz",en:"Veracruz",fr:"Veracruz"},{es:"Aquí desembarcó Cortés en 1519.",en:"Cortés landed here in 1519.",fr:"Cortés débarqua ici en 1519."}],
+ carta:[[10.4,-75.5],{es:"Cartagena de Indias",en:"Cartagena",fr:"Carthagène des Indes"},{es:"Puerto del oro español en el Caribe.",en:"Spain's gold port in the Caribbean.",fr:"Port de l'or espagnol dans les Caraïbes."}],
+ azo:[[38.5,-28.0],{es:"Azores",en:"Azores",fr:"Açores"},{es:"En medio del Atlántico, sobre la dorsal donde nace nuevo fondo marino.",en:"Mid-Atlantic, on the ridge where new seafloor is born.",fr:"Au milieu de l'Atlantique, sur la dorsale où naît le nouveau plancher océanique."}],
+ nfl:[[47.5,-52.7],{es:"Terranova",en:"Newfoundland",fr:"Terre-Neuve"},{es:"Los vikingos llegaron cerca del año 1000 (L'Anse aux Meadows).",en:"The Vikings arrived around the year 1000 (L'Anse aux Meadows).",fr:"Les Vikings arrivèrent vers l'an 1000 (L'Anse aux Meadows)."}],
+ stl:[[48.5,-68.5],{es:"Río San Lorenzo",en:"St. Lawrence River",fr:"Fleuve Saint-Laurent"},{es:"Jacques Cartier remontó este río en 1535.",en:"Jacques Cartier sailed up this river in 1535.",fr:"Jacques Cartier remonta ce fleuve en 1535."}],
+ fin:[[43.0,-9.3],{es:"Finisterre",en:"Finisterre",fr:"Finisterre"},{es:"Para los romanos, 'el fin de la tierra'.",en:"For the Romans, 'the end of the earth'.",fr:"Pour les Romains, « la fin de la terre »."}],
+ bre:[[48.0,-4.7],{es:"Bretaña",en:"Brittany",fr:"Bretagne"},{es:"Costa de navegantes y de piedras erguidas.",en:"A coast of sailors and standing stones.",fr:"Une côte de marins et de pierres dressées."}],
+ malg:[[36.7,-4.4],{es:"Málaga",en:"Málaga",fr:"Malaga"},{es:"Fundada por los fenicios, los grandes navegantes del Mediterráneo.",en:"Founded by the Phoenicians, the great sailors of the Mediterranean.",fr:"Fondée par les Phéniciens, grands navigateurs de la Méditerranée."}],
+ jaf:[[32.05,34.75],{es:"Jaffa",en:"Jaffa",fr:"Jaffa"},{es:"Uno de los puertos más antiguos del mundo; según la Biblia, Jonás embarcó aquí.",en:"One of the oldest ports in the world; the Bible says Jonah set sail from here.",fr:"L'un des plus vieux ports du monde ; selon la Bible, Jonas embarqua ici."}],
+ qus:[[26.1,34.3],{es:"Costa del mar Rojo",en:"Red Sea coast",fr:"Côte de la mer Rouge"},{es:"Los egipcios cargaban sus barcos desarmados por el desierto hasta esta costa. Desde aquí, Hatshepsut envió su expedición a la tierra de Punt.",en:"Egyptians carried their ships, taken apart, across the desert to this coast. From here, Hatshepsut sent her expedition to the land of Punt.",fr:"Les Égyptiens portaient leurs navires démontés à travers le désert jusqu'à cette côte. D'ici, Hatchepsout envoya son expédition au pays de Pount."}],
+ bab:[[12.6,43.4],{es:"Bab el-Mandeb",en:"Bab el-Mandeb",fr:"Bab el-Mandeb"},{es:"La 'Puerta de las Lágrimas', entre África y Arabia.",en:"The 'Gate of Tears', between Africa and Arabia.",fr:"La « Porte des Larmes », entre l'Afrique et l'Arabie."}],
+ hor2:[[26.5,56.3],{es:"Estrecho de Ormuz",en:"Strait of Hormuz",fr:"Détroit d'Ormuz"},{es:"Por aquí pasaban los barcos de Dilmun y Magan rumbo a Ur.",en:"Ships from Dilmun and Magan passed here bound for Ur.",fr:"Les navires de Dilmoun et Magan passaient ici vers Ur."}],
+ bas:[[30.5,47.8],{es:"Desembocadura del Éufrates",en:"Mouth of the Euphrates",fr:"Embouchure de l'Euphrate"},{es:"Puerta de agua a Sumer, tierra entre dos ríos.",en:"The water gate to Sumer, land between two rivers.",fr:"Porte d'eau vers Sumer, terre entre deux fleuves."}],
+ sri:[[6.0,80.5],{es:"Sri Lanka",en:"Sri Lanka",fr:"Sri Lanka"},{es:"Isla de piedras preciosas en la ruta de los monzones.",en:"An island of gemstones on the monsoon route.",fr:"Île des pierres précieuses sur la route des moussons."}],
+ mlk:[[2.5,101.5],{es:"Estrecho de Malaca",en:"Strait of Malacca",fr:"Détroit de Malacca"},{es:"El paso entre el Índico y el mar de China.",en:"The passage between the Indian Ocean and the China Sea.",fr:"Le passage entre l'océan Indien et la mer de Chine."}],
+ can2:[[22.3,114.2],{es:"Cantón",en:"Canton",fr:"Canton"},{es:"Puerto de la Ruta Marítima de la Seda.",en:"A port of the Maritime Silk Road.",fr:"Port de la route maritime de la soie."}]
+};
+Object.assign(WP,{
+ crt:[[38.0,9.5],{es:"Canal de Cerdeña · Cartago",en:"Sardinia Channel · Carthage",fr:"Canal de Sardaigne · Carthage"},{es:"Cerca de aquí estuvo Cartago, la gran ciudad fenicia.",en:"Carthage, the great Phoenician city, stood near here.",fr:"Carthage, la grande cité phénicienne, se trouvait près d'ici."}],
+ svc:[[36.9,-9.3],{es:"Cabo San Vicente · Sagres",en:"Cape St. Vincent · Sagres",fr:"Cap Saint-Vincent · Sagres"},{es:"Según la tradición, aquí Enrique el Navegante reunió a cartógrafos y marinos en el siglo XV.",en:"Tradition says Henry the Navigator gathered map-makers and sailors here in the 15th century.",fr:"Selon la tradition, Henri le Navigateur réunit ici cartographes et marins au XVe siècle."}],
+ jam:[[17.0,-80.0],{es:"Aguas de Jamaica",en:"Jamaica waters",fr:"Eaux de la Jamaïque"},{es:"Colón quedó varado en Jamaica durante un año (1503–1504).",en:"Columbus was stranded in Jamaica for a year (1503–1504).",fr:"Colomb resta échoué en Jamaïque pendant un an (1503–1504)."}],
+ ych:[[21.2,-85.8],{es:"Canal de Yucatán",en:"Yucatán Channel",fr:"Canal du Yucatán"},{es:"Paso entre Cuba y la península maya.",en:"The passage between Cuba and the Maya peninsula.",fr:"Le passage entre Cuba et la péninsule maya."}],
+ ygf:[[23.3,-89.0],{es:"Golfo de México",en:"Gulf of Mexico",fr:"Golfe du Mexique"},{es:"Los comerciantes mayas recorrían estas costas en grandes canoas.",en:"Maya traders travelled these coasts in large canoes.",fr:"Les marchands mayas longeaient ces côtes en grands canoës."}],
+ gua:[[13.5,-73.0],{es:"Península de La Guajira",en:"La Guajira Peninsula",fr:"Péninsule de La Guajira"},{es:"El punto más al norte de Sudamérica.",en:"The northernmost point of South America.",fr:"Le point le plus au nord de l'Amérique du Sud."}],
+ abr:[[-18.0,-37.5],{es:"Arrecifes de Abrolhos",en:"Abrolhos reefs",fr:"Récifs des Abrolhos"},{es:"Su nombre viene de 'abre os olhos': abre los ojos, un aviso a los navegantes.",en:"The name comes from 'abre os olhos': open your eyes, a warning to sailors.",fr:"Le nom vient de « abre os olhos » : ouvre les yeux, un avertissement aux marins."}],
+ rgs:[[-32.0,-50.0],{es:"Costa de Rio Grande do Sul",en:"Rio Grande do Sul coast",fr:"Côte du Rio Grande do Sul"},{es:"Largas playas abiertas al Atlántico sur.",en:"Long beaches open to the South Atlantic.",fr:"De longues plages ouvertes sur l'Atlantique Sud."}],
+ lem:[[-55.0,-63.5],{es:"Estrecho de Le Maire",en:"Le Maire Strait",fr:"Détroit de Le Maire"},{es:"Abierto por Le Maire y Schouten en 1616, el mismo viaje que bautizó el Cabo de Hornos.",en:"Opened by Le Maire and Schouten in 1616, the same voyage that named Cape Horn.",fr:"Ouvert par Le Maire et Schouten en 1616, le voyage qui baptisa le cap Horn."}],
+ pat:[[-48.0,-77.5],{es:"Costa patagónica",en:"Patagonian coast",fr:"Côte patagonienne"},{es:"Fiordos y canales; Magallanes cruzó su estrecho en 1520.",en:"Fjords and channels; Magellan crossed his strait in 1520.",fr:"Fjords et canaux ; Magellan franchit son détroit en 1520."}],
+ ches:[[37.0,-76.0],{es:"Bahía de Chesapeake",en:"Chesapeake Bay",fr:"Baie de Chesapeake"},{es:"El mayor estuario de Estados Unidos.",en:"The largest estuary in the United States.",fr:"Le plus grand estuaire des États-Unis."}],
+ ade:[[12.5,48.0],{es:"Golfo de Adén",en:"Gulf of Aden",fr:"Golfe d'Aden"},{es:"Muchos sitúan cerca de aquí la tierra de Punt, del incienso y el oro.",en:"Many place the land of Punt, of incense and gold, near here.",fr:"Beaucoup situent ici le pays de Pount, de l'encens et de l'or."}],
+ ras:[[22.5,60.5],{es:"Omán · la antigua Magan",en:"Oman · ancient Magan",fr:"Oman · l'antique Magan"},{es:"Magan enviaba cobre por mar a las ciudades de Sumer.",en:"Magan shipped copper by sea to the cities of Sumer.",fr:"Magan expédiait du cuivre par la mer vers les cités de Sumer."}],
+ ace:[[6.5,95.5],{es:"Aceh · Sumatra",en:"Aceh · Sumatra",fr:"Aceh · Sumatra"},{es:"La puerta de entrada al estrecho de Malaca.",en:"The gateway to the Strait of Malacca.",fr:"La porte du détroit de Malacca."}],
+ sin:[[1.0,104.2],{es:"Singapur",en:"Singapore",fr:"Singapour"},{es:"La 'ciudad del león', cruce de rutas entre dos océanos.",en:"The 'lion city', a crossroads between two oceans.",fr:"La « ville du lion », carrefour entre deux océans."}],
+ vtn:[[10.0,109.5],{es:"Costa de Vietnam",en:"Vietnam coast",fr:"Côte du Viêt Nam"},{es:"Ruta de los juncos entre China y el sudeste asiático.",en:"The junk route between China and Southeast Asia.",fr:"La route des jonques entre la Chine et l'Asie du Sud-Est."}],
+ dar:[[40.0,26.1],{es:"Dardanelos · Troya",en:"Dardanelles · Troy",fr:"Dardanelles · Troie"},{es:"Troya vigilaba este estrecho, la puerta entre el Egeo y el mar Negro.",en:"Troy watched over this strait, the gateway between the Aegean and the Black Sea.",fr:"Troie gardait ce détroit, la porte entre l'Égée et la mer Noire."}],
+ tws:[[23.8,119.5],{es:"Estrecho de Taiwán",en:"Taiwan Strait",fr:"Détroit de Taïwan"},{es:"Desde aquí partieron los antiguos navegantes austronesios hacia el Pacífico.",en:"Ancient Austronesian navigators set out from here into the Pacific.",fr:"D'ici partirent les anciens navigateurs austronésiens vers le Pacifique."}],
+ yan:[[31.5,123.0],{es:"Desembocadura del Yangtsé",en:"Mouth of the Yangtze",fr:"Embouchure du Yangtsé"},{es:"El río más largo de Asia llega al mar.",en:"Asia's longest river meets the sea.",fr:"Le plus long fleuve d'Asie rejoint la mer."}],
+ sha:[[37.5,123.3],{es:"Península de Shandong",en:"Shandong Peninsula",fr:"Péninsule du Shandong"},{es:"Tierra de Confucio, frente al mar Amarillo.",en:"Confucius's homeland, facing the Yellow Sea.",fr:"Terre de Confucius, face à la mer Jaune."}]
+});
+// [lat, lon, modern name, ancient name, small region]
+const LBL=[
+ [26.5,29.5,{es:"Egipto",en:"Egypt",fr:"Égypte"},"Kemet"],
+ [39.3,22.2,{es:"Grecia",en:"Greece",fr:"Grèce"},{es:"Hélade",en:"Hellas",fr:"Hellade"}],
+ [31.2,34.9,{es:"Israel",en:"Israel",fr:"Israël"},{es:"Canaán",en:"Canaan",fr:"Canaan"},1],
+ [33.4,43.6,{es:"Irak",en:"Iraq",fr:"Irak"},{es:"Mesopotamia",en:"Mesopotamia",fr:"Mésopotamie"}],
+ [32.4,54.0,{es:"Irán",en:"Iran",fr:"Iran"},{es:"Persia",en:"Persia",fr:"Perse"}],
+ [39.0,33.5,{es:"Turquía",en:"Turkey",fr:"Turquie"},{es:"Anatolia",en:"Anatolia",fr:"Anatolie"}],
+ [34.2,36.2,{es:"Líbano",en:"Lebanon",fr:"Liban"},{es:"Fenicia",en:"Phoenicia",fr:"Phénicie"},1],
+ [35.3,38.8,{es:"Siria",en:"Syria",fr:"Syrie"},{es:"Aram",en:"Aram",fr:"Aram"},1],
+ [30.6,36.6,{es:"Jordania",en:"Jordan",fr:"Jordanie"},{es:"Edom y Moab",en:"Edom and Moab",fr:"Édom et Moab"},1],
+ [23.5,45.0,{es:"Arabia",en:"Arabia",fr:"Arabie"},{es:"Arabia Felix",en:"Arabia Felix",fr:"Arabia Felix"}],
+ [17.5,31.5,{es:"Sudán",en:"Sudan",fr:"Soudan"},{es:"Nubia · Kush",en:"Nubia · Kush",fr:"Nubie · Koush"}],
+ [8.5,40.5,{es:"Etiopía",en:"Ethiopia",fr:"Éthiopie"},{es:"Punt",en:"Punt",fr:"Pount"}],
+ [21.0,56.8,{es:"Omán",en:"Oman",fr:"Oman"},"Magan",1],
+ [42.5,12.8,{es:"Italia",en:"Italy",fr:"Italie"},"Hesperia"],
+ [40.0,-3.8,{es:"España",en:"Spain",fr:"Espagne"},"Hispania"],
+ [46.6,2.4,{es:"Francia",en:"France",fr:"France"},{es:"Galia",en:"Gaul",fr:"Gaule"}],
+ [52.8,-1.6,{es:"Reino Unido",en:"United Kingdom",fr:"Royaume-Uni"},{es:"Britania",en:"Britannia",fr:"Bretagne"}],
+ [29.0,17.5,{es:"Libia",en:"Libya",fr:"Libye"},{es:"Libia antigua",en:"Libu",fr:"Libou"}],
+ [34.5,9.6,{es:"Túnez",en:"Tunisia",fr:"Tunisie"},{es:"Cartago",en:"Carthage",fr:"Carthage"},1],
+ [22.5,79.0,"India","Bhārata"],
+ [34.0,105.0,"China",{es:"Tierra del Medio",en:"Middle Kingdom",fr:"Empire du Milieu"}],
+ [57.0,-100.0,{es:"Canadá",en:"Canada",fr:"Canada"},"Kanata"],
+ [39.0,-98.0,{es:"Estados Unidos",en:"United States",fr:"États-Unis"},{es:"Isla Tortuga",en:"Turtle Island",fr:"Île de la Tortue"}],
+ [23.5,-102.5,{es:"México",en:"Mexico",fr:"Mexique"},"Anáhuac"],
+ [4.0,-73.5,"Colombia",{es:"Tierra de El Dorado",en:"Land of El Dorado",fr:"Terre d'El Dorado"}],
+ [-10.0,-75.0,{es:"Perú",en:"Peru",fr:"Pérou"},"Tawantinsuyu"],
+ [-10.0,-52.0,{es:"Brasil",en:"Brazil",fr:"Brésil"},"Pindorama"],
+ [-30.0,-70.4,{es:"Chile",en:"Chile",fr:"Chili"},"Chili Mapu",1],
+ [-36.0,-64.5,{es:"Argentina",en:"Argentina",fr:"Argentine"},{es:"Tierra del Plata",en:"Land of Silver",fr:"Terre d'Argent"}]
+];
+const BASE=["alx","cre","mal","crt","gib"],SAM=[...BASE,"can","cv","rec","abr","rio"];
+const ROUTES={
+ eg:["alx","cai"], md:["alx","cre","mal","crt","malg"], it:["alx","cre","mal"], me:["alx","jaf"],
+ ea:[...BASE,"svc","fin","bre"], an_ca:[...BASE,"azo","nfl","stl"], an_us:[...BASE,"azo","nfl","ches"],
+ cb_mx:[...BASE,"can","car","jam","ych","ygf","vera"], cb_co:[...BASE,"can","car","gua","carta"],
+ br:SAM, ar:[...SAM,"rgs","pla"], cl:[...SAM,"rgs","pla","lem","hor","pat","valpo"], pe:[...SAM,"rgs","pla","lem","hor","pat","valpo","callao"],
+ gr:["alx","cre"], tr:["alx","cre","dar"], ir:["alx","cai","qus","bab","ade","ras","hor2"],
+ gu:["alx","cai","qus","bab","ade","ras","hor2","bas"],
+ as2:["alx","cai","qus","bab","ade","sri","ace","mlk","sin","vtn","can2","tws","yan","sha"], none:[...BASE,"can"]
+};
+const LAND=[
+[[35.8,-5.9],[37,10],[33,11],[32.5,20],[31.5,25],[31.2,32],[29.9,32.5],[27,34],[22,36.8],[15.5,39.5],[12.5,43.3],[11.8,51.2],[4,47.5],[-2,41],[-6,39],[-11,40.3],[-15,40.7],[-20,35],[-25,33],[-29,32],[-34,26],[-34.8,20],[-34,18.4],[-29,16.5],[-22,14.4],[-17,11.8],[-12,13.6],[-6,12.2],[-1,9],[4,8.5],[4.4,6],[6.4,2.5],[5,-2],[4.4,-7.5],[7,-12],[10,-14.8],[14.7,-17.4],[21,-17],[26,-14.5],[29,-10],[32,-9.3]],
+[[36,-5.6],[37,-8.9],[43,-9.3],[43.5,-1.5],[46,-1.2],[48.5,-4.7],[49.5,0],[51,2.5],[53.5,7],[55,8.3],[57.7,10.6],[56,12.7],[54.5,13],[54.4,19.6],[56,21],[59.5,24.5],[60.5,22],[65.8,24.3],[63,21],[60,18],[59,16.5],[56,14.7],[58,11.5],[59,10],[58,7],[62,5],[67,14],[71,26],[69.5,33],[66.5,41],[68.5,44],[69,55],[72,68],[73,80],[76,100],[73.5,113],[72,130],[71,140],[69.5,160],[66,180],[62,179],[60,170],[59,155],[52,156.5],[57,163],[62,164],[59,143],[54,141],[48,140],[43,132],[39,128],[35,126.5],[35.5,129],[38,128.5],[40,124],[39,121],[41,121],[37.5,118.8],[35,119.5],[31,122],[26,119.5],[22.5,114],[21,110],[21.5,107],[17,107],[10.5,107],[8.6,105],[10.5,104],[13.5,100.5],[7,100.4],[1.3,103.8],[3,101],[8,98.3],[16,97.6],[16,95],[21,92],[22,89],[21.5,87],[15.5,80.3],[10,79.8],[8,77.5],[13,74.7],[19,72.8],[22.5,70],[24.7,67],[25.3,61.5],[25.6,57.3],[27,56.3],[30,50],[30,48],[29,48],[24,51.6],[24,53.5],[26,56.3],[22.5,59.8],[17,55],[14,48],[12.7,44],[16,42.7],[21,39],[28,34.6],[29.5,35],[31.4,34.3],[33,35.1],[36.6,36.2],[36.2,30],[37,27.3],[40,26.2],[41,29],[41.2,31],[42,35],[41,40],[41.8,41.7],[45,37.5],[46.5,30.7],[44.8,29.6],[43,28],[41.5,28],[40.7,23],[38,23.7],[36.4,22.4],[38.3,21.3],[40,19.4],[42.5,18.5],[45.3,13.6],[45.5,12.3],[44,12.6],[42,14.9],[40,18.5],[38,16],[38.9,16.2],[40.6,14.3],[41.2,13],[42.5,11],[44,9],[43.5,7],[43.2,3.5],[41.5,2.2],[39.5,-0.3],[37.6,-0.7],[36.7,-4.4]],
+[[50,-5.7],[51.4,1.4],[53,1.7],[55.8,-2],[57.7,-1.8],[58.6,-3],[58.4,-5],[56,-6],[54.6,-3.4],[53.3,-4.6],[51.6,-5.1]],
+[[51.5,-9.8],[52.2,-6.4],[54,-6],[55.3,-7.3],[54.2,-10]],
+[[70,-160],[71,-156],[69.5,-141],[69,-132],[70,-125],[68,-110],[68.5,-98],[64,-90],[60,-94],[57,-92],[55,-82],[51.5,-79],[58,-77],[62.5,-77.5],[60,-69],[58.5,-64],[55,-60],[52,-56],[50.2,-60],[50,-66.5],[47.5,-70],[46.8,-71.2],[48.9,-64.3],[47.8,-65],[46.2,-64],[45.6,-61.2],[46.9,-60.4],[44.5,-63.5],[43.5,-65.7],[45.2,-67],[44,-69],[43.5,-70],[41.5,-70],[40.5,-74],[38.9,-74.9],[37,-76],[35,-75.5],[32,-81],[30,-81.3],[25.5,-80.2],[25.2,-81],[27.5,-82.6],[30,-84],[30.4,-88],[29,-89.4],[29.5,-94],[27,-97.3],[22,-97.8],[19,-96],[18.5,-94],[18.5,-91],[21.4,-90.3],[21.5,-87],[18,-88],[16,-88.5],[15.8,-84],[11,-83.7],[9.4,-79.6],[9,-77.4],[8.2,-78.4],[7,-80],[8.3,-82.5],[11,-85.7],[13.5,-89.5],[16,-95],[16,-98],[20,-105.5],[23,-106.4],[29,-112.8],[31.5,-114.5],[23,-110],[25,-112],[32.5,-117],[35,-120.6],[38,-123],[42,-124.3],[48.4,-124.7],[54,-130],[58,-136],[60,-145],[59.5,-152],[57,-157],[55,-162],[58.5,-158],[60.5,-165],[64.5,-166],[66,-163],[68,-166]],
+[[47.5,-52.7],[49.5,-53.5],[51.6,-55.5],[49,-58],[47.6,-59.3],[47,-55.5],[46.7,-53.2]],
+[[60,-44],[65,-40],[70,-22],[76,-19],[82,-30],[83,-40],[78,-72],[76,-68],[70,-54],[64,-52]],
+[[23.2,-82.5],[22.5,-78],[20,-74.2],[20,-77.5],[21.8,-84.9]],
+[[12,-72],[11,-74.5],[9,-76.5],[8,-77.4],[4,-77.4],[1,-79],[-2.5,-80.3],[-6,-81.2],[-14,-76.3],[-18.4,-70.3],[-27,-70.9],[-33,-71.7],[-38,-73.2],[-42,-73.9],[-47,-75.5],[-52,-74.8],[-54,-71.5],[-55,-67],[-54.5,-65],[-52.3,-68.4],[-50,-68.5],[-47,-66],[-45,-65.6],[-42.5,-63.7],[-41,-65],[-39,-62],[-38.5,-57.5],[-36.3,-56.7],[-34.6,-58.4],[-34.9,-56],[-33.7,-53.4],[-30,-50.3],[-25.6,-48.3],[-23,-43.2],[-21.8,-41.6],[-18,-39.5],[-13,-38.5],[-8,-34.9],[-5,-35.5],[-2.8,-40],[-2,-44.5],[0,-50],[4,-51.5],[6,-55],[7.7,-58.5],[10.5,-61.8],[10.6,-64.3],[10.5,-68],[11.5,-70]],
+[[-11,132],[-12.3,136.8],[-15,135.5],[-17.5,140.8],[-10.7,142.5],[-15,145.4],[-19.2,146.8],[-24.5,152.5],[-28.2,153.6],[-33,151.8],[-37.5,150],[-38.5,146.3],[-38,140.6],[-35,138],[-32.2,133.6],[-31.6,129],[-34,123.8],[-35,118],[-34.3,115],[-31.5,115.7],[-26,113.4],[-22,114],[-20.3,118.8],[-17,122.2],[-14,126.8],[-15,129.6]],
+[[9.8,80],[6.1,81.2],[6,80.1],[8.2,79.8]],
+[[31,130.5],[34,130.9],[35.5,135],[35,140],[41.5,141.2],[45.4,141.9],[43.3,145.6],[42,143],[40,142],[35.7,140.8],[34.6,138.2],[33.5,135.3]],
+[[-12,49.3],[-16,50.4],[-25.5,47],[-25,44],[-16,44.5]],
+[[7,117],[1,119],[-4,116],[-3,111],[1,109],[4,113.5]],
+[[5.6,95.3],[-5.9,105.8],[-4.5,102],[1,98.6]],
+[[35.3,23.5],[35.5,26.3],[35,26],[35,24]]
+];
+const MISS={
+ water:[{es:"El que lee las mareas",en:"The tide-reader",fr:"Celui qui lit les marées"},{es:"Tu elemento es el agua. Hasta la próxima Luna nueva, elige a una persona o un proyecto que esté en marea baja y acompáñalo sin apurarlo. Cada noche, mira la Luna y anota una sola frase: qué subió y qué bajó en ti ese día.",en:"Your element is water. Until the next New Moon, choose a person or project at low tide and stay with it without rushing. Each night, look at the Moon and write one sentence: what rose and what ebbed in you that day.",fr:"Ton élément est l'eau. Jusqu'à la prochaine Nouvelle Lune, choisis une personne ou un projet à marée basse et accompagne-le sans le presser. Chaque soir, regarde la Lune et note une seule phrase : ce qui est monté et ce qui a baissé en toi."}],
+ fire:[{es:"El faro",en:"The lighthouse",fr:"Le phare"},{es:"El fuego también guía en el mar. Hasta la próxima Luna llena, sé faro para alguien: comparte una idea o un ánimo que lo ayude a encontrar puerto, y termina una sola cosa que empezaste.",en:"Fire guides at sea too. Until the next Full Moon, be a lighthouse for someone: share an idea or encouragement that helps them find port, and finish one thing you started.",fr:"Le feu guide aussi en mer. Jusqu'à la prochaine Pleine Lune, sois un phare pour quelqu'un : partage une idée qui l'aide à trouver un port, et termine une chose commencée."}],
+ earth:[{es:"El que trae la costa",en:"The shore-bringer",fr:"Celui qui apporte le rivage"},{es:"Eres tierra firme para los navegantes. Esta Luna, ordena un espacio que te dé calma y ofrece tu ayuda práctica a alguien que está a la deriva.",en:"You are solid ground for sailors. This Moon, tidy a space that calms you and offer practical help to someone adrift.",fr:"Tu es la terre ferme des navigateurs. Cette Lune, range un espace qui t'apaise et offre une aide concrète à quelqu'un à la dérive."}],
+ air:[{es:"El viento en las velas",en:"Wind in the sails",fr:"Le vent dans les voiles"},{es:"Sin viento no hay travesía. Esta Luna, escribe tres ideas que te inquietan y lleva una a alguien que pueda hacerla navegar.",en:"No wind, no voyage. This Moon, write down three ideas that stir you and take one to someone who can help it sail.",fr:"Sans vent, pas de traversée. Cette Lune, note trois idées qui t'animent et confie-en une à quelqu'un qui saura la faire naviguer."}]
+};
+const CARGO=[
+ [{es:"200 hekat",en:"200 hekat",fr:"200 hekat"},{es:"Trigo emmer",en:"Emmer wheat",fr:"Blé amidonnier"},{es:"Valle del Nilo",en:"Nile Valley",fr:"Vallée du Nil"},{es:"El hekat medía unos 4,8 litros. El pan era la paga de los obreros.",en:"A hekat held about 4.8 litres. Bread was the workers' wage.",fr:"Un hekat valait environ 4,8 litres. Le pain était le salaire des ouvriers."}],
+ [{es:"120 hekat",en:"120 hekat",fr:"120 hekat"},{es:"Cebada",en:"Barley",fr:"Orge"},{es:"Valle del Nilo",en:"Nile Valley",fr:"Vallée du Nil"},{es:"Para la cerveza: espesa, nutritiva y la bebida diaria de todo Egipto.",en:"For beer: thick, nourishing and the everyday drink of all Egypt.",fr:"Pour la bière : épaisse, nourrissante, la boisson quotidienne de toute l'Égypte."}],
+ [{es:"12 troncos",en:"12 logs",fr:"12 troncs"},{es:"Cedro",en:"Cedar",fr:"Cèdre"},{es:"Biblos · Fenicia",en:"Byblos · Phoenicia",fr:"Byblos · Phénicie"},{es:"Egipto casi no tenía árboles grandes: los barcos finos se hacían con cedro del Líbano.",en:"Egypt had few large trees: fine ships were built of Lebanese cedar.",fr:"L'Égypte manquait de grands arbres : les beaux navires étaient en cèdre du Liban."}],
+ [{es:"40 jarras",en:"40 jars",fr:"40 jarres"},{es:"Aceite y vino",en:"Oil and wine",fr:"Huile et vin"},{es:"Canaán",en:"Canaan",fr:"Canaan"},{es:"Cada jarra iba sellada con barro y el sello de su dueño.",en:"Each jar was sealed with mud and its owner's seal.",fr:"Chaque jarre était scellée d'argile au sceau de son propriétaire."}],
+ [{es:"30 deben",en:"30 deben",fr:"30 deben"},{es:"Cobre",en:"Copper",fr:"Cuivre"},{es:"Sinaí",en:"Sinai",fr:"Sinaï"},{es:"El deben era la medida de valor antes de la moneda; en el Imperio Nuevo pesaba unos 91 gramos.",en:"The deben measured value before coins existed; in the New Kingdom it weighed about 91 grams.",fr:"Le deben mesurait la valeur avant la monnaie ; au Nouvel Empire, il pesait environ 91 grammes."}],
+ [{es:"5 deben",en:"5 deben",fr:"5 deben"},{es:"Lapislázuli",en:"Lapis lazuli",fr:"Lapis-lazuli"},{es:"Afganistán, vía Sumer",en:"Afghanistan, via Sumer",fr:"Afghanistan, via Sumer"},{es:"Viajaba miles de kilómetros para adornar a reyes y dioses.",en:"It travelled thousands of kilometres to adorn kings and gods.",fr:"Il parcourait des milliers de kilomètres pour orner rois et dieux."}],
+ [{es:"8 fardos",en:"8 bales",fr:"8 ballots"},{es:"Lino",en:"Linen",fr:"Lin"},{es:"Valle del Nilo",en:"Nile Valley",fr:"Vallée du Nil"},{es:"Tejido tan fino que casi se veía a través. También servía de vela.",en:"Woven so fine you could almost see through it. It also made the sails.",fr:"Tissé si fin qu'on voyait presque au travers. Il servait aussi de voile."}],
+ [{es:"20 rollos",en:"20 rolls",fr:"20 rouleaux"},{es:"Papiro",en:"Papyrus",fr:"Papyrus"},{es:"Delta del Nilo",en:"Nile Delta",fr:"Delta du Nil"},{es:"El papel del mundo antiguo, y además material para barcas y sandalias.",en:"The paper of the ancient world, and material for boats and sandals too.",fr:"Le papier du monde antique, et aussi la matière des barques et des sandales."}],
+ [{es:"6 sacos",en:"6 sacks",fr:"6 sacs"},{es:"Natrón",en:"Natron",fr:"Natron"},{es:"Wadi Natrun",en:"Wadi Natrun",fr:"Ouadi Natroun"},{es:"Sal natural para limpiar… y para preparar momias.",en:"Natural salt for cleaning… and for preparing mummies.",fr:"Un sel naturel pour nettoyer… et pour préparer les momies."}],
+ [{es:"4 cestas",en:"4 baskets",fr:"4 paniers"},{es:"Incienso y mirra",en:"Incense and myrrh",fr:"Encens et myrrhe"},{es:"Tierra de Punt",en:"Land of Punt",fr:"Pays de Pount"},{es:"El perfume de los templos, el más caro a bordo por kilo.",en:"The scent of the temples, the costliest cargo on board by weight.",fr:"Le parfum des temples, la cargaison la plus chère au poids."}],
+ [{es:"1 gato",en:"1 cat",fr:"1 chat"},{es:"Cazador de ratones",en:"Mouse hunter",fr:"Chasseur de souris"},{es:"Tripulación",en:"Crew",fr:"Équipage"},{es:"Protege el grano. No acepta órdenes del capitán.",en:"Guards the grain. Takes no orders from the captain.",fr:"Protège le grain. N'obéit pas au capitaine."}]
+];
+const GODS=[
+ [{es:"Mar",en:"Sea",fr:"Mer"},"Wadj-wer",{es:"Mesopotamia: Tiamat · Grecia (más tarde): Poseidón",en:"Mesopotamia: Tiamat · Greece (later): Poseidon",fr:"Mésopotamie : Tiamat · Grèce (plus tard) : Poséidon"},{es:"«El Gran Verde», un dios panzón y verde. Los egipcios amaban su río y al mar le tenían un poquito de miedo.",en:"«The Great Green», a pot-bellied green god. Egyptians loved their river and were a little afraid of the sea.",fr:"« Le Grand Vert », un dieu ventru et vert. Les Égyptiens aimaient leur fleuve et craignaient un peu la mer."}],
+ [{es:"Río y crecida",en:"River and flood",fr:"Fleuve et crue"},"Hapi",{es:"Mesopotamia: Enki · Grecia: Nilo",en:"Mesopotamia: Enki · Greece: Nilus",fr:"Mésopotamie : Enki · Grèce : Nilus"},{es:"Barrigón y feliz, con plantas de papiro en la cabeza. Si llegaba tarde, todo Egipto pasaba hambre.",en:"Big-bellied and cheerful, with papyrus plants on his head. If he was late, all Egypt went hungry.",fr:"Ventru et joyeux, des papyrus sur la tête. S'il arrivait en retard, toute l'Égypte avait faim."}],
+ [{es:"Cielo",en:"Sky",fr:"Ciel"},"Nut",{es:"Mesopotamia: An · Grecia: Urano",en:"Mesopotamia: An · Greece: Uranus",fr:"Mésopotamie : An · Grèce : Ouranos"},{es:"Se arquea sobre la Tierra con el cuerpo lleno de estrellas. Cada noche se traga el Sol y lo da a luz al amanecer.",en:"She arches over the Earth, her body full of stars. Each night she swallows the Sun and gives birth to it at dawn.",fr:"Elle s'arque au-dessus de la Terre, le corps couvert d'étoiles. Chaque nuit elle avale le Soleil et le fait renaître à l'aube."}],
+ [{es:"Sol",en:"Sun",fr:"Soleil"},"Ra",{es:"Mesopotamia: Utu · Grecia: Helios",en:"Mesopotamia: Utu · Greece: Helios",fr:"Mésopotamie : Utu · Grèce : Hélios"},{es:"Cruza el cielo en su barca de día y navega el inframundo de noche. Sí: hasta el Sol viajaba en barco.",en:"He crosses the sky in his boat by day and sails the underworld by night. Yes: even the Sun travelled by boat.",fr:"Il traverse le ciel en barque le jour et navigue sous le monde la nuit. Oui : même le Soleil voyageait en bateau."}],
+ [{es:"Luna y sabiduría",en:"Moon and wisdom",fr:"Lune et sagesse"},"Thot",{es:"Mesopotamia: Nanna · Grecia: Hermes",en:"Mesopotamia: Nanna · Greece: Hermes",fr:"Mésopotamie : Nanna · Grèce : Hermès"},{es:"Cabeza de ibis, escriba de los dioses y contador del tiempo. El que lleva las cuentas de todo.",en:"Ibis-headed scribe of the gods and keeper of time. The one who keeps track of everything.",fr:"Scribe des dieux à tête d'ibis et gardien du temps. Celui qui tient les comptes de tout."}],
+ [{es:"Amor y música",en:"Love and music",fr:"Amour et musique"},"Hathor",{es:"Mesopotamia: Inanna · Grecia: Afrodita",en:"Mesopotamia: Inanna · Greece: Aphrodite",fr:"Mésopotamie : Inanna · Grèce : Aphrodite"},{es:"La vaca celestial de cuernos dorados, señora de la turquesa y protectora de los viajeros en tierras lejanas.",en:"The heavenly cow with golden horns, lady of turquoise and protector of travellers in distant lands.",fr:"La vache céleste aux cornes d'or, dame de la turquoise et protectrice des voyageurs au loin."}],
+ [{es:"La estrella del año nuevo",en:"Star of the new year",fr:"L'étoile du nouvel an"},"Sopdet",{es:"Grecia: Sirio, la estrella del Perro",en:"Greece: Sirius, the Dog Star",fr:"Grèce : Sirius, l'étoile du Chien"},{es:"Sirio en persona. Cuando aparece al amanecer, suena la alarma del año: ¡viene la crecida!",en:"Sirius in person. When she appears at dawn, the year's alarm goes off: the flood is coming!",fr:"Sirius en personne. Quand elle apparaît à l'aube, l'alarme de l'année sonne : la crue arrive !"}],
+ [{es:"Protección de madres y viajes",en:"Protector of mothers and journeys",fr:"Protectrice des mères et des voyages"},"Taweret",{es:"Una de las diosas más queridas del pueblo",en:"One of the most beloved goddesses of ordinary people",fr:"L'une des déesses les plus aimées du peuple"},{es:"Hipopótamo de pie, con patas de león y cola de cocodrilo. Su aspecto daba miedo, pero era pura ternura.",en:"A standing hippo with lion's paws and a crocodile tail. She looked fearsome but was all tenderness.",fr:"Un hippopotame debout aux pattes de lion et à la queue de crocodile. Effrayante d'allure, tendre au fond."}],
+ [{es:"Hogar, baile y música",en:"Home, dance and music",fr:"Foyer, danse et musique"},"Bes",{es:"Popular en todo el Mediterráneo",en:"Popular all around the Mediterranean",fr:"Populaire dans toute la Méditerranée"},{es:"Enano barbudo y bailarín que espantaba a los malos espíritus haciendo música y muecas. El patrón ideal de cualquier músico.",en:"A bearded, dancing dwarf who scared off evil spirits with music and funny faces. The perfect patron for any musician.",fr:"Un nain barbu et danseur qui chassait les mauvais esprits par la musique et les grimaces. Le patron idéal de tout musicien."}]
+];
+const FACTS=[
+ {es:"Julio César fue secuestrado por piratas en el Egeo. Cuando le pidieron 20 talentos de rescate, se ofendió y exigió que pidieran 50. Un viajero con autoestima.",en:"Julius Caesar was kidnapped by pirates in the Aegean. When they asked 20 talents in ransom, he was offended and told them to ask for 50. A traveller with self-esteem.",fr:"Jules César fut enlevé par des pirates en Égée. Quand ils demandèrent 20 talents de rançon, vexé, il exigea qu'ils en demandent 50. Un voyageur qui s'estimait."},
+ {es:"Ulises tardó diez años en volver de Troya a Ítaca, un viaje de pocas semanas. En su defensa: cíclopes, sirenas y una tripulación que abrió la bolsa de los vientos.",en:"Odysseus took ten years to get home from Troy to Ithaca, a trip of a few weeks. In his defence: cyclopes, sirens and a crew that opened the bag of winds.",fr:"Ulysse mit dix ans à rentrer de Troie à Ithaque, un voyage de quelques semaines. Pour sa défense : cyclopes, sirènes et un équipage qui ouvrit l'outre des vents."},
+ {es:"En el 255 a.C. una tormenta hundió casi toda la flota romana frente a Sicilia. Roma tardó en entender que el mar no obedece al Senado.",en:"In 255 BC a storm sank almost the entire Roman fleet off Sicily. Rome took a while to accept that the sea does not obey the Senate.",fr:"En 255 av. J.-C., une tempête coula presque toute la flotte romaine au large de la Sicile. Rome mit du temps à admettre que la mer n'obéit pas au Sénat."},
+ {es:"Unos fenicios dieron la vuelta a África hacia el 600 a.C. y contaron que el Sol les quedaba a la derecha. Heródoto no les creyó. Justo ese detalle demuestra que decían la verdad.",en:"Some Phoenicians sailed around Africa around 600 BC and reported the Sun was on their right. Herodotus didn't believe them. That very detail proves they were telling the truth.",fr:"Des Phéniciens firent le tour de l'Afrique vers 600 av. J.-C. et dirent que le Soleil était à leur droite. Hérodote ne les crut pas. Ce détail prouve justement qu'ils disaient vrai."},
+ {es:"Las paredes de las posadas de Pompeya están llenas de quejas de clientes. Las reseñas de una estrella existían; solo que se escribían con carbón.",en:"The walls of Pompeii's inns are covered in customer complaints. One-star reviews existed; they were just written in charcoal.",fr:"Les murs des auberges de Pompéi sont couverts de plaintes de clients. Les avis une étoile existaient déjà ; on les écrivait au charbon."},
+ {es:"En las letrinas públicas romanas había una esponja en un palo para limpiarse. Una sola. Compartida. Bienvenido al Imperio.",en:"Roman public latrines had a sponge on a stick for wiping. Just one. Shared. Welcome to the Empire.",fr:"Les latrines publiques romaines avaient une éponge sur un bâton pour s'essuyer. Une seule. Partagée. Bienvenue dans l'Empire."},
+ {es:"El condimento favorito de Roma era el garum: tripas de pescado fermentadas al sol durante meses. Se lo ponían a todo. A todo.",en:"Rome's favourite condiment was garum: fish guts fermented in the sun for months. They put it on everything. Everything.",fr:"Le condiment préféré de Rome était le garum : des entrailles de poisson fermentées au soleil pendant des mois. On en mettait partout. Partout."},
+ {es:"El rey Creso preguntó al oráculo de Delfos si debía atacar Persia. Respuesta: «destruirás un gran imperio». Lo destruyó. Era el suyo.",en:"King Croesus asked the Delphic oracle whether to attack Persia. Answer: «you will destroy a great empire». He did. It was his own.",fr:"Le roi Crésus demanda à l'oracle de Delphes s'il devait attaquer la Perse. Réponse : « tu détruiras un grand empire ». Il le fit. C'était le sien."},
+ {es:"Hacia el 1157 a.C., los artesanos de las tumbas reales egipcias hicieron la primera huelga registrada de la historia: las raciones de grano llegaban tarde. Algunas cosas no cambian.",en:"Around 1157 BC, the craftsmen of Egypt's royal tombs staged the first recorded strike in history: their grain rations were late. Some things never change.",fr:"Vers 1157 av. J.-C., les artisans des tombes royales égyptiennes firent la première grève connue de l'histoire : les rations de grain arrivaient en retard. Certaines choses ne changent pas."},
+ {es:"Según la leyenda, un mensajero corrió de Maratón a Atenas para anunciar la victoria, la anunció y cayó muerto. Hoy miles de personas pagan para repetirlo.",en:"Legend says a messenger ran from Marathon to Athens to announce the victory, announced it and dropped dead. Today thousands of people pay to do it again.",fr:"La légende dit qu'un messager courut de Marathon à Athènes pour annoncer la victoire, l'annonça et tomba mort. Aujourd'hui, des milliers de gens paient pour recommencer."},
+ {es:"Los barcos griegos navegaban de día pegados a la costa y por la noche varaban en la playa a dormir. Crucero con escala obligatoria en cada roca.",en:"Greek ships sailed by day hugging the coast and beached every night to sleep. A cruise with a mandatory stop at every rock.",fr:"Les navires grecs longeaient la côte le jour et s'échouaient chaque nuit sur la plage pour dormir. Une croisière avec escale obligatoire à chaque rocher."},
+ {es:"Un viaje de Roma a Alejandría podía durar de diez días a dos meses, según los vientos. El horario de llegada lo decidía Eolo, no el capitán.",en:"A trip from Rome to Alexandria could take ten days or two months, depending on the winds. Arrival time was decided by Aeolus, not the captain.",fr:"Un voyage de Rome à Alexandrie pouvait durer dix jours ou deux mois selon les vents. L'heure d'arrivée, c'était Éole qui la fixait, pas le capitaine."}
+];
+const ORD={es:["primera","segunda","tercera","cuarta","quinta","sexta","séptima","octava","novena","décima","undécima","duodécima"],en:["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth"],fr:["première","deuxième","troisième","quatrième","cinquième","sixième","septième","huitième","neuvième","dixième","onzième","douzième"]};
+function romanTime(m,d,hh,mm){
+ const N=(Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5+1,dec=23.44*Math.sin(2*Math.PI*(284+N)/365)*Math.PI/180,lat=41.9*Math.PI/180;
+ const dl=2*Math.acos(-Math.tan(lat)*Math.tan(dec))*180/Math.PI/15,rise=12-dl/2,set=12+dl/2,t=hh+mm/60;
+ if(t>=rise&&t<set){const len=dl/12,h=Math.min(11,Math.floor((t-rise)/len));return{day:true,n:h,min:Math.round(len*60)}}
+ const nl=24-dl,since=t>=set?t-set:t+24-set;return{day:false,n:Math.min(3,Math.floor(since/(nl/4))),min:Math.round(nl/12*60)}
+}
+function chronicle(y,m,d,hv,hh,mm){
+ const out=[],mon=MON[LANG][m-1];
+ if(hv){const r=romanTime(m,d,hh,mm);
+  out.push(r.day?({es:`<b>Tu hora en Roma.</b> Habrías nacido en la ${ORD.es[r.n]} hora del día. Ojo: los romanos dividían la luz del día en doce horas, así que en ${mon} cada hora duraba unos ${r.min} minutos. Puntualidad romana: aproximada.`,en:`<b>Your hour in Rome.</b> You would have been born in the ${ORD.en[r.n]} hour of the day. Mind you: Romans split daylight into twelve hours, so in ${mon} each hour lasted about ${r.min} minutes. Roman punctuality: approximate.`,fr:`<b>Ton heure à Rome.</b> Tu serais né à la ${ORD.fr[r.n]} heure du jour. Attention : les Romains divisaient la lumière du jour en douze heures, donc en ${mon} chaque heure durait environ ${r.min} minutes. Ponctualité romaine : approximative.`})[LANG]
+   :({es:`<b>Tu hora en Roma.</b> Habrías nacido en la ${ORD.es[r.n]} vigilia de la noche. Era la hora de los carros: Julio César los prohibió de día, así que Roma de noche era un atasco de ruedas y mulas. Dormir, imposible; nacer, al parecer, sí.`,en:`<b>Your hour in Rome.</b> You would have been born in the ${ORD.en[r.n]} watch of the night. Cart time: Julius Caesar banned them by day, so Rome at night was a jam of wheels and mules. Sleeping, impossible; being born, apparently fine.`,fr:`<b>Ton heure à Rome.</b> Tu serais né pendant la ${ORD.fr[r.n]} veille de la nuit. L'heure des charrettes : Jules César les avait interdites le jour, alors Rome la nuit était un embouteillage de roues et de mules. Dormir, impossible ; naître, apparemment oui.`})[LANG])}
+ const doy=(Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5;
+ if(doy>=314||doy<69)out.push(({es:`<b>Tu temporada.</b> Naciste con el «mar cerrado»: entre noviembre y marzo los romanos casi no navegaban. Si querías viajar, esperabas. Si insistías, rezabas.`,en:`<b>Your season.</b> You were born during the «closed sea»: from November to March Romans hardly sailed. If you wanted to travel, you waited. If you insisted, you prayed.`,fr:`<b>Ta saison.</b> Tu es né pendant la « mer fermée » : de novembre à mars, les Romains ne naviguaient presque pas. Pour voyager, on attendait. Si on insistait, on priait.`})[LANG]);
+ else if(doy>=145&&doy<258)out.push(({es:`<b>Tu temporada.</b> Pleno verano en el Egeo: soplaban los vientos etesios. Navegación rápida, mar picado y medio barco mareado hasta Rodas. Ideal para hacer amigos.`,en:`<b>Your season.</b> High summer in the Aegean: the Etesian winds were blowing. Fast sailing, choppy seas and half the ship seasick all the way to Rhodes. Great for making friends.`,fr:`<b>Ta saison.</b> Plein été en Égée : les vents étésiens soufflaient. Navigation rapide, mer agitée et la moitié du navire malade jusqu'à Rhodes. Idéal pour se faire des amis.`})[LANG]);
+ else out.push(({es:`<b>Tu temporada.</b> Temporada «dudosa», según los marinos romanos: se podía navegar, pero el mar aún no había firmado el contrato.`,en:`<b>Your season.</b> A «doubtful» season, according to Roman sailors: you could sail, but the sea hadn't signed the contract yet.`,fr:`<b>Ta saison.</b> Saison « douteuse », selon les marins romains : on pouvait naviguer, mais la mer n'avait pas encore signé le contrat.`})[LANG]);
+ const seed=y*372+m*31+d+(hv?hh*7+mm:0),a=seed%FACTS.length,b=(a+1+(seed>>3)%(FACTS.length-1))%FACTS.length;
+ const lab=({es:"Mientras tanto, en la Antigüedad.",en:"Meanwhile, in Antiquity.",fr:"Pendant ce temps, dans l'Antiquité."})[LANG];
+ out.push(`<b>${lab}</b> ${tr(FACTS[a])}`);out.push(tr(FACTS[b]));
+ return out.map(x=>`<p>${x}</p>`).join("");
+}
+// ---------- ancient name ----------
+const NAMEMAP={ignacio:"Ignatius",ignatius:"Ignatius",inigo:"Ignatius",juan:"Iohannes",john:"Iohannes",jean:"Iohannes",jose:"Iosephus",joseph:"Iosephus",maria:"Miriam*",mary:"Miriam*",marie:"Miriam*",pedro:"Petrus",peter:"Petrus",pierre:"Petrus",pablo:"Paulus",paul:"Paulus",miguel:"Michael",michael:"Michael",michel:"Michael",gabriel:"Gabriel",gabriela:"Gabriela*",rafael:"Raphael",daniel:"Daniel",daniela:"Daniela*",santiago:"Iacobus",diego:"Iacobus",james:"Iacobus",jacques:"Iacobus",jaime:"Iacobus",ana:"Hannah*",ann:"Hannah*",anne:"Hannah*",isabel:"Elisheba*",elizabeth:"Elisheba*",elisabeth:"Elisheba*",sara:"Sarah*",sarah:"Sarah*",marta:"Martha*",martha:"Martha*",andres:"Andreas",andrew:"Andreas",andre:"Andreas",tomas:"Thomas",thomas:"Thomas",mateo:"Matthaeus",matthew:"Matthaeus",matthieu:"Matthaeus",lucas:"Lucas",luke:"Lucas",luc:"Lucas",marcos:"Marcus",mark:"Marcus",marc:"Marcus",felipe:"Philippus",philip:"Philippus",philippe:"Philippus",esteban:"Stephanus",stephen:"Stephanus",steven:"Stephanus",etienne:"Stephanus",simon:"Simeon",juana:"Ioanna*",jeanne:"Ioanna*",joan:"Ioanna*",teresa:"Theresia*",carlos:"Carolus",charles:"Carolus",francisco:"Franciscus",francois:"Franciscus",luis:"Ludovicus",louis:"Ludovicus",jorge:"Georgius",george:"Georgius",georges:"Georgius",antonio:"Antonius",anthony:"Antonius",antoine:"Antonius",manuel:"Emmanuel",emmanuel:"Emmanuel",fernando:"Ferdinandus",ricardo:"Ricardus",richard:"Ricardus",alejandro:"Alexandros",alexander:"Alexandros",alexandre:"Alexandros",elena:"Helena*",helene:"Helena*",helen:"Helena*",sofia:"Sophia*",sophie:"Sophia*",lucia:"Lucia*",lucie:"Lucia*",tim:"Timotheus",timothy:"Timotheus",timoteo:"Timotheus",samuel:"Samuel",sam:"Samuel",david:"David",landry:"Landricus",abdullah:"Abdallah",felix:"Felix",victor:"Victor",julia:"Iulia*",julio:"Iulius",julian:"Iulianus",cristina:"Christiana*",cristian:"Christianus",christian:"Christianus",eva:"Hawwah*",eve:"Hawwah*",adan:"Adam",adam:"Adam",noe:"Noah",noah:"Noah",abraham:"Abraham",isaac:"Isaac",jacob:"Iacobus",rebeca:"Rebekah*",rebecca:"Rebekah*",raquel:"Rahel*",rachel:"Rahel*",lea:"Leah*",leah:"Leah*",ruth:"Ruth*",esther:"Esther*",ester:"Esther*",judith:"Iudith*",magdalena:"Magdalena*",benjamin:"Beniamin",elias:"Elijah",jonas:"Ionas",jonah:"Ionas",salomon:"Shlomo",solomon:"Shlomo",moises:"Moshe",moses:"Moshe",poli:"Polycarpus"};
+const ANCPL=[{es:"Tebas",en:"Thebes",fr:"Thèbes"},"Ur",{es:"Biblos",en:"Byblos",fr:"Byblos"},{es:"Menfis",en:"Memphis",fr:"Memphis"},{es:"Alejandría",en:"Alexandria",fr:"Alexandrie"},{es:"Jericó",en:"Jericho",fr:"Jéricho"},{es:"Nínive",en:"Nineveh",fr:"Ninive"},{es:"Babilonia",en:"Babylon",fr:"Babylone"},"Sidón|Sidon|Sidon",{es:"Tiro",en:"Tyre",fr:"Tyr"},{es:"Éfeso",en:"Ephesus",fr:"Éphèse"},{es:"Corinto",en:"Corinth",fr:"Corinthe"},{es:"Heliópolis",en:"Heliopolis",fr:"Héliopolis"},"Ugarit",{es:"Cnosos",en:"Knossos",fr:"Cnossos"},"Susa|Susa|Suse","Petra",{es:"Roma",en:"Rome",fr:"Rome"},{es:"Gadir",en:"Gadir",fr:"Gadès"}];
+const PLACE_ANC={eg:0,il:5,iq:1,gr:14,tr:10,ir:15,jo:16,it:17,es:18};
+const EPI=[
+ ["el Que Zarpó sin Remos","la Que Zarpó sin Remos","the One Who Sailed without Oars","celui qui Prit la Mer sans Rames","celle qui Prit la Mer sans Rames"],
+ ["el Panadero de las Pirámides","la Panadera de las Pirámides","the Baker of the Pyramids","le Boulanger des Pyramides","la Boulangère des Pyramides"],
+ ["el Escriba de las Dos Tablillas","la Escriba de las Dos Tablillas","the Scribe of the Two Tablets","le Scribe des Deux Tablettes","la Scribe des Deux Tablettes"],
+ ["el Guardián de los Graneros","la Guardiana de los Graneros","the Keeper of the Granaries","le Gardien des Greniers","la Gardienne des Greniers"],
+ ["el Que Posó para la Esfinge","la Que Posó para la Esfinge","the One Who Posed for the Sphinx","celui qui Posa pour le Sphinx","celle qui Posa pour le Sphinx"],
+ ["el Alineador de Piedras","la Alineadora de Piedras","the Aligner of Stones","l'Aligneur de Pierres","l'Aligneuse de Pierres"],
+ ["el Juez Paciente","la Jueza Paciente","the Patient Judge","le Juge Patient","la Juge Patiente"],
+ ["el Guardián de los Secretos","la Guardiana de los Secretos","the Keeper of Secrets","le Gardien des Secrets","la Gardienne des Secrets"],
+ ["el Que Preguntó por el Horizonte","la Que Preguntó por el Horizonte","the One Who Questioned the Horizon","celui qui Questionna l'Horizon","celle qui Questionna l'Horizon"],
+ ["el Capataz del Amanecer","la Capataz del Amanecer","the Overseer of the Dawn","le Contremaître de l'Aube","la Contremaîtresse de l'Aube"],
+ ["el Inventor Incomprendido","la Inventora Incomprendida","the Misunderstood Inventor","l'Inventeur Incompris","l'Inventrice Incomprise"],
+ ["el Intérprete Dormido","la Intérprete Dormida","the Sleeping Interpreter","l'Interprète Endormi","l'Interprète Endormie"]
+];
+function latinize(raw){
+ const first=raw.split(" ")[0],k=first.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z]/g,"");
+ if(!k)return{n:first,f:false};
+ if(NAMEMAP[k]){const v=NAMEMAP[k];return{n:v.replace("*",""),f:v.endsWith("*")}}
+ let b=first.charAt(0).toUpperCase()+first.slice(1).toLowerCase(),f=false;
+ if(/cio$/i.test(b))b=b.replace(/cio$/i,"tius");
+ else if(/[oe]$/i.test(b))b=b.slice(0,-1)+"us";
+ else if(/a$/i.test(b))f=true;
+ else if(/[iy]$/i.test(b))b=b.slice(0,-1)+"ius";
+ else if(!/(us|as|is|os|es)$/i.test(b))b=b+"us";
+ return{n:b,f};
+}
+function ancientName(name,si,pk,y,m,d){
+ if(!name)return null;const L=latinize(name);
+ let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;h=(h+y*13+m*7+d)>>>0;
+ const pi=PLACE_ANC[pk]!==undefined?PLACE_ANC[pk]:h%ANCPL.length,pl=ANCPL[pi];
+ const plN=typeof pl==="string"?(pl.includes("|")?pl.split("|")[li()]:pl):tr(pl);
+ const e=EPI[si],ep=LANG==="es"?e[L.f?1:0]:LANG==="en"?e[2]:e[L.f?4:3];
+ const of=LANG==="es"?"de ":LANG==="en"?"of ":(/^[aeiouyhéèêàâîôûAEIOUYHÉÈ]/.test(plN)?"d'":"de ");
+ return{first:L.n,full:`${L.n} ${of}${plN}, ${ep}`};
+}
+// ---------- render ----------
+let lens="cn", S={};
+function applyUI(){
+ document.documentElement.lang=LANG;
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=tr(U[el.dataset.i]));
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LANG));
+ const sel=document.getElementById("pl"),cur=sel.value||"none";
+ sel.innerHTML=`<option value="none">${tr(U.none)}</option>`+Object.entries(PLACES).sort((a,b)=>tr(a[1].n).localeCompare(tr(b[1].n))).map(([k,p])=>`<option value="${k}">${tr(p.n)}</option>`).join("");
+ sel.value=cur;
+ buildDate();
+ document.title=tr(U.title);
+ document.getElementById("musicL").textContent=tr(U.music);
+ document.getElementById("nm").placeholder=tr(U.nmPh);
+}
+function getName(){const v=document.getElementById("nm").value.replace(/\s+/g," ").trim();try{localStorage.setItem("cn-name",v)}catch(e){}return v}
+function dim(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+function buildDate(){
+ const D=document.getElementById("dd"),M=document.getElementById("mm"),Y=document.getElementById("yy"),Hh=document.getElementById("hh"),Mi=document.getElementById("mi");
+ const v={d:D.value||"28",m:M.value||"6",y:Y.value||"1965",h:Hh.value,mi:Mi.value||"0"};
+ M.innerHTML=MON[LANG].map((n,i)=>`<option value="${i+1}">${n.charAt(0).toUpperCase()+n.slice(1)}</option>`).join("");M.value=v.m;
+ if(!Y.options.length){let o="";for(let y=2026;y>=1900;y--)o+=`<option value="${y}">${y}</option>`;Y.innerHTML=o}Y.value=v.y;
+ fillDays(+v.d);
+ Hh.innerHTML=`<option value="">${tr(U.noTime)}</option>`+Array.from({length:24},(_,i)=>`<option value="${i}">${String(i).padStart(2,"0")} h</option>`).join("");Hh.value=v.h;
+ if(!Mi.options.length)Mi.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i*5}">${String(i*5).padStart(2,"0")}</option>`).join("");Mi.value=v.mi;
+ Mi.disabled=Hh.value==="";
+ D.setAttribute("aria-label",tr(U.lDay));M.setAttribute("aria-label",tr(U.lMon));Y.setAttribute("aria-label",tr(U.lYear));
+}
+function fillDays(keep){const D=document.getElementById("dd"),n=dim(+document.getElementById("yy").value,+document.getElementById("mm").value);
+ D.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");D.value=String(Math.min(keep,n))}
+function drawConst(sg){
+ let h='<circle cx="50" cy="50" r="48" fill="none" stroke="#2e3768" stroke-width=".6"/>';
+ sg.L.forEach(l=>{h+=`<polyline points="${l.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#d9b46a" stroke-width=".8" stroke-opacity=".7"/>`;l.forEach(p=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#f1e6c4"/>`)});
+ const s=document.getElementById("const");s.innerHTML=h;s.setAttribute("aria-label",tr(sg.n));
+}
+function drawMoon(a){
+ const c=document.getElementById("mc"),x=c.getContext("2d"),r=50,cx=56,cy=56;x.clearRect(0,0,112,112);
+ x.fillStyle="#2e3768";x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+ const ph=a/SYN,k=Math.cos(2*Math.PI*ph),right=ph<.5;
+ x.fillStyle="#f1e6c4";x.beginPath();x.arc(cx,cy,r,-Math.PI/2,Math.PI/2,!right);x.fill();
+ x.fillStyle=k>0?"#2e3768":"#f1e6c4";x.beginPath();x.ellipse(cx,cy,Math.max(.5,Math.abs(k)*r),r,0,0,7);x.fill();
+ if(k>0){x.fillStyle="#2e3768";x.beginPath();x.arc(cx,cy,r,Math.PI/2,-Math.PI/2,!right);x.fill()}
+}
+function ascendant(utcMs,lat,lon){
+ const jd=utcMs/864e5+2440587.5,T=jd-2451545;
+ const lst=((280.46061837+360.98564736629*T+lon)%360+360)%360*Math.PI/180;
+ const e=23.4393*Math.PI/180,f=lat*Math.PI/180;
+ let asc=Math.atan2(Math.cos(lst),-(Math.sin(lst)*Math.cos(e)+Math.tan(f)*Math.sin(e)))*180/Math.PI;
+ return Math.floor(((asc%360)+360)%360/30);
+}
+function render(){
+ const y=+document.getElementById("yy").value,m=+document.getElementById("mm").value,d=+document.getElementById("dd").value;
+ const hv=document.getElementById("hh").value!=="",pk=document.getElementById("pl").value;
+ const place=PLACES[pk];
+ let hh=12,mm=0;if(hv){hh=+document.getElementById("hh").value;mm=+document.getElementById("mi").value}
+ const tz=place?place.tz:0;
+ const utc=Date.UTC(y,m-1,d,hh,mm)-tz*36e5;
+ const si=signOf(m,d),sg=SIGNS[si],a=moonAge(utc),mo=moonInfo(a),ni=nile(m,d),cy=chYear(y,m,d);
+ const doy0=(Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5;
+ S={y,m,d,si,sg,a,cy,doy0,pk,place};
+ const NAME=getName();
+ const AN=ancientName(NAME,si,pk,y,m,d);S.name=AN?AN.full.split(",")[0]:"";S.anc=AN;
+ document.getElementById("ancBox").hidden=!AN;if(AN)document.getElementById("anc").textContent=AN.full;
+ const ds=LANG==="en"?`${MON.en[m-1]} ${d}, ${y}`:`${d} ${LANG==="es"?"de ":""}${MON[LANG][m-1]} ${LANG==="es"?"de ":""}${y}`;
+ document.getElementById("dateTxt").textContent=NAME?`${tr(U.skyOf)} ${NAME} · ${ds}`:ds;
+ document.getElementById("sign").textContent=tr(sg.n);
+ document.getElementById("signMeta").textContent=`${tr(U.elem)} ${tr(ELN[sg.e])} · ${tr(U.ruled)} ${tr(sg.r)}`;
+ document.getElementById("t1").textContent=`${tr(sg.n)} · ${tr(sg.t)}`;
+ document.getElementById("p1").textContent=tr(sg.p);
+ document.getElementById("t2").textContent=`${tr(mo.n)} · ${mo.ill}% ${tr(U.lit)}`;
+ document.getElementById("p2").textContent=tr(mo.p);
+ if(hv&&place){document.getElementById("tA").textContent=`${tr(SIGNS[ascendant(utc,place.c[0],place.c[1])].n)} (${tr(U.approx)})`;document.getElementById("pA").textContent=tr(U.ascYes)}
+ else{document.getElementById("tA").textContent="—";document.getElementById("pA").textContent=tr(U.ascNo)}
+ document.getElementById("t3").textContent=tr(ni[0]);document.getElementById("p3").textContent=tr(ni[1]);
+ document.getElementById("t4").textContent=`${chName(cy)} (${cy})`;document.getElementById("p4").textContent=tr(CHP);
+ document.getElementById("p5").textContent=AN?`${AN.first}: ${tr(sg.m).charAt(0).toLowerCase()+tr(sg.m).slice(1)}`:tr(sg.m);
+ document.getElementById("chron").innerHTML=chronicle(y,m,d,hv,hh,mm);
+ // 3000 BC
+ const s3=SIGNS[sidSign(doy0,-2999)],sNow=SIGNS[sidSign(doy0,y)];
+ const leo=sidSign(doy0,-2999)===4;
+ document.getElementById("p6").textContent=({
+  es:`Ese mismo día del año, el Sol brillaba frente a las estrellas de ${s3.n.es}; hoy, por la precesión, aparece frente a ${sNow.n.es}. La estrella polar no era Polaris sino Thuban, en el Dragón, y las pirámides se orientaron con las estrellas del norte. En Egipto, la salida de Sirio al amanecer anunciaba la crecida del Nilo y abría el año nuevo.${leo?" En esa época el pleno verano caía en Leo: de ahí la antigua asociación del león con la llegada del agua.":""}`,
+  en:`On that same day of the year, the Sun shone against the stars of ${s3.n.en}; today, because of precession, it stands against ${sNow.n.en}. The pole star was not Polaris but Thuban, in Draco, and the pyramids were aligned with the northern stars. In Egypt, Sirius rising at dawn announced the Nile flood and opened the new year.${leo?" Back then high summer fell in Leo: the source of the ancient link between the lion and the coming of the waters.":""}`,
+  fr:`Ce même jour de l'année, le Soleil brillait devant les étoiles du ${s3.n.fr} ; aujourd'hui, à cause de la précession, il se trouve devant les ${sNow.n.fr}. L'étoile polaire n'était pas Polaris mais Thuban, dans le Dragon, et les pyramides furent orientées sur les étoiles du nord. En Égypte, le lever de Sirius à l'aube annonçait la crue du Nil et ouvrait l'année.${leo?" À cette époque, le plein été tombait dans le Lion : d'où l'antique lien entre le lion et l'arrivée des eaux.":""}`
+ })[LANG];
+ document.getElementById("p7").textContent=({
+  es:"Hacia el 3000 a.C. nacía la escritura en Sumer y Egipto se unificaba. Es el mundo del que vienen los relatos más antiguos del Génesis, como el diluvio, que tiene paralelos en textos sumerios. La tradición sitúa a Abraham, que salió de Ur, unos mil años después, y a José, intérprete de los sueños del Faraón sobre siete años de abundancia y siete de sequía, aún más tarde.",
+  en:"Around 3000 BC writing was born in Sumer and Egypt was unified. This is the world the oldest stories of Genesis come from, like the Flood, which has parallels in Sumerian texts. Tradition places Abraham, who left Ur, about a thousand years later, and Joseph, interpreter of Pharaoh's dreams of seven years of plenty and seven of famine, later still.",
+  fr:"Vers 3000 av. J.-C., l'écriture naissait à Sumer et l'Égypte s'unifiait. C'est le monde d'où viennent les plus anciens récits de la Genèse, comme le Déluge, qui a des parallèles dans les textes sumériens. La tradition situe Abraham, parti d'Ur, environ mille ans plus tard, et Joseph, interprète des songes de Pharaon sur sept années d'abondance et sept de famine, plus tard encore."
+ })[LANG];
+ // land
+ const ls=document.getElementById("landSec");
+ if(place){ls.hidden=false;document.getElementById("tL").textContent=tr(place.n);document.getElementById("pL").textContent=tr(place.h);document.getElementById("mins").innerHTML=place.m.map(x=>`<span>${tr(x)}</span>`).join("")}else ls.hidden=true;
+ // mission
+ const mi=MISS[sg.e];document.getElementById("mT").textContent=tr(mi[0]);document.getElementById("mP").textContent=tr(mi[1]);
+ renderLens();setupVoyage();
+}
+function renderLens(){
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===lens));
+ const {y,sg,cy,doy0}=S,el=tr(ELN[sg.e]),list=[];
+ const item=(yr,txt,extra)=>`<li><div class="yr">${fmtY(yr)}</div><div>${tr(txt)}${extra?`<div class="role">${extra}</div>`:""}</div></li>`;
+ const role=yr=>`${tr(U.energy)} ${el.toLowerCase()}: ${tr(ROLES[sg.e][period(yr)])}`;
+ let intro;
+ if(lens==="cn"){
+  intro=({es:`La tradición china cuenta el tiempo en ciclos de 60 años. Si la energía regresa como en la reencarnación, estos fueron años con tu misma combinación, ${chName(cy)}. Es una proyección hacia atrás: el ciclo se usó para contar años mucho después.`,en:`Chinese tradition counts time in 60-year cycles. If energy returns as in reincarnation, these were years with your same combination, ${chName(cy)}. It is a backward projection: the cycle was used to count years much later.`,fr:`La tradition chinoise compte le temps en cycles de 60 ans. Si l'énergie revient comme dans la réincarnation, voici des années de même combinaison, ${chName(cy)}. C'est une projection : le cycle fut utilisé pour compter les années bien plus tard.`})[LANG];
+  const pos=((cy-4)%60+60)%60;
+  [-3060,-2560,-1800,-1300,-560,0,1440,1640,1880].forEach(a=>{const yr=a+((pos-((a-4)%60+60)%60)+60)%60;if(yr<cy)list.push(item(yr,era(yr),role(yr)))});
+ }else if(lens==="pr"){
+  intro=({es:"El eje de la Tierra gira lentamente como un trompo, en un ciclo de unos 26.000 años. Por eso, en tu mismo día de cumpleaños, el Sol aparece frente a constelaciones distintas según la época.",en:"Earth's axis wobbles slowly like a spinning top, in a cycle of about 26,000 years. So on your same birthday, the Sun stands against different constellations depending on the era.",fr:"L'axe de la Terre tourne lentement comme une toupie, en un cycle d'environ 26 000 ans. Ainsi, le jour de ton anniversaire, le Soleil se trouve devant des constellations différentes selon l'époque."})[LANG];
+  [-2999,-1999,-999,1,1000,y].forEach(yr=>{const c=SIGNS[sidSign(doy0,yr)];list.push(item(yr,era(yr),`☉ ${tr(c.n)} · ${role(yr)}`))});
+ }else{
+  intro=({es:"Los egipcios notaron que su calendario de 365 días se desfasaba de Sirio y volvía a coincidir cada 1.460 años: el ciclo sotíaco. Estos son tus ecos en ese gran ciclo.",en:"The Egyptians noticed their 365-day calendar drifted from Sirius and realigned every 1,460 years: the Sothic cycle. These are your echoes in that great cycle.",fr:"Les Égyptiens remarquèrent que leur calendrier de 365 jours se décalait de Sirius et se réalignait tous les 1 460 ans : le cycle sothiaque. Voici tes échos dans ce grand cycle."})[LANG];
+  for(let k=1;k<=4;k++){const yr=y-1460*k;list.push(item(yr,era(yr),role(yr)))}
+ }
+ document.getElementById("lensIntro").textContent=intro;
+ document.getElementById("echo").innerHTML=list.join("");
+}
+// ---------- voyage ----------
+const chart=document.getElementById("chart"),cx=chart.getContext("2d");
+let V={pts:[],names:[],legs:[],total:0,t:0,run:0,last:-1};
+function hav(a,b){const R=3440.07,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function setupVoyage(){
+ const pl=S.place,keys=[...ROUTES[pl?pl.r:"none"]];
+ V.pts=keys.map(k=>WP[k][0]);V.names=keys.map(k=>({n:WP[k][1],p:WP[k][2]}));
+ if(pl){const last=V.pts[V.pts.length-1];if(hav(last,pl.c)>20){V.pts.push(pl.c);V.names.push({n:pl.n,p:pl.h})}}
+ V.legs=[];V.total=0;for(let i=1;i<V.pts.length;i++){const l=hav(V.pts[i-1],V.pts[i]);V.legs.push(l);V.total+=l}
+ const ph=S.a,spring=ph<3.7||ph>25.8||(ph>11.1&&ph<18.4);
+ document.getElementById("hStar").textContent=tr(U.star);
+ document.getElementById("hTide").textContent=spring?({es:"Mareas vivas",en:"Spring tides",fr:"Vives-eaux"})[LANG]:({es:"Mareas muertas",en:"Neap tides",fr:"Mortes-eaux"})[LANG];
+ document.getElementById("tideTxt").textContent=spring?({es:"Sol y Luna alineados: las mareas más grandes del mes.",en:"Sun and Moon aligned: the biggest tides of the month.",fr:"Soleil et Lune alignés : les plus grandes marées du mois."})[LANG]:({es:"Sol y Luna en ángulo: mareas suaves.",en:"Sun and Moon at right angles: gentle tides.",fr:"Soleil et Lune en angle : marées douces."})[LANG];
+ startSail();
+}
+function startSail(){V.t=0;V.last=-1;cancelAnimationFrame(V.run);
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){V.t=1;drawChart();return}
+ const t0=performance.now(),dur=Math.min(26000,6000+V.total*1.2);
+ const step=n=>{V.t=Math.min(1,(n-t0)/dur);drawChart();if(V.t<1)V.run=requestAnimationFrame(step)};V.run=requestAnimationFrame(step)}
+function drawChart(){
+ const dpr=devicePixelRatio||1,W=chart.clientWidth,H=chart.clientHeight;
+ if(chart.width!==W*dpr){chart.width=W*dpr;chart.height=H*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);
+ const lats=V.pts.map(p=>p[0]),lons=V.pts.map(p=>p[1]);
+ let la0=Math.min(...lats)-6,la1=Math.max(...lats)+6,lo0=Math.min(...lons)-8,lo1=Math.max(...lons)+8;
+ const pad=28,sc=Math.min((W-2*pad)/(lo1-lo0),(H-2*pad)/(la1-la0));
+ const ox=(W-(lo1-lo0)*sc)/2,oy=(H-(la1-la0)*sc)/2;
+ const P=p=>[ox+(p[1]-lo0)*sc,oy+(la1-p[0])*sc];
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0f1a33");g.addColorStop(1,"#0b2430");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ // land
+ const drawLand=(ctx,Pf,fill,stroke)=>{ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=1;LAND.forEach(poly=>{ctx.beginPath();poly.forEach((q,i)=>{const z=Pf(q);i?ctx.lineTo(z[0],z[1]):ctx.moveTo(z[0],z[1])});ctx.closePath();ctx.fill();ctx.stroke()})};
+ drawLand(cx,P,"#2b3150","#4a5583");
+ // graticule
+ cx.strokeStyle="rgba(111,179,184,.12)";cx.lineWidth=1;cx.font="10px Karla,sans-serif";cx.fillStyle="rgba(169,172,201,.55)";
+ const stepG=(la1-la0)>60?20:10;
+ for(let la=Math.ceil(la0/stepG)*stepG;la<=la1;la+=stepG){const y=P([la,lo0])[1];cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();cx.fillText(`${Math.abs(la)}°${la>=0?"N":"S"}`,4,y-3)}
+ for(let lo=Math.ceil(lo0/stepG)*stepG;lo<=lo1;lo+=stepG){const x=P([la0,lo])[0];cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}
+ // portolan rhumb lines
+ const rc=P(V.pts[0]);cx.strokeStyle="rgba(217,180,106,.10)";
+ for(let i=0;i<16;i++){const an=i*Math.PI/8;cx.beginPath();cx.moveTo(rc[0],rc[1]);cx.lineTo(rc[0]+Math.cos(an)*2000,rc[1]+Math.sin(an)*2000);cx.stroke()}
+ // compass rose
+ const cr=[W-40,40];cx.strokeStyle="rgba(217,180,106,.6)";cx.beginPath();cx.arc(cr[0],cr[1],16,0,7);cx.stroke();
+ cx.fillStyle="#d9b46a";cx.beginPath();cx.moveTo(cr[0],cr[1]-22);cx.lineTo(cr[0]+4,cr[1]);cx.lineTo(cr[0]-4,cr[1]);cx.fill();cx.fillText("N",cr[0]-3,cr[1]-25);
+ // constellation of birth in sky corner
+ cx.save();cx.translate(12,12);cx.globalAlpha=.55;cx.strokeStyle="#d9b46a";cx.fillStyle="#f1e6c4";
+ S.sg.L.forEach(l=>{cx.beginPath();l.forEach((p,i)=>{const x=p[0]*.6,y=p[1]*.6;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();l.forEach(p=>{cx.beginPath();cx.arc(p[0]*.6,p[1]*.6,1.6,0,7);cx.fill()})});cx.restore();
+ // country names: modern in classical caps, ancient name in italic below
+ const boxes=[];cx.textAlign="center";
+ LBL.forEach(L=>{if(L[4]&&sc<9)return;if(!L[4]&&sc<2.2)return;const z=P([L[0],L[1]]);if(z[0]<20||z[0]>W-20||z[1]<14||z[1]>H-14)return;
+  const t1=tr(L[2]).toUpperCase(),t2=tr(L[3]);cx.font="600 10.5px Cinzel,Georgia,serif";const w=Math.max(cx.measureText(t1).width+t1.length*1.2,70);
+  const bx=[z[0]-w/2,z[1]-11,w,26];if(boxes.some(o=>bx[0]<o[0]+o[2]&&bx[0]+bx[2]>o[0]&&bx[1]<o[1]+o[3]&&bx[1]+bx[3]>o[1]))return;boxes.push(bx);
+  cx.letterSpacing="1.2px";cx.fillStyle="rgba(217,180,106,.88)";cx.fillText(t1,z[0],z[1]);cx.letterSpacing="0px";
+  cx.font="italic 10.5px Karla,sans-serif";cx.fillStyle="rgba(241,230,196,.6)";cx.fillText(t2,z[0],z[1]+12)});
+ cx.textAlign="left";
+ // route
+ const sp=V.pts.map(P);cx.setLineDash([4,5]);cx.strokeStyle="rgba(241,230,196,.35)";cx.lineWidth=1.4;cx.beginPath();sp.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();cx.setLineDash([]);
+ // progress
+ let dist=V.t*V.total,acc=0,seg=0;while(seg<V.legs.length-1&&acc+V.legs[seg]<dist){acc+=V.legs[seg];seg++}
+ const f=V.legs.length?Math.min(1,(dist-acc)/(V.legs[seg]||1)):0;
+ const a=sp[seg],b=sp[Math.min(seg+1,sp.length-1)],sx=a[0]+(b[0]-a[0])*f,sy=a[1]+(b[1]-a[1])*f;
+ cx.strokeStyle="#6fb3b8";cx.lineWidth=2.2;cx.beginPath();cx.moveTo(sp[0][0],sp[0][1]);for(let i=1;i<=seg;i++)cx.lineTo(sp[i][0],sp[i][1]);cx.lineTo(sx,sy);cx.stroke();
+ // waypoints
+ sp.forEach((p,i)=>{const reached=i<=seg+(f>=.999?1:0);cx.fillStyle=reached?"#6fb3b8":"rgba(241,230,196,.5)";cx.beginPath();cx.arc(p[0],p[1],i===sp.length-1?5:3.5,0,7);cx.fill()});
+ // ship: Egyptian vessel with high curved stern, papyrus finial, tall square sail, oars and steering oar
+ cx.save();cx.translate(sx,sy);
+ cx.fillStyle="rgba(111,179,184,.22)";cx.beginPath();cx.arc(0,0,16,0,7);cx.fill();
+ const dir=(b[0]-a[0])<0?-1:1;cx.scale(dir*1.15,1.15);
+ const bob=Math.sin(performance.now()/380)*.8;cx.translate(0,bob);
+ cx.strokeStyle="#8a6a3a";cx.lineWidth=1.1;
+ for(let k=-5;k<=5;k+=3.3){cx.beginPath();cx.moveTo(k,1);cx.lineTo(k-3,7);cx.stroke()}
+ cx.beginPath();cx.moveTo(-11,-2);cx.lineTo(-15,7);cx.stroke();
+ cx.fillStyle="#c89b55";cx.beginPath();
+ cx.moveTo(-16,-11);cx.quadraticCurveTo(-15,-2,-10,1);cx.quadraticCurveTo(0,6,10,1);cx.quadraticCurveTo(14,-1,15,-6);
+ cx.quadraticCurveTo(12,-3,9,-2);cx.lineTo(-9,-2);cx.quadraticCurveTo(-13,-4,-16,-11);cx.closePath();cx.fill();
+ cx.fillStyle="#6fb3b8";cx.beginPath();cx.moveTo(-16,-11);cx.lineTo(-19,-15);cx.lineTo(-16.5,-15.5);cx.lineTo(-14,-15);cx.closePath();cx.fill();
+ cx.strokeStyle="#8a6a3a";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(0,-2);cx.lineTo(0,-24);cx.stroke();
+ cx.fillStyle="rgba(241,230,196,.95)";cx.fillRect(-5.5,-23,11,15);
+ cx.strokeStyle="#8a6a3a";cx.beginPath();cx.moveTo(-6.5,-23);cx.lineTo(6.5,-23);cx.moveTo(-6.5,-8);cx.lineTo(6.5,-8);cx.stroke();
+ cx.fillStyle="#d9b46a";cx.beginPath();cx.arc(10,-1,1,0,7);cx.fill();
+ cx.restore();
+ // overview map
+ const iw=Math.min(170,W*.42),ih=iw*140/360,ix=10,iy=H-ih-10,Q=q=>[ix+(q[1]+180)/360*iw,iy+(80-q[0])/140*ih];
+ cx.save();cx.fillStyle="rgba(13,16,36,.88)";cx.strokeStyle="rgba(217,180,106,.5)";cx.lineWidth=1;cx.fillRect(ix,iy,iw,ih);cx.strokeRect(ix,iy,iw,ih);
+ cx.beginPath();cx.rect(ix,iy,iw,ih);cx.clip();
+ cx.fillStyle="#0b2430";cx.fillRect(ix,iy,iw,ih);
+ cx.lineWidth=.5;drawLand(cx,Q,"#3a4268","#3a4268");
+ const qp=V.pts.map(Q);cx.strokeStyle="rgba(241,230,196,.5)";cx.lineWidth=1;cx.setLineDash([2,2]);cx.beginPath();qp.forEach((z,i)=>i?cx.lineTo(z[0],z[1]):cx.moveTo(z[0],z[1]));cx.stroke();cx.setLineDash([]);
+ const qa=qp[seg],qb=qp[Math.min(seg+1,qp.length-1)],qx=qa[0]+(qb[0]-qa[0])*f,qy=qa[1]+(qb[1]-qa[1])*f;
+ cx.strokeStyle="#6fb3b8";cx.lineWidth=1.6;cx.beginPath();cx.moveTo(qp[0][0],qp[0][1]);for(let i=1;i<=seg;i++)cx.lineTo(qp[i][0],qp[i][1]);cx.lineTo(qx,qy);cx.stroke();
+ const vL=lo0-ox/sc,vR=lo0+(W-ox)/sc,vT=la1+oy/sc,vB=la1-(H-oy)/sc,r1=Q([vT,vL]),r2=Q([vB,vR]);
+ cx.strokeStyle="rgba(217,180,106,.8)";cx.strokeRect(r1[0],r1[1],r2[0]-r1[0],r2[1]-r1[1]);
+ cx.fillStyle="#f1e6c4";cx.beginPath();cx.arc(qx,qy,2.6,0,7);cx.fill();
+ cx.restore();
+ // hud
+ document.getElementById("hNm").textContent=Math.round(dist).toLocaleString(LANG);
+ const idx=f>=.999||V.t>=1?Math.min(seg+1,V.names.length-1):seg;
+ if(idx!==V.last){V.last=idx;const st=V.names[idx];
+  const isOpen=!S.place&&idx===V.names.length-1&&V.t>=1;
+  document.getElementById("stN").textContent=isOpen?tr(U.open):tr(st.n);
+  document.getElementById("stP").textContent=isOpen?tr(U.openP):tr(st.p)}
+}
+addEventListener("resize",()=>{if(S.sg)drawChart()});
+function renderDetail(){
+ document.getElementById("detIntro").textContent=tr(U.detIntro);
+ document.getElementById("detRole").textContent=S.sg?`${S.name?S.name+", ":""}${(S.name?tr(ROLES[S.sg.e][0]):tr(ROLES[S.sg.e][0]).charAt(0).toUpperCase()+tr(ROLES[S.sg.e][0]).slice(1))} · ${tr(S.sg.n)}`:"";
+ document.getElementById("manifest").innerHTML=CARGO.map(c=>`<li><div class="q">${tr(c[0])}</div><div><b>${tr(c[1])}</b><span class="o">${tr(c[2])}</span><p>${tr(c[3])}</p></div></li>`).join("");
+ document.getElementById("gods").innerHTML=GODS.map(g=>`<article class="god"><div class="fn">${tr(g[0])}</div><h4>${g[1]}</h4><div class="eq">${tr(g[2])}</div><p>${tr(g[3])}</p></article>`).join("");
+}
+let lastFocus=null;
+function openDetail(push){renderDetail();const el=document.getElementById("detail");lastFocus=document.activeElement;el.hidden=false;el.scrollTop=0;document.body.style.overflow="hidden";document.getElementById("closeDet").focus();if(push&&location.hash!=="#viaje")location.hash="viaje"}
+function closeDetail(){const el=document.getElementById("detail");if(el.hidden)return;el.hidden=true;document.body.style.overflow="";if(location.hash==="#viaje")history.replaceState(null,"",location.pathname+location.search);if(lastFocus)lastFocus.focus()}
+document.getElementById("openDet").addEventListener("click",()=>openDetail(true));
+document.getElementById("closeDet").addEventListener("click",closeDetail);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});
+addEventListener("hashchange",()=>{location.hash==="#viaje"?openDetail(false):closeDetail()});
+document.getElementById("sail").addEventListener("click",startSail);
+// ---------- events ----------
+let warping=false;
+function timePassage(){
+ if(warping)return;warping=true;
+ const y=+document.getElementById("yy").value,m=+document.getElementById("mm").value,d=+document.getElementById("dd").value;
+ const si=signOf(m,d),dateStr=LANG==="en"?`${MON.en[m-1]} ${d}, ${y}`:`${d} ${LANG==="es"?"de ":""}${MON[LANG][m-1]} ${LANG==="es"?"de ":""}${y}`;
+ const W=document.getElementById("warp"),Y=document.getElementById("wY"),Sx=document.getElementById("wS"),L=document.getElementById("wL");
+ document.getElementById("wK").textContent=tr(U.warpK);
+ Music.start();
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,T=reduce?900:4200,now=new Date().getFullYear();
+ document.body.classList.add("warping");W.hidden=false;requestAnimationFrame(()=>W.classList.add("on"));Stars.warp(1);
+ const t0=performance.now();
+ (function step(n){const t=Math.min(1,(n-t0)/T);L.style.width=(t*100)+"%";
+  let yr,msg;
+  if(t<.45){const k=t/.45,e=k*k;yr=Math.round(now-(now+2999)*e);msg=tr(U.warp1)}
+  else if(t<.85){const k=(t-.45)/.4,e=1-(1-k)*(1-k);yr=Math.round(-2999+(y+2999)*e);msg=tr(U.warp2)}
+  else{yr=y;const nn=document.getElementById("nm").value.trim();const an=ancientName(nn,si,document.getElementById("pl").value,y,m,d);msg=an?`${tr(U.welcome)}, ${an.full.split(",")[0]}`:`${tr(SIGNS[si].n)} · ${dateStr}`}
+  Y.textContent=fmtY(yr<=0?yr:yr);Sx.textContent=msg;
+  if(t<1){requestAnimationFrame(step);return}
+  render();Stars.warp(0);
+  setTimeout(()=>{W.classList.remove("on");document.body.classList.remove("warping");setTimeout(()=>{W.hidden=true;warping=false},520);
+   document.querySelector(".hero").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},700);
+ })(t0);
+}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();timePassage()});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{lens=b.dataset.t;renderLens()}));
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.l;try{localStorage.setItem("cn-lang",LANG)}catch(e){}applyUI();if(S.sg){V.last=-1;render()}if(!document.getElementById("detail").hidden)renderDetail();}));
+try{const n=localStorage.getItem("cn-name");if(n)document.getElementById("nm").value=n}catch(e){}
+try{const s=localStorage.getItem("cn-lang");if(s&&U.title[s])LANG=s}catch(e){}
+applyUI();render();
+["mm","yy"].forEach(id=>document.getElementById(id).addEventListener("change",()=>fillDays(+document.getElementById("dd").value)));
+document.getElementById("hh").addEventListener("change",e=>{document.getElementById("mi").disabled=e.target.value===""});
+if(location.hash==="#viaje")openDetail(false);
+// 3D starfield: earth-sky gradient, stars drift toward the viewer; warp(1) streaks them during the time passage
+const Stars=(function(){const c=document.getElementById("sky"),x=c.getContext("2d");let W,H,dpr,st=[],speed=.00018,target=.00018,last=performance.now();
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const COLS=["#f1e6c4","#ffffff","#cfe3ff","#ffd9a0","#bcd2ff"];
+ function mk(z){return{x:(Math.random()*2-1)*1.6,y:(Math.random()*2-1)*1.2,z:z??Math.random()*.95+.05,c:COLS[Math.random()*COLS.length|0],r:Math.random()*.9+.4}}
+ function rs(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);st=Array.from({length:Math.round(Math.min(700,W*H/1600))},()=>mk())}
+ addEventListener("resize",rs);rs();
+ function bg(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#03050f");g.addColorStop(.45,"#08102b");g.addColorStop(.8,"#13234f");g.addColorStop(1,"#2a3a68");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=x.createRadialGradient(W*.5,H*1.08,10,W*.5,H*1.08,H*.75);r.addColorStop(0,"rgba(231,165,95,.28)");r.addColorStop(.5,"rgba(180,110,120,.08)");r.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=r;x.fillRect(0,0,W,H);
+  const n=x.createRadialGradient(W*.2,H*.25,10,W*.2,H*.25,W*.6);n.addColorStop(0,"rgba(111,179,184,.07)");n.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=n;x.fillRect(0,0,W,H)}
+ function f(n){const dt=Math.min(50,n-last);last=n;speed+=(target-speed)*.04;
+  bg();const cx=W/2,cy=H*.46,fo=Math.min(W,H)*.6,warp=speed>.002;
+  for(const s of st){const pz=s.z;if(!reduce)s.z-=speed*dt;if(s.z<=.02){Object.assign(s,mk(1));continue}
+   const sx=cx+s.x/s.z*fo,sy=cy+s.y/s.z*fo;if(sx<-20||sx>W+20||sy<-20||sy>H+20){Object.assign(s,mk(1));continue}
+   const a=Math.min(1,(1-s.z)*1.3),rad=s.r*(1.2-s.z)*1.6+.2;x.globalAlpha=a;
+   if(warp){const px=cx+s.x/pz*fo,py=cy+s.y/pz*fo;x.strokeStyle=s.c;x.lineWidth=rad;x.beginPath();x.moveTo(px,py);x.lineTo(sx,sy);x.stroke()}
+   else{x.fillStyle=s.c;x.beginPath();x.arc(sx,sy,rad,0,7);x.fill()}}
+  x.globalAlpha=1;requestAnimationFrame(f)}
+ requestAnimationFrame(f);
+ return{warp(on){target=on?.012:.00018}}})();
+// Music: generated live, tuned to A=432 Hz. Deep drone with overtone sweep, frame-drum rhythm (baladi), harp in the hijaz mode on D, singing bowl and sea swell.
+const Music=(function(){let ac,master,rev,on=false,timer,step=0,next=0,started=false,userOff=false;
+ const btn=document.getElementById("music");
+ const D4=432*Math.pow(2,-7/12),HIJ=[0,1,4,5,7,8,10,12,13,16];
+ function impulse(sec){const n=ac.sampleRate*sec,b=ac.createBuffer(2,n,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b}
+ function init(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  rev=ac.createConvolver();rev.buffer=impulse(5);const wet=ac.createGain();wet.gain.value=.55;rev.connect(wet);wet.connect(master);
+  // drone
+  const dl=ac.createBiquadFilter();dl.type="lowpass";dl.frequency.value=600;dl.Q.value=4;const dg=ac.createGain();dg.gain.value=.22;dl.connect(dg);dg.connect(master);dg.connect(rev);
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.05;lg.gain.value=320;lfo.connect(lg);lg.connect(dl.frequency);lfo.start();
+  [[D4/4,"triangle",.5,0],[D4/4,"sine",.6,.4],[D4*3/8,"sine",.3,-.3],[D4/2,"triangle",.25,.5],[D4/2,"sine",.2,-.5]].forEach(([fq,t,g,dt])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=t;o.frequency.value=fq;o.detune.value=dt*10;gg.gain.value=g;o.connect(gg);gg.connect(dl);o.start()});
+  // overtone singing: sawtooth through a narrow sweeping band-pass
+  const saw=ac.createOscillator();saw.type="sawtooth";saw.frequency.value=D4/4;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.Q.value=28;bp.frequency.value=600;
+  const bl=ac.createOscillator(),bg=ac.createGain();bl.frequency.value=.035;bg.gain.value=260;bl.connect(bg);bg.connect(bp.frequency);bl.start();
+  const og=ac.createGain();og.gain.value=.09;saw.connect(bp);bp.connect(og);og.connect(master);og.connect(rev);saw.start();
+  // sea swell
+  const nb=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const nl=ac.createBiquadFilter();nl.type="lowpass";nl.frequency.value=480;const ng=ac.createGain();ng.gain.value=.04;
+  const sl=ac.createOscillator(),sg=ac.createGain();sl.frequency.value=.09;sg.gain.value=.035;sl.connect(sg);sg.connect(ng.gain);sl.start();
+  ns.connect(nl);nl.connect(ng);ng.connect(master);ns.start();
+ }
+ function doum(t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(52,t+.25);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(master);g.connect(rev);o.start(t);o.stop(t+.75)}
+ function tek(t,v){const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);
+  const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=1500;f.Q.value=2.5;const g=ac.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(master);g.connect(rev);s.start(t)}
+ function harp(t,fq,v){[[1,"triangle",1],[2,"sine",.35],[3,"sine",.15]].forEach(([h,ty,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=fq*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+2.8/h);o.connect(g);g.connect(master);g.connect(rev);o.start(t);o.stop(t+3)})}
+ function bowl(t){[[1,.12],[2.76,.05],[5.4,.025]].forEach(([r,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=D4/2*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.05);g.gain.exponentialRampToValueAtTime(.0005,t+9);o.connect(g);g.connect(rev);g.connect(master);o.start(t);o.stop(t+9.5)})}
+ const BPM=66,E=60/BPM/2,PAT=["D","D",0,"t","D",0,"t",0];let note=4;
+ function sched(){while(next<ac.currentTime+.25){const bar=Math.floor(step/8),k=step%8,t=next;
+   if(bar>=2){const p=PAT[k];if(p==="D")doum(t,k===0?.45:.3);else if(p==="t")tek(t,.12);else if(Math.random()<.18)tek(t,.05)}
+   if(k%2===0&&Math.random()<.42){note=Math.max(0,Math.min(HIJ.length-1,note+[-2,-1,-1,1,1,2][Math.random()*6|0]));harp(t,D4*Math.pow(2,HIJ[note]/12),.09);if(Math.random()<.25)harp(t+E,D4*Math.pow(2,HIJ[Math.max(0,note-2)]/12),.06)}
+   if(k===0&&bar%4===0)bowl(t);
+   step++;next+=E}}
+ function start(){if(userOff&&started)return;if(!ac)init();ac.resume();if(on)return;on=true;started=true;next=ac.currentTime+.1;
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(.55,ac.currentTime+3);
+  timer=setInterval(sched,60);btn.setAttribute("aria-pressed","true")}
+ function stop(){if(!on)return;on=false;clearInterval(timer);master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+1.2);setTimeout(()=>{if(!on)ac.suspend()},1400);btn.setAttribute("aria-pressed","false")}
+ btn.addEventListener("click",()=>{if(on){userOff=true;stop()}else{userOff=false;start()}});
+ return{start}})();
+</script>
+
+</body></html>

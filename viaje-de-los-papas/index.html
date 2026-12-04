@@ -1,0 +1,475 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El viaje de los papás · Familia Fernández</title>
+<meta name="description" content="Poli, Ignacio y sus tres niños: el viaje de la familia Fernández, de Ottawa al mundo y más allá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE: tierno, familiar, luminoso; para compartir con los hijos.
+   IDEA: un álbum de viaje que se hojea por estaciones, de Ottawa al cielo.
+   PICTURE: una escena grande que cambia por estación: aguas, velero, piano, la familia.
+   COLOUR and TYPE: azul de agua, ámbar de atardecer, rosa de Poli; Fraunces + Figtree.
+   LAYOUT: escena arriba, luego los tres, el mapa, los compañeros, la música y el cosmos. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#edf2f4,#0f1820);--bg2:light-dark(#e2eaee,#14212b);--ink:light-dark(#1b2630,#e6eef2);--muted:light-dark(#55636f,#9eb1be);
+  --card:light-dark(#fbfdfe,#172530);--line:light-dark(#cfdbe1,#2a3b48);
+  --lake:light-dark(#2a6b8a,#72b6d6);--amber:light-dark(#c97a2c,#eea65c);--rose:light-dark(#b0546c,#e48aa2);--pine:light-dark(#33684d,#83c49e);--violet:light-dark(#5a4e8a,#ab9de2);
+  --display:"Fraunces",Georgia,serif;--body:"Figtree","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+.in{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.kick{font-size:.9rem;color:var(--amber);font-weight:600}
+.sec{padding-block:clamp(44px,7vw,84px)}.alt{background:var(--bg2)}
+.sec h2{font-size:clamp(1.9rem,4.4vw,3rem)}.sec .lead{max-width:62ch;margin-top:.6rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-block:calc(clamp(20px,4vw,44px) + env(safe-area-inset-top,0px)) 8px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.015em}
+.hero h1 i{color:var(--amber)}
+.hero .sub{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.6rem);margin-top:.5rem;max-width:42ch;line-height:1.3}
+.hero .lede{max-width:64ch;margin-top:.8rem;color:var(--muted)}
+.langs{display:flex;gap:6px;float:right}
+.langs button{min-width:44px;min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.2rem .7rem;cursor:pointer;font-size:.85rem;font-weight:600}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="hero"><div class="in">
+  <div class="langs" role="group" aria-label="Idioma / Language / Langue"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
+  <span class="kick" data-t="kick1">Familia Fernández · Ottawa · desde ahora hacia el futuro</span>
+  <h1 data-t="h1">El viaje de los papás: <i>Poli, Ignacio y sus tres niños</i></h1>
+  <p class="sub" data-t="sub">Catalina, Lukas y Miguel: un regalo de Dios. Ellos nos eligieron.</p>
+  <p class="lede" data-t="lede">Un álbum que se hojea por estaciones. Empieza hoy en Ottawa y sigue por Grecia, el Mediterráneo y las aguas que tanto queremos. Después llegan los hijos con sus propias familias, tal vez. Al final, los papás los miran desde el cielo, cuidándolos con amor junto al Creador. Toca «Viajar» o elige una estación.</p>
+</div></header>
+<style>
+.villa{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid #b45a2e;border-radius:14px;padding:12px 16px;margin-top:6px}
+.villa div{flex:1 1 280px}.villa b{display:block;font-family:var(--display);font-size:1.2rem;font-weight:600}.villa span{font-size:.92rem;color:var(--muted)}
+.villa a{display:inline-block;background:#b45a2e;color:#fff;text-decoration:none;border-radius:999px;padding:.5rem 1rem;font-weight:600;min-height:44px;line-height:1.75}
+.villa a.b2{background:transparent;color:var(--ink);border:1px solid #b45a2e}
+</style>
+<div class="in"><div class="villa"><div><b id="v-h">Antes de todo: Villaseca</b><span id="v-p">La casona de adobe de 1890 en Buin, donde se casaron los papás y crecieron los tres niños.</span></div><a id="v-a" href="https://claude.ai/artifact/97gSaARnYC8DFwHevnJUR8">Ver los primeros años →</a><a class="b2" id="v-b" href="https://joseusworld4.blogspot.com/" target="_blank" rel="noopener">El blog de Villaseca</a></div></div>
+
+<style>
+.machine{padding-block:16px 40px}
+.scene{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(10,30,50,.55);background:#9cc8e4}
+.scene svg{display:block;width:100%;height:auto}
+.scene .tag{position:absolute;left:clamp(10px,2.4vw,24px);top:clamp(8px,2vw,18px);font-family:var(--display);font-size:clamp(1.3rem,4vw,2.6rem);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4);line-height:1.05;pointer-events:none;max-width:70%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ctrl .play{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:.6rem 1.15rem;font-weight:600;cursor:pointer;min-height:44px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:1rem}
+.step:hover{border-color:var(--amber)}
+.speed{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.speed button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .85rem;min-height:36px;cursor:pointer;font-size:.88rem}
+.speed button[aria-pressed="true"]{background:var(--amber);color:#fff;border-color:var(--amber)}
+.prog{height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--amber)}
+.dots button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .8rem;cursor:pointer;font-size:.88rem}
+.dots button[aria-current="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+.story{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.story .when{color:var(--amber);font-weight:600;font-size:.9rem}
+.story h3{font-size:clamp(1.5rem,3.2vw,2.1rem);margin:.15rem 0 .5rem}
+.story p{max-width:68ch}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7rem}
+.who span{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem;color:var(--muted)}
+</style>
+<section class="machine" aria-label="El viaje por estaciones"><div class="in">
+  <div class="scene"><div class="tag" id="tag"></div><div id="scene"></div></div>
+  <div class="ctrl"><button class="step" id="prev" type="button" aria-label="Anterior">◀</button><button class="play" id="play" type="button">▶ Viajar</button><button class="step" id="next" type="button" aria-label="Siguiente">▶</button><div class="dots" id="dots" role="group" aria-label="Estaciones"></div></div>
+  <div class="speed" role="group" aria-label="Velocidad"><span id="sp-l">Velocidad:</span><button type="button" data-sp="slow">Lenta</button><button type="button" data-sp="normal">Normal</button><button type="button" data-sp="fast">Rápida</button></div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="story" aria-live="polite"><span class="when" id="s-when"></span><h3 id="s-title"></h3><p id="s-text"></p><div class="who" id="s-who"></div></div>
+</div></section>
+
+<style>
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.kid svg{width:100%;height:auto;border-radius:10px;display:block}
+.kid h3{font-size:1.7rem}.kid .role{color:var(--muted);font-size:.92rem}
+.kid ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.three{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.three h3{font-size:1.5rem}
+.three ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 18px;margin:.6rem 0 0;padding-left:1.1rem}
+</style>
+<section class="sec alt" aria-labelledby="k-h"><div class="in">
+  <span class="kick" data-t="kidsK">Los tres niños</span>
+  <h2 id="k-h" data-t="kidsH">Tres corazones buenos, muy unidos</h2>
+  <p class="lead" data-t="kidsP">Ya son grandes, pero para nosotros siempre serán «los niños». Esto es un poco de lo que vemos en cada uno.</p>
+  <div class="kids" id="kids"></div>
+  <div class="three">
+    <h3 data-t="threeH">Lo que tienen los tres</h3>
+    <ul id="three"></ul>
+  </div>
+</div></section>
+
+<style>
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+.mapwrap svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.places li{border-left:3px solid var(--lake);padding-left:12px}
+.places b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:600}
+.places span{font-size:.93rem;color:var(--muted)}
+@media (max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" aria-labelledby="m-h"><div class="in">
+  <span class="kick" data-t="mapK">Una familia multicultural</span>
+  <h2 id="m-h" data-t="mapH">De Chile al mundo, por tierra, aire y agua</h2>
+  <p class="lead" data-t="mapP">Viajar siempre fue una de las partes más entretenidas de nuestra vida, y casi siempre con música.</p>
+  <div class="mapwrap">
+    <div id="map"></div>
+    <ul class="places" id="places"></ul>
+  </div>
+</div></section>
+
+<style>
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+.pet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.pet svg{width:110px;height:110px;display:block}
+.pet h3{font-size:1.5rem}
+.music{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.music div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.music b{display:block;font-family:var(--display);font-size:1.2rem;font-weight:600}
+.music span{font-size:.88rem;color:var(--muted)}
+</style>
+<section class="sec alt" aria-labelledby="p-h"><div class="in">
+  <span class="kick" data-t="petsK">También son familia</span>
+  <h2 id="p-h" data-t="petsH">Luna, Leo y la música</h2>
+  <div class="pets">
+    <div class="pet"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#f6e3cf"/><g id="luna-mini"></g></svg><div><h3>Luna</h3><p data-t="lunaP">Ha sido parte de nosotros. En este viaje va siempre al lado, y al final cruza los universos junto a los papás.</p></div></div>
+    <div class="pet"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="52" fill="#e3e6f3"/><ellipse cx="55" cy="74" rx="26" ry="18" fill="#e0a35a"/><path d="M80 78 Q100 70 92 50" stroke="#e0a35a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="55" cy="46" r="18" fill="#e0a35a"/><path d="M40 36 L42 18 L52 32 Z M70 36 L68 18 L58 32 Z" fill="#e0a35a"/><path d="M43 33 L44 24 L49 31 Z M67 33 L66 24 L61 31 Z" fill="#f4c9b0"/><circle cx="48" cy="46" r="2.6" fill="#2b2b2b"/><circle cx="62" cy="46" r="2.6" fill="#2b2b2b"/><path d="M52 53 L55 55 L58 53" stroke="#8a4b2a" stroke-width="1.6" fill="none"/><path d="M44 52 h-12 M44 55 h-11 M66 52 h12 M66 55 h11" stroke="#8a4b2a" stroke-width="1"/><path d="M45 62 Q55 58 65 62" stroke="#c9772e" stroke-width="2" fill="none"/></svg><div><h3>Leo</h3><p data-t="leoP">Nuestro gato, que se perdió. Lo guardamos en el corazón; en el cielo de esta página brilla una estrellita con su nombre.</p></div></div>
+  </div>
+  <div class="music" id="musiclist"></div>
+</div></section>
+
+<section class="sec" aria-labelledby="q-h"><div class="in" style="text-align:center">
+  <span class="kick" data-t="qK">Para los más chicos</span>
+  <h2 id="q-h" data-t="qH">Las preguntas de los niños</h2>
+  <p class="lead" data-t="qP" style="margin-inline:auto"></p>
+  <button type="button" class="askbtn" id="ask" data-t="qB">Pregúntale a Clara</button>
+</div></section>
+
+<style>
+.cosmos{background:#05060f;color:#eef0ff}
+.cosmos .kick{color:#ffd27a}.cosmos h2{color:#fff}.cosmos .lead{color:#c9cdf0}
+.cosmos .fig{position:relative;height:clamp(360px,62vw,580px);margin-top:20px}
+.cosmos canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:18px;display:block}
+.end{text-align:center;padding-block:clamp(52px,8vw,100px)}
+.end h2{font-size:clamp(2rem,5.6vw,3.4rem)}
+.end p{max-width:58ch;margin:1rem auto 0;font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2.2vw,1.4rem);line-height:1.45}
+footer{border-top:1px solid var(--line);padding-block:24px 110px;font-size:.88rem;color:var(--muted)}
+</style>
+<style>
+.fgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.fgal figure{margin:0}.fgal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.fgal img.tall{aspect-ratio:3/4}.fgal figcaption{font-size:.88rem;color:var(--muted);margin-top:.35rem}
+</style>
+<section class="sec" aria-labelledby="fg-h"><div class="in">
+  <span class="kick" id="fg-k">En Canadá</span>
+  <h2 id="fg-h">La familia hoy</h2>
+  <p class="lead" id="fg-p">Momentos de los últimos años: la casa de Jalna, las cenas, las celebraciones y Luna siempre presente.</p>
+  <div class="fgal" id="fgal"></div>
+</div></section>
+
+<section class="sec cosmos" aria-labelledby="c-h"><div class="in">
+  <span class="kick" data-t="cosK">Más allá</span>
+  <h2 id="c-h" data-t="cosH">Desde el cielo, cuidándolos</h2>
+  <p class="lead" data-t="cosP">Ignacio y Poli, dos luces que viajan juntas de universo en universo, con Luna a su lado y el piano de Ignacio tocando a Chopin. Abajo, en la Tierra, los tres niños con sus familias, felices, entre perros, flores y gallinas. Arriba, la luz del Creador. Los papás no se van del todo: los miran con atención y los cuidan con amor.</p>
+  <div class="fig"><canvas id="cosmos" aria-label="Animación: dos luces, Ignacio y Poli, cruzan el cielo sobre la Tierra donde está la familia, bajo una luz grande"></canvas></div>
+</div></section>
+
+<section class="end" aria-labelledby="e-h"><div class="in">
+  <span class="kick" data-t="endK">Para Catalina, Lukas y Miguel</span>
+  <h2 id="e-h" data-t="endH">Ustedes nos eligieron</h2>
+  <p data-t="endP">Fuimos de Chile a Canadá, navegamos mares y crecimos entre idiomas. En cada puerto, lo mejor que llevamos fueron ustedes. Sigan viajando, cuidándose y queriéndose como hasta ahora. Donde haya agua, música y una estrella sobre el mar, ahí vamos a estar.</p>
+  <p style="font-style:normal;font-family:var(--body);font-size:1rem;margin-top:1.2rem" data-t="endSig">Con todo nuestro amor, Papá y Mamá</p>
+</div></section>
+
+<footer><div class="in" data-t="foot">Página familiar de la familia Fernández. No muestra datos de dinero; las fechas futuras son sueños, no promesas. Música: Pat Metheny, de la biblioteca de Ignacio. Todas las ilustraciones son dibujos originales de esta página.</div></footer>
+
+<style>
+.musicbtn{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;border:1px solid var(--amber);background:var(--card);color:var(--ink);border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;font-weight:600;box-shadow:0 10px 26px -12px rgba(0,0,0,.45)}
+.musicbtn[aria-pressed="true"]{background:var(--amber);color:#fff}
+.news{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-24px);z-index:70;width:min(440px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border:2px solid var(--amber);border-radius:16px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);opacity:0;transition:opacity .7s,transform .7s;overflow:hidden}
+.news.on{opacity:1;transform:translate(-50%,0)}
+.news .nt{display:flex;justify-content:space-between;gap:10px}
+.news small{display:block;font-size:.78rem;color:var(--amber);font-weight:600}
+.news b{display:block;font-family:var(--display);font-size:1.3rem;font-weight:600;line-height:1.15}
+.news ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.92rem;line-height:1.45}
+.news .x{flex:none;background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;width:36px;height:36px;cursor:pointer}
+.news .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--amber);transform-origin:left}
+.news.on .bar{animation:nb 10s linear forwards}@keyframes nb{to{transform:scaleX(0)}}
+@keyframes floatn{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(16px,-44px);opacity:0}}
+.note{animation:floatn 3.2s ease-out infinite}.note.n2{animation-delay:1.1s}.note.n3{animation-delay:2.1s}
+@keyframes bob{50%{transform:translateY(2px)}}.bob{animation:bob 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.55}}.tw{animation:tw 3s ease-in-out infinite}
+</style>
+<style>
+.askbtn{margin-top:1.2rem;border:0;background:var(--amber);color:#fff;border-radius:999px;padding:.7rem 1.4rem;min-height:44px;font-weight:600;cursor:pointer}
+.clara{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px}
+.clara-btn{display:flex;align-items:center;gap:.55rem;background:var(--ink);color:var(--bg);border:2px solid var(--amber);border-radius:999px;padding:.35rem 1rem .35rem .35rem;cursor:pointer;box-shadow:0 12px 28px -12px rgba(0,0,0,.5)}
+.clara-btn .av{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.2rem}
+.clara-btn .lb{display:flex;flex-direction:column;line-height:1.15;text-align:left}.clara-btn .lb small{font-size:.74rem;opacity:.75}
+.clara-box{width:min(390px,calc(100vw - 28px));max-height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 50px -18px rgba(0,0,0,.5);overflow:hidden}
+.clara-box .hd{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem .9rem;background:var(--ink);color:var(--bg)}
+.clara-box .hd b{font-family:var(--display);font-size:1.3rem;font-weight:600;display:block;line-height:1}.clara-box .hd small{font-size:.78rem;opacity:.8}
+.clara-box .x{background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;width:36px;height:36px;cursor:pointer}
+.clara-box .log{flex:1 1 auto;min-height:120px;overflow:auto;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.55rem}
+.clara-box .msg{max-width:92%;padding:.55rem .75rem;border-radius:12px;font-size:.95rem;line-height:1.5}
+.clara-box .msg.b{background:var(--bg);border:1px solid var(--line);align-self:flex-start}.clara-box .msg.u{background:var(--lake);color:#fff;align-self:flex-end}
+.clara-box .msg .to{display:inline-block;margin-top:.45rem;background:transparent;border:1px solid var(--amber);color:var(--ink);border-radius:999px;padding:.25rem .75rem;font-size:.85rem;cursor:pointer}
+.clara-box .qs{max-height:38vh;overflow:auto;padding:.2rem .9rem .8rem;display:flex;flex-wrap:wrap;gap:.35rem;border-top:1px solid var(--line)}
+.clara-box .gh{width:100%;font-size:.78rem;font-weight:600;color:var(--muted);margin:.55rem 0 .1rem}
+.clara-box .qs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.35rem .75rem;font-size:.88rem;cursor:pointer;text-align:left;line-height:1.3}
+.clara-box .qs button[disabled]{opacity:.45;cursor:default}
+</style>
+<div class="clara" id="clara">
+  <button class="clara-btn" id="clara-btn" type="button" aria-expanded="false" aria-controls="clara-box"><span class="av" aria-hidden="true">C</span><span class="lb"><b data-t="clB">Pregúntale a Clara</b><small data-t="clS">la guía de la familia</small></span></button>
+  <div class="clara-box" id="clara-box" role="dialog" aria-label="Clara" hidden>
+    <div class="hd"><div><b>Clara</b><small data-t="clH">Guía de la familia Fernández</small></div><button class="x" id="clara-x" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="log" id="clara-log" aria-live="polite"></div>
+    <div class="qs" id="clara-qs"></div>
+  </div>
+</div>
+<button class="musicbtn" id="music" type="button" aria-pressed="false">♪ Pat Metheny</button>
+<div class="news" id="news" role="status" hidden>
+  <div class="nt"><div><small data-t="newsE"></small><b data-t="newsH"></b></div><button class="x" id="news-x" type="button" aria-label="Cerrar">✕</button></div>
+  <ul id="newslist"></ul>
+  <span class="bar"></span>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+{
+/* ---------- figuras ---------- */
+function person(x,f,o){const s=o.scale||1,h=v=>v*s,hy=f-h(72);let g="<g>";
+  g+=`<path d="M${x-h(6)} ${f-h(22)} L${x-h(7)} ${f} M${x+h(6)} ${f-h(22)} L${x+h(7)} ${f}" stroke="${o.legs||"#2b3440"}" stroke-width="${h(6)}" stroke-linecap="round"/>`;
+  g+=`<path d="M${x-h(13)} ${f-h(20)} Q${x-h(14)} ${f-h(52)} ${x-h(9)} ${f-h(58)} L${x+h(9)} ${f-h(58)} Q${x+h(14)} ${f-h(52)} ${x+h(13)} ${f-h(20)} Z" fill="${o.body}"/>`;
+  const up=o.wave?h(30):0;
+  g+=`<path d="M${x-h(10)} ${f-h(54)} Q${x-h(17)} ${f-h(40)+up*.2} ${x-h(14)} ${f-h(28)-up*1.6} M${x+h(10)} ${f-h(54)} Q${x+h(17)} ${f-h(40)} ${x+h(14)} ${f-h(28)}" stroke="${o.body}" stroke-width="${h(5)}" stroke-linecap="round" fill="none"/>`;
+  g+=`<circle cx="${x}" cy="${hy}" r="${h(11)}" fill="#efc39f"/>`;
+  if(o.long)g+=`<path d="M${x-h(12)} ${hy+h(2)} Q${x-h(14)} ${hy-h(14)} ${x} ${hy-h(13)} Q${x+h(14)} ${hy-h(14)} ${x+h(12)} ${hy+h(2)} L${x+h(13)} ${hy+h(14)} Q${x+h(9)} ${hy+h(4)} ${x+h(8)} ${hy-h(4)} Q${x} ${hy-h(8)} ${x-h(8)} ${hy-h(4)} Q${x-h(9)} ${hy+h(4)} ${x-h(13)} ${hy+h(14)} Z" fill="${o.hair}"/>`;
+  else g+=`<path d="M${x-h(11.5)} ${hy+h(1)} Q${x-h(12)} ${hy-h(13)} ${x} ${hy-h(12)} Q${x+h(12)} ${hy-h(13)} ${x+h(11.5)} ${hy+h(1)} Q${x+h(8)} ${hy-h(6)} ${x} ${hy-h(6)} Q${x-h(8)} ${hy-h(6)} ${x-h(11.5)} ${hy+h(1)} Z" fill="${o.hair}"/>`;
+  if(o.glasses)g+=`<g stroke="#2b2b2b" stroke-width="${h(1.2)}" fill="none"><circle cx="${x-h(4.5)}" cy="${hy+h(1)}" r="${h(3.2)}"/><circle cx="${x+h(4.5)}" cy="${hy+h(1)}" r="${h(3.2)}"/></g>`;
+  g+=`<path d="M${x-h(3)} ${hy+h(6)} Q${x} ${hy+h(8.5)} ${x+h(3)} ${hy+h(6)}" stroke="#9a5b3f" stroke-width="${h(1.2)}" fill="none" stroke-linecap="round"/>`;
+  if(o.name)g+=`<text x="${x}" y="${f+16}" text-anchor="middle" font-family="Figtree,sans-serif" font-size="10.5" font-weight="600" fill="${o.nameCol||"#1b2630"}">${o.name}</text>`;
+  return g+"</g>";}
+function luna(x,f){let g=`<g>`;
+  g+=`<path d="M${x+22} ${f-8} Q${x+38} ${f-14} ${x+34} ${f-30}" stroke="#3a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="${x+12}" cy="${f-13}" rx="15" ry="13" fill="#8a6644"/>`;
+  g+=`<path d="M${x+2} ${f-24} Q${x+14} ${f-30} ${x+25} ${f-20} L${x+24} ${f-8} Q${x+12} ${f-4} ${x+3} ${f-10} Z" fill="#f07a1f"/>`;
+  g+=`<path d="M${x-2} ${f-24} L${x-3} ${f} M${x+5} ${f-22} L${x+4} ${f}" stroke="#8a6644" stroke-width="5" stroke-linecap="round"/><path d="M${x-6} ${f-30} L${x-2} ${f-40} L${x+6} ${f-26} Z" fill="#8a6644"/>`;
+  g+=`<path d="M${x-12} ${f-44} L${x-16} ${f-62} L${x-5} ${f-46} Z M${x-2} ${f-46} L${x+4} ${f-63} L${x+7} ${f-43} Z" fill="#4a3424"/><circle cx="${x-4}" cy="${f-40}" r="9" fill="#8a6644"/>`;
+  g+=`<ellipse cx="${x-13}" cy="${f-36}" rx="7.5" ry="4.6" fill="#3a2a1e"/><circle cx="${x-19.5}" cy="${f-37.5}" r="2" fill="#111"/><circle cx="${x-6}" cy="${f-43}" r="1.5" fill="#111"/>`;
+  return g+`</g>`;}
+const piano=(x,f)=>`<g><rect x="${x}" y="${f-56}" width="60" height="52" rx="3" fill="#1f1a18"/><rect x="${x-4}" y="${f-60}" width="68" height="7" rx="2" fill="#2e2622"/><rect x="${x+5}" y="${f-50}" width="50" height="14" fill="#3a302a"/><text x="${x+30}" y="${f-40}" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#e8d9b0">Chopin</text><rect x="${x-6}" y="${f-32}" width="72" height="7" fill="#f4efe6" stroke="#1f1a18"/><path d="M${x} ${f-32}v4M${x+6} ${f-32}v4M${x+18} ${f-32}v4M${x+24} ${f-32}v4M${x+30} ${f-32}v4M${x+42} ${f-32}v4M${x+48} ${f-32}v4M${x+60} ${f-32}v4" stroke="#1f1a18" stroke-width="2.5"/><path d="M${x+4} ${f-4}v4M${x+56} ${f-4}v4" stroke="#1f1a18" stroke-width="3"/></g>`;
+const notes=(x,y)=>`<g font-family="Georgia,serif" font-size="18" fill="#fff"><text class="note" x="${x}" y="${y}">♪</text><text class="note n2" x="${x+12}" y="${y-10}">♫</text><text class="note n3" x="${x-8}" y="${y-14}">♪</text></g>`;
+const sail=(x,y,c,sc=1)=>`<g class="bob" transform="translate(${x} ${y}) scale(${sc})"><path d="M-30 0 L30 0 L22 10 L-22 10 Z" fill="#f4efe6" stroke="#2c3e50" stroke-width="1.5"/><path d="M0 -2 V-62" stroke="#2c3e50" stroke-width="2"/><path d="M2 -60 V-6 H34 Z" fill="#fff"/><path d="M-2 -54 V-8 H-26 Z" fill="${c}"/></g>`;
+const ferry=(x,y)=>`<g class="bob" transform="translate(${x} ${y})"><path d="M-60 0 H60 L50 16 H-52 Z" fill="#f4f4f4" stroke="#2c3e50" stroke-width="1.5"/><rect x="-40" y="-16" width="70" height="16" fill="#fff" stroke="#2c3e50"/><rect x="-28" y="-28" width="40" height="12" fill="#fff" stroke="#2c3e50"/><rect x="18" y="-38" width="10" height="22" fill="#1f5fae"/><g fill="#7fb7e0"><rect x="-34" y="-11" width="8" height="6"/><rect x="-20" y="-11" width="8" height="6"/><rect x="-6" y="-11" width="8" height="6"/><rect x="8" y="-11" width="8" height="6"/></g></g>`;
+const plane=(x,y,txt)=>`<g><path d="M${x-210} ${y+40} Q${x-110} ${y+20} ${x-6} ${y+2}" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".8"/><g transform="translate(${x} ${y}) rotate(-10)"><path d="M-16 0 L16 0 Q20 0 20 2 Q20 4 16 4 L-16 4 Z" fill="#fff"/><path d="M-2 2 L-10 -10 L-5 -10 L6 2 Z M-2 2 L-10 14 L-5 14 L6 2 Z M-16 2 L-20 -5 L-16 -5 L-12 2 Z" fill="#fff"/></g><text x="${x+28}" y="${y-4}" font-family="Figtree,sans-serif" font-size="13" font-weight="600" fill="#fff">${txt}</text></g>`;
+const hen=(x,f)=>`<g><ellipse cx="${x}" cy="${f-9}" rx="10" ry="8" fill="#fff7ea"/><path d="M${x-8} ${f-12} L${x-14} ${f-20} L${x-6} ${f-16} Z" fill="#fff7ea"/><circle cx="${x+8}" cy="${f-18}" r="5" fill="#fff7ea"/><circle cx="${x+8}" cy="${f-24}" r="2.6" fill="#e2453a"/><path d="M${x+12} ${f-19} l5 1.5 l-5 1.5 Z" fill="#f2a33a"/><path d="M${x-2} ${f-3}v3M${x+3} ${f-3}v3" stroke="#f2a33a" stroke-width="1.6"/></g>`;
+const flower=(x,f,c)=>`<g><path d="M${x} ${f} V${f-22}" stroke="#4f9a55" stroke-width="2"/>${[0,1,2,3,4].map(k=>`<circle cx="${(x+Math.cos(k*1.2566)*4.5).toFixed(1)}" cy="${(f-22+Math.sin(k*1.2566)*4.5).toFixed(1)}" r="3.6" fill="${c}"/>`).join("")}<circle cx="${x}" cy="${f-22}" r="2.6" fill="#ffd84a"/></g>`;
+const dog=(x,f,c)=>`<g><ellipse cx="${x}" cy="${f-12}" rx="13" ry="7" fill="${c}"/><circle cx="${x+13}" cy="${f-19}" r="6" fill="${c}"/><path d="M${x+10} ${f-24} l2 -8 l4 7 Z" fill="${c}"/><path d="M${x-8} ${f-8}v8M${x-3} ${f-8}v8M${x+5} ${f-8}v8M${x+9} ${f-8}v8M${x-12} ${f-14} l-8 -7" stroke="${c}" stroke-width="3" stroke-linecap="round"/></g>`;
+const star=(x,y,lbl,big)=>{const r=big?1:.6;return `<g class="tw"><circle cx="${x}" cy="${y}" r="${26*r}" fill="url(#sg)"/><path d="M${x} ${y-16*r} L${x+4*r} ${y-4*r} L${x+16*r} ${y} L${x+4*r} ${y+4*r} L${x} ${y+16*r} L${x-4*r} ${y+4*r} L${x-16*r} ${y} L${x-4*r} ${y-4*r} Z" fill="#fff6c8"/></g><text x="${x}" y="${y+30*r+8}" text-anchor="middle" font-family="Figtree,sans-serif" font-size="12" fill="#fff">${lbl}</text>`;};
+
+/* ---------- estaciones ---------- */
+const KIDS=[["Catalina","#b04a8a","#3a2418",true],["Miguel","#c9772e","#3a2a20",false],["Lukas","#3c7d6a","#2a1d15",false]];
+const VIS=[{bg:"lake",sky:["#7fb7e0","#d9eef8"]},{bg:"greece",sky:["#5fb0e8","#e9f6fb"]},{bg:"lake",sky:["#6fa6d6","#f4e2bd"]},{bg:"med",sky:["#7aa9d8","#f6e2c4"]},{bg:"lake",sky:["#6a72b0","#f2b48a"]},{bg:"lake",sky:["#3b3d78","#f08f6a"]},{bg:"heaven",sky:["#161a44","#4a3f7a"]}];
+const ST=new Proxy([],{get:(a,k)=>{const s=T().st;if(k==="length")return s.length;const i=+k;if(Number.isInteger(i)&&s[i])return Object.assign({short:s[i][0],when:s[i][1],title:s[i][2],text:s[i][3],who:s[i][4]},VIS[i]);return a[k];}});
+
+function scene(i){const st=ST[i],night=i>=5;
+  let s=`<svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${st.title}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st.sky[0]}"/><stop offset="1" stop-color="${st.sky[1]}"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff8d8"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/></radialGradient><radialGradient id="cr" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><rect width="800" height="440" fill="url(#sky)"/>`;
+  if(i>=4)[[60,40],[150,90],[240,30],[470,40],[620,30],[720,80],[760,30],[520,95],[330,60]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="1.4" fill="#fff" opacity="${i>=5?.9:.45}"/>`;});
+  if(i<5){const sx=[120,640,560,600,680][i],sy=[70,64,80,90,190][i];s+=`<circle cx="${sx}" cy="${sy}" r="56" fill="#ffe9a8" opacity=".35"/><circle cx="${sx}" cy="${sy}" r="24" fill="${i===4?"#ff9a5c":"#fff3b0"}"/>`;}
+  if(st.bg==="lake"&&i!==6){s+=`<path d="M0 270 L0 210 L70 175 L130 205 L200 160 L270 210 L330 185 L400 240 L430 270 Z" fill="${night?"#4a3f72":"#8a9ac0"}"/>`;
+    s+=`<g><rect x="585" y="230" width="140" height="84" fill="#e8e2d8"/><path d="M575 234 L655 176 L735 234 Z" fill="#4e5d6c"/><rect x="640" y="272" width="24" height="42" fill="#7a4e2e"/><rect x="600" y="246" width="26" height="22" fill="${i>=4?"#ffd98a":"#cfe8f4"}" stroke="#fff" stroke-width="2"/><rect x="684" y="246" width="26" height="22" fill="${i>=4?"#ffd98a":"#cfe8f4"}" stroke="#fff" stroke-width="2"/><text x="655" y="226" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" fill="#fff">Jalna</text></g>`;
+    {const w=i>=4?"#ffd98a":"#9fb8c8",st2=night?"#b9ae95":"#d8cdb0",rf=night?"#3f5a52":"#5f8f7e";
+    s+=`<g><rect x="440" y="246" width="136" height="24" fill="${st2}"/><path d="M436 247 L446 236 L570 236 L580 247 Z" fill="${rf}"/><rect x="442" y="232" width="12" height="16" fill="${st2}"/><path d="M440 233 L448 222 L456 233 Z" fill="${rf}"/><rect x="562" y="232" width="12" height="16" fill="${st2}"/><path d="M560 233 L568 222 L576 233 Z" fill="${rf}"/>`;
+    s+=`<g fill="${w}">${[452,464,476,488,528,540,552,564].map(x=>`<rect x="${x}" y="252" width="5" height="8" rx="2"/>`).join("")}</g>`;
+    s+=`<rect x="500" y="200" width="16" height="70" fill="${st2}"/><path d="M498 202 L508 184 L518 202 Z" fill="${rf}"/><circle cx="508" cy="212" r="3.5" fill="#fff" stroke="#6b6250" stroke-width=".8"/><rect x="505" y="222" width="6" height="10" rx="3" fill="${w}"/><rect x="504" y="252" width="8" height="18" rx="4" fill="#6b4a32"/>`;
+    s+=`<path d="M508 184 V160" stroke="#555" stroke-width="1.2"/><g transform="translate(508.6 160)"><rect width="24" height="12" fill="#fff"/><rect width="6" height="12" fill="#d52b1e"/><rect x="18" width="6" height="12" fill="#d52b1e"/><path d="M12 2.2 L13 4.2 L14.6 3.6 L14 6.2 L15.6 5.8 L14.4 7.6 L12.4 7.4 L12.4 9.8 L11.6 9.8 L11.6 7.4 L9.6 7.6 L8.4 5.8 L10 6.2 L9.4 3.6 L11 4.2 Z" fill="#d52b1e"/></g></g>`;}}
+  if(st.bg==="greece"){s+=`<path d="M380 272 L440 214 L520 200 L600 220 L680 272 Z" fill="#d8c79a"/><g fill="#fff" stroke="#b9c9d2"><rect x="470" y="226" width="30" height="26"/><rect x="504" y="214" width="30" height="38"/><rect x="538" y="230" width="38" height="22"/><rect x="580" y="236" width="26" height="18"/></g><path d="M504 214 a15 15 0 0 1 30 0 Z" fill="#1f5fae"/><rect x="514" y="230" width="9" height="12" fill="#1f5fae"/><rect x="548" y="236" width="9" height="9" fill="#1f5fae"/>`+plane(300,96,T().ui.toAthens);}
+  if(st.bg==="med"){s+=`<path d="M0 270 L0 160 L70 130 L150 170 L230 200 L290 270 Z" fill="#9f9a74"/><path d="M800 270 L800 150 L720 120 L640 170 L560 210 L500 270 Z" fill="#8f8a66"/><g fill="#f6efe2" stroke="#b08a60"><rect x="160" y="222" width="18" height="16"/><rect x="180" y="216" width="16" height="22"/><rect x="198" y="226" width="18" height="12"/><rect x="540" y="218" width="18" height="18"/><rect x="560" y="224" width="16" height="12"/></g><text x="190" y="210" text-anchor="middle" font-family="Figtree,sans-serif" font-size="12" font-weight="600" fill="#fff">Portbou</text><path d="M430 300 Q560 290 690 286" stroke="#fff" stroke-width="2" stroke-dasharray="5 6" fill="none"/><text x="700" y="290" font-family="Figtree,sans-serif" font-size="12" font-weight="600" fill="#fff">${T().ui.toMar}</text>`+plane(560,70,T().ui.toPB);}
+  if(st.bg==="heaven"){s+=`<rect x="0" y="0" width="800" height="300" fill="url(#cr)"/><text x="400" y="36" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="15" fill="#fff6d0">${T().ui.creator}</text>`+star(320,96,"Ignacio",1)+star(480,96,"Poli",1)+star(400,150,"Luna",0)+star(690,60,"Leo",0);
+    s+=`<g opacity=".5"><path d="M320 126 Q340 230 300 330 M480 126 Q470 230 520 330" stroke="#fff6c8" stroke-width="1.5" stroke-dasharray="3 7" fill="none"/></g>`;}
+  // aguas
+  s+=`<rect x="0" y="268" width="800" height="70" fill="${night?"#3e3d78":"#3f86ad"}"/><g stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M40 290 h40 M140 305 h60 M300 285 h40 M470 300 h50 M620 290 h40"/></g>`;
+  if(i===5)s+=star(470,70,"Ignacio",1)+`<path d="M450 290 h40 M458 300 h24" stroke="#fff6c8" stroke-width="3" opacity=".6"/>`;
+  // barcos
+  if(i===1){s+=sail(260,300,"#2a6b8a",1.45)+`<g fill="#efc39f">${[226,240,254,268,282,296,310].map(x=>`<circle cx="${x}" cy="292" r="3.2"/>`).join("")}</g><text x="268" y="330" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" font-weight="600" fill="#fff">Beneteau 48</text>`;}
+  if(i===2)s+=sail(250,304,"#e9a24f");
+  if(i===3)s+=sail(330,304,"#e9a24f")+sail(420,310,"#5a8fd0",.8);
+  if(i===4)s+=sail(220,306,"#e9a24f",.85);
+  if(i===5)s+=sail(250,302,"#e9a24f")+`<circle cx="262" cy="298" r="3.4" fill="#efc39f"/><circle cx="244" cy="299" r="2.6" fill="#efc39f"/>`;
+  if(i===6)s+=sail(620,304,"#e9a24f",.85);
+  // tierra
+  const gc=st.bg==="greece"?"#e8d6a8":st.bg==="med"?"#d9c7a0":night?"#4e5e44":"#6ea35a";
+  s+=`<path d="M0 334 Q200 322 400 332 T800 330 L800 440 L0 440 Z" fill="${gc}"/>`;
+  if(i===4||i===6){[[90,"#ff7aa8"],[110,"#ffd84a"],[740,"#a98bff"],[762,"#ff6b6b"],[380,"#ff9ec7"]].forEach(f=>{s+=flower(f[0],414,f[1]);});s+=hen(140,416)+hen(166,418)+dog(700,416,"#c58a4f");}
+  const nc=night?"#fff":"#1b2630";
+  // papás
+  if(i<=4){s+=piano(300,412)+notes(330,340);
+    s+=person(400,412,{scale:1.05,body:"#2f5d7c",hair:i>=4?"#d8d6d2":"#7d756e",glasses:true,name:"Ignacio",nameCol:nc});}
+  if(i===5)s+=piano(300,412)+notes(330,340)+`<rect x="308" y="396" width="44" height="5" rx="2" fill="#8a6a48"/>`;
+  if(i<=5)s+=person(452,412,{scale:.97,body:"#b0546c",hair:i>=4?"#e4e1dc":"#5a3a2a",long:true,name:"Poli",nameCol:nc})+(i===1?"":luna(494,413));
+  // los niños, ya grandes
+  const kpos=i===6?[300,400,520]:[200,610,670];
+  if([0,2,4,5,6].includes(i))KIDS.forEach((k,j)=>{s+=person(kpos[j],412,{scale:.88,body:k[1],hair:k[2],long:k[3],name:k[0],nameCol:nc,wave:i===6});});
+  if(i>=4){const gp=i===6?[[326,.42],[352,.36],[426,.4],[546,.42],[570,.36]]:[[226,.42],[250,.36],[636,.4],[696,.42],[720,.36]];
+    gp.forEach((g,j)=>{s+=`<g opacity=".85">`+person(g[0],414,{scale:g[1],body:["#e07a5f","#81b29a","#f2cc8f","#7aa6c2","#c97a9b"][j],hair:"#4a3020",wave:i===6})+`</g>`;});}
+  if(i===3){s+=person(570,412,{scale:.94,body:"#4a6fa5",hair:"#c9a46a",long:true,name:"Judith",nameCol:nc})+person(620,412,{scale:.98,body:"#7a4b6a",hair:"#9a9690",glasses:true,name:"Jean Pierre",nameCol:nc});}
+  if(i===2||i===4)s+=dog(150,416,"#3a2a1e");
+  return s+`</svg>`;}
+
+/* ---------- control ---------- */
+const $=id=>document.getElementById(id);
+let cur=0,timer=null;
+function dots(){$("dots").innerHTML=T().st.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join("");}
+function show(i){cur=i;$("scene").innerHTML=scene(i);$("tag").textContent=ST[i].when;$("s-when").textContent=T().ui.stOf.replace("{a}",i+1).replace("{b}",ST.length)+" · "+ST[i].when;$("s-title").textContent=ST[i].title;$("s-text").textContent=ST[i].text;$("s-who").innerHTML=ST[i].who.map(w=>`<span>${w}</span>`).join("");
+  document.querySelectorAll("#dots button").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.i===i)));}
+let SPEED="slow";try{SPEED=localStorage.getItem("fam-speed")||"slow";}catch(e){}
+const BASE={slow:16000,normal:11000,fast:6000};
+const SPL={es:["Velocidad:","Lenta","Normal","Rápida"],en:["Speed:","Slow","Normal","Fast"],fr:["Vitesse :","Lente","Normale","Rapide"]};
+function paintSpeed(){const L=SPL[window.LANG]||SPL.es;$("sp-l").textContent=L[0];document.querySelectorAll(".speed button").forEach((b,k)=>{b.textContent=L[k+1];b.setAttribute("aria-pressed",String(b.dataset.sp===SPEED));});}
+function bar(ms){const p=$("prog");p.style.transition="none";p.style.width="0";if(ms){void p.offsetWidth;p.style.transition=`width ${ms}ms linear`;p.style.width="100%";}}
+function holdFor(){return BASE[SPEED]||BASE.slow;}
+function stop(){clearTimeout(timer);timer=null;$("play").textContent=T().ui.play;bar(0);}
+function tick(){if(cur>=ST.length-1){stop();return;}show(cur+1);const d=holdFor();bar(d);timer=setTimeout(tick,d);}
+function play(){if(timer){stop();return;}if(cur>=ST.length-1)show(0);$("play").textContent=T().ui.pause;const d=holdFor();bar(d);timer=setTimeout(tick,d);}
+$("play").addEventListener("click",play);
+document.querySelectorAll(".speed button").forEach(b=>b.addEventListener("click",()=>{SPEED=b.dataset.sp;try{localStorage.setItem("fam-speed",SPEED);}catch(e){}paintSpeed();if(timer){stop();play();}}));
+$("prev").addEventListener("click",()=>{stop();show(Math.max(0,cur-1));});
+$("next").addEventListener("click",()=>{stop();show(Math.min(ST.length-1,cur+1));});
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();show(+b.dataset.i);}});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stop();show(Math.min(ST.length-1,cur+1));}if(e.key==="ArrowLeft"){stop();show(Math.max(0,cur-1));}});
+window.goSt=i=>{stop();show(i);document.querySelector(".machine").scrollIntoView({block:"start"});};
+
+/* ---------- los tres ---------- */
+const KV=[{n:"Catalina",age:26,c:"#b04a8a",h:"#3a2418",long:true},{n:"Miguel",age:24,c:"#c9772e",h:"#3a2a20"},{n:"Lukas",age:22,c:"#3c7d6a",h:"#2a1d15"}];
+const ageNow=a=>a+Math.max(0,new Date().getFullYear()-2026);
+function kids(){const KD=KV.map((v,i)=>Object.assign({role:T().kd[i][0],li:T().kd[i][1]},v));
+$("kids").innerHTML=KD.map(k=>`<article class="kid"><svg viewBox="0 0 320 120" aria-hidden="true"><rect width="320" height="120" fill="${k.c}" opacity=".16"/><path d="M0 92 Q160 80 320 92 V120 H0 Z" fill="${k.c}" opacity=".28"/>${person(160,108,{scale:1.05,body:k.c,hair:k.h,long:k.long})}<text x="60" y="50" font-family="Georgia,serif" font-size="22" fill="${k.c}">♪</text><text x="250" y="40" font-family="Georgia,serif" font-size="20" fill="${k.c}">✦</text></svg><span class="role">${k.role} · ${T().ui.age.replace("{n}",ageNow(k.age))}</span><h3>${k.n}</h3><ul>${k.li.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");}
+
+/* ---------- mapa ---------- */
+function drawMap(){const M=T().map,P={chile:[150,300],can:[210,70],usa:[170,140],ita:[520,120],esp:[430,132],bcn:[455,118],pal:[470,152],gre:[575,145],pb:[448,104],mar:[420,178]};Object.keys(P).forEach(k=>P[k].push(M[k]));
+ let s=`<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de los viajes de la familia"><rect width="640" height="340" fill="var(--card)"/>`;
+ s+=`<path d="M120 40 Q200 20 270 60 Q280 120 230 160 Q200 200 170 230 Q150 280 160 320 L140 320 Q130 260 150 210 Q130 170 110 130 Q90 80 120 40 Z" fill="var(--pine)" opacity=".16"/><path d="M400 70 Q470 50 560 80 Q620 110 600 170 Q560 200 480 190 Q420 200 400 160 Q380 110 400 70 Z" fill="var(--pine)" opacity=".16"/>`;
+ const arc=(a,b,c,d)=>{const A=P[a],B=P[b],mx=(A[0]+B[0])/2,my=Math.min(A[1],B[1])-(d||60);return `<path d="M${A[0]} ${A[1]} Q${mx} ${my} ${B[0]} ${B[1]}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 6"/>`;};
+ s+=arc("chile","can","var(--amber)",40)+arc("can","usa","var(--lake)",20)+arc("can","ita","var(--lake)",60)+arc("can","esp","var(--lake)",40)+arc("bcn","pal","var(--rose)",10)+arc("esp","gre","var(--rose)",40)+arc("pb","mar","var(--violet)",-10);
+ Object.values(P).forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--ink)"/>`;});
+ const lab=[["chile",12,4],["can",10,-8],["usa",-12,4,"end"],["ita",10,4],["esp",-10,18,"end"],["bcn",10,0],["pal",10,8],["gre",10,4],["pb",-8,-8,"end"],["mar",-10,4,"end"]];
+ lab.forEach(l=>{const p=P[l[0]];s+=`<text x="${p[0]+l[1]}" y="${p[1]+l[2]}" text-anchor="${l[3]||"start"}" font-family="Figtree,sans-serif" font-size="12" fill="var(--ink)">${p[2]}</text>`;});
+ s+=`<g transform="translate(300 290)"><path d="M-18 0 L18 0 L13 7 L-13 7 Z" fill="var(--card)" stroke="var(--ink)"/><path d="M0 -1 V-32" stroke="var(--ink)" stroke-width="2"/><path d="M2 -30 V-5 H18 Z" fill="var(--amber)"/></g><text x="330" y="294" font-family="Figtree,sans-serif" font-size="12" fill="var(--muted)">${M.by}</text>`;
+ $("map").innerHTML=s+`</svg>`;}
+$("luna-mini").innerHTML=luna(52,92).replace("<g>","<g transform=\"translate(8 -6)\">");
+window.applyLang=l=>{window.LANG=l;try{localStorage.setItem("fam-lang",l);}catch(e){}document.documentElement.lang=l;const t=T().t;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(v!==undefined)e.innerHTML=v;});
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+ $("three").innerHTML=T().three.map(x=>`<li>${x}</li>`).join("");
+ $("places").innerHTML=T().places.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join("");
+ $("musiclist").innerHTML=T().music.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
+ $("newslist").innerHTML=T().news.map(x=>`<li>${x}</li>`).join("");
+ $("dots").setAttribute("aria-label",T().ui.stations);$("news-x").setAttribute("aria-label",T().ui.close);$("clara-x").setAttribute("aria-label",T().ui.close);
+ dots();kids();drawMap();stop();show(cur);paintSpeed();if(window.reClara)reClara();if(window.reMusic)reMusic();};
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.lang)));
+}
+</script>
+<script>
+{/* Cosmos: los papás como luces sobre la Tierra, bajo la luz del Creador */
+const cv=document.getElementById("cosmos");
+if(cv&&cv.getContext){const ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,stars=[],tI=[],tP=[],tL=[],t0=performance.now(),vis=true;const rnd=(a,b)=>a+Math.random()*(b-a);
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.round(W*H/2600)},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.3,1.4),a:rnd(.3,1),s:rnd(.05,.3)}));}
+size();addEventListener("resize",size);
+const path=u=>{const x=((u%1)+1)%1*(W+160)-80;return [x,H*.42+Math.sin(u*6.283*1.3)*H*.18+Math.sin(u*6.283*3.1)*H*.05];};
+function earth(t){const R=Math.min(W*.46,H*.6),ex=W*.5,ey=H*.78+R,s=Math.max(.55,Math.min(1.05,R/320)),A=40*s;
+ const at=ctx.createRadialGradient(ex,ey,R*.96,ex,ey,R*1.12);at.addColorStop(0,"rgba(120,190,255,.55)");at.addColorStop(1,"rgba(120,190,255,0)");ctx.fillStyle=at;ctx.beginPath();ctx.arc(ex,ey,R*1.12,0,6.283);ctx.fill();
+ ctx.save();const sea=ctx.createRadialGradient(ex-R*.3,ey-R*.85,R*.1,ex,ey,R);sea.addColorStop(0,"#5bb0ea");sea.addColorStop(1,"#123e7a");ctx.fillStyle=sea;ctx.beginPath();ctx.arc(ex,ey,R,0,6.283);ctx.fill();ctx.clip();
+ ctx.fillStyle="#4f9a55";[[-.42,.1,.24,.08],[.02,.06,.3,.09],[.46,.16,.2,.08],[-.12,.26,.26,.11]].forEach(c=>{ctx.beginPath();ctx.ellipse(ex+R*c[0],ey-R+R*c[1],R*c[2],R*c[3],c[0]*.6,0,6.283);ctx.fill();});ctx.restore();
+ const pos=(a,dx)=>{const g=a+dx/R;return [ex+R*Math.sin(g),ey-R*Math.cos(g),g];};
+ const pers=(h,col,hair,ph)=>{const w=Math.sin(t*3+ph);ctx.lineCap="round";ctx.strokeStyle="#2c3550";ctx.lineWidth=h*.1;ctx.beginPath();ctx.moveTo(-h*.08,0);ctx.lineTo(-h*.06,-h*.32);ctx.moveTo(h*.08,0);ctx.lineTo(h*.06,-h*.32);ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,-h*.5,h*.15,h*.2,0,0,6.283);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=h*.09;ctx.beginPath();ctx.moveTo(-h*.12,-h*.62);ctx.lineTo(-h*.32,-h*(.9+.08*w));ctx.moveTo(h*.12,-h*.62);ctx.lineTo(h*.32,-h*(.9-.08*w));ctx.stroke();
+  ctx.fillStyle="#f0c8a4";ctx.beginPath();ctx.arc(0,-h*.84,h*.13,0,6.283);ctx.fill();ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,-h*.87,h*.135,Math.PI,0);ctx.fill();};
+ const dog=(h,col,ph)=>{const wg=Math.sin(t*8+ph);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,-h*.32,h*.32,h*.15,0,0,6.283);ctx.fill();ctx.beginPath();ctx.arc(h*.32,-h*.5,h*.14,0,6.283);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=h*.08;ctx.lineCap="round";ctx.beginPath();[-.22,-.1,.12,.22].forEach(x=>{ctx.moveTo(h*x,-h*.22);ctx.lineTo(h*x,0);});ctx.moveTo(-h*.3,-h*.38);ctx.lineTo(-h*.5,-h*(.6+wg*.12));ctx.stroke();};
+ const hen=(h,ph)=>{const pk=Math.max(0,Math.sin(t*2.2+ph))*h*.12;ctx.fillStyle="#fff7ea";ctx.beginPath();ctx.ellipse(0,-h*.3,h*.24,h*.18,0,0,6.283);ctx.fill();ctx.beginPath();ctx.arc(h*.18,-h*.5+pk,h*.11,0,6.283);ctx.fill();ctx.fillStyle="#e2453a";ctx.beginPath();ctx.arc(h*.18,-h*.63+pk,h*.055,0,6.283);ctx.fill();};
+ const flower=(h,col,ph)=>{ctx.save();ctx.rotate(Math.sin(t*1.5+ph)*.1);ctx.strokeStyle="#5fae5a";ctx.lineWidth=Math.max(1,h*.05);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-h*.6);ctx.stroke();ctx.fillStyle=col;for(let k=0;k<5;k++){const a=k*1.2566;ctx.beginPath();ctx.arc(Math.cos(a)*h*.1,-h*.6+Math.sin(a)*h*.1,h*.08,0,6.283);ctx.fill();}ctx.restore();};
+ const fams=[[-.36,"Catalina",["#b04a8a","#e07a5f","#ffd166"]],[0,"Lukas",["#3c7d6a","#f2a65a","#4fc1a6"]],[.36,"Miguel",["#c9772e","#7a5fc0","#f28fb3"]]];
+ const items=[];fams.forEach((f,fi)=>{f[2].forEach((c,i)=>{items.push([f[0],(i-1)*A*.42,"p",i?A*.58:A,c,["#3a2418","#4a3020","#2a1d15"][i],fi*2+i]);});});
+ items.push([-.36,-A*1.2,"d",A*.55,"#c58a4f",0],[-.36,A*1.1,"f",A*.7,"#ff7aa8",1],[-.18,-A*.3,"h",A*.5,0],[-.18,A*.3,"h",A*.44,2],[-.18,A*.9,"f",A*.6,"#ffd84a",2],[0,-A*1.1,"f",A*.65,"#ff6b6b",4],[0,A*1.1,"d",A*.5,"#3a2a1e",5],[.18,-A*.4,"f",A*.6,"#ff9ec7",6],[.18,A*.3,"h",A*.48,4],[.36,A*1.2,"d",A*.52,"#e3c39a",8],[.36,-A*1.2,"f",A*.62,"#a98bff",7]);
+ items.forEach(it=>{const [x,y,g]=pos(it[0],it[1]);ctx.save();ctx.translate(x,y);ctx.rotate(g);if(it[2]==="p")pers(it[3],it[4],it[5],it[6]);else if(it[2]==="d")dog(it[3],it[4],it[5]);else if(it[2]==="h")hen(it[3],it[4]);else flower(it[3],it[4],it[5]);ctx.restore();});
+ ctx.font=`600 ${Math.max(11,A*.3)}px Figtree, sans-serif`;ctx.textAlign="center";
+ fams.forEach((f,fi)=>{const [x,y,g]=pos(f[0],0);ctx.save();ctx.translate(x,y);ctx.rotate(g);ctx.fillStyle="rgba(255,255,255,.9)";ctx.fillText(f[1],0,A*.45);const ph=(t*.28+fi/3)%1;ctx.fillStyle=`rgba(255,140,170,${(1-ph)*.9})`;ctx.font=`${Math.max(11,A*.38)}px Georgia, serif`;ctx.fillText("♥",Math.sin(t+fi)*6,-A*1.2-ph*A*2);ctx.font=`600 ${Math.max(11,A*.3)}px Figtree, sans-serif`;ctx.restore();});}
+function frame(now){const t=(now-t0)/1000;
+ ctx.fillStyle="rgba(5,6,15,.38)";ctx.fillRect(0,0,W,H);
+ const cr=ctx.createRadialGradient(W/2,0,0,W/2,0,Math.max(W,H)*.55);cr.addColorStop(0,`rgba(255,244,205,${.35+.05*Math.sin(t)})`);cr.addColorStop(1,"rgba(255,244,205,0)");ctx.fillStyle=cr;ctx.fillRect(0,0,W,H);
+ for(const s of stars){s.x-=s.s;if(s.x<0)s.x=W;ctx.globalAlpha=s.a*(.6+.4*Math.sin(t*2+s.y));ctx.fillStyle="#fff";ctx.fillRect(s.x,s.y,s.r,s.r);}ctx.globalAlpha=1;
+ ctx.fillStyle="rgba(255,246,208,.85)";ctx.font="italic 13px Fraunces, Georgia, serif";ctx.textAlign="center";ctx.fillText(T().ui.creator,W/2,22);
+ earth(t);
+ // piano cósmico
+ const pw=Math.min(W*.22,170),px0=W-pw-Math.max(14,W*.03),py0=H*.12+Math.sin(t*.6)*5;
+ ctx.save();ctx.translate(px0,py0);ctx.shadowColor="rgba(140,170,255,.7)";ctx.shadowBlur=18;ctx.fillStyle="rgba(20,22,48,.95)";ctx.strokeStyle="rgba(170,190,255,.8)";ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(pw*.7,-pw*.05);ctx.quadraticCurveTo(pw*1.02,-pw*.02,pw,pw*.12);ctx.lineTo(pw*.95,pw*.2);ctx.lineTo(0,pw*.2);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+ const nk=16,kw=(pw*.62)/nk;for(let k=0;k<nk;k++){const on=Math.max(0,Math.sin(t*2.4-k*.45));ctx.fillStyle=`rgba(${230+25*on|0},240,255,.85)`;ctx.fillRect(k*kw,pw*.2,kw-1,pw*.07);}
+ ctx.fillStyle="rgba(250,246,230,.92)";ctx.fillRect(pw*.06,-pw*.16,pw*.3,pw*.14);ctx.fillStyle="#2a2a50";ctx.font=`600 ${Math.max(9,pw*.06)}px Fraunces, Georgia, serif`;ctx.fillText("Chopin",pw*.21,-pw*.06);
+ ctx.font=`${Math.max(13,pw*.09)}px Georgia, serif`;for(let n=0;n<4;n++){const ph=(t*.35+n/4)%1;ctx.fillStyle=`rgba(255,226,160,${(1-ph)*.9})`;ctx.fillText(n%2?"♪":"♫",pw*(.2+n*.18),-pw*.1-ph*pw*.6);}ctx.restore();
+ // las luces de los papás y Luna
+ const u=t/22,[cx,cy]=path(u),[nx,ny]=path(u+.002),ang=Math.atan2(ny-cy,nx-cx)+Math.PI/2,rad=Math.min(W,H)*.04,tw=t*3.2;
+ const ix=cx+Math.cos(ang)*Math.sin(tw)*rad,iy=cy+Math.sin(ang)*Math.sin(tw)*rad,qx=cx-Math.cos(ang)*Math.sin(tw)*rad,qy=cy-Math.sin(ang)*Math.sin(tw)*rad;
+ const [l0,l1]=path(u-.012),lx=l0+Math.cos(t*5)*rad*.35,ly=l1+Math.sin(t*7)*rad*.35;
+ tI.push([ix,iy]);tP.push([qx,qy]);tL.push([lx,ly]);if(tI.length>70){tI.shift();tP.shift();tL.shift();}
+ const tr=(a,c)=>{for(let i=1;i<a.length;i++){if(Math.abs(a[i][0]-a[i-1][0])>60)continue;const k=i/a.length;ctx.strokeStyle=c.replace("A",(k*.8).toFixed(2));ctx.lineWidth=k*3.2;ctx.beginPath();ctx.moveTo(a[i-1][0],a[i-1][1]);ctx.lineTo(a[i][0],a[i][1]);ctx.stroke();}};
+ tr(tI,"rgba(255,196,107,A)");tr(tP,"rgba(217,155,255,A)");tr(tL,"rgba(255,138,61,A)");
+ const orb=(x,y,c)=>{const g=ctx.createRadialGradient(x,y,0,x,y,18);g.addColorStop(0,"#fff");g.addColorStop(.25,c);g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,18,0,6.283);ctx.fill();};
+ orb(ix,iy,"#ffc46b");orb(qx,qy,"#d99bff");orb(lx,ly,"#ff8a3d");
+ ctx.font="600 12px Figtree, sans-serif";ctx.textAlign="center";ctx.fillStyle="rgba(255,220,170,.95)";ctx.fillText("Ignacio",cx,cy-rad-22);ctx.fillStyle="rgba(232,200,255,.95)";ctx.fillText("Poli",cx,cy+rad+30);ctx.fillStyle="rgba(255,200,160,.9)";ctx.fillText("Luna",lx-26,ly+4);
+ if(!reduce&&vis)requestAnimationFrame(frame);}
+ctx.fillStyle="#05060f";ctx.fillRect(0,0,W,H);
+if(reduce)frame(performance.now()+8000);else{if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(frame);}vis=v;});io.observe(cv);}requestAnimationFrame(frame);}}
+}
+</script>
+<script>
+{/* Música y aviso de novedades */
+const b=document.getElementById("music"),au=document.createElement("audio");au.src="musica/pat2.mp3";au.loop=true;au.preload="none";let on=false;
+const paint=()=>{b.textContent=on?T().ui.musicOff:T().ui.music;b.setAttribute("aria-pressed",String(on));};
+window.reMusic=paint;au.addEventListener("play",()=>{on=true;paint();});au.addEventListener("pause",()=>{on=false;paint();});
+b.addEventListener("click",()=>{if(au.paused){const p=au.play();if(p&&p.catch)p.catch(()=>{on=false;paint();});}else au.pause();});
+const n=document.getElementById("news");let h=null;const hide=()=>{clearTimeout(h);n.classList.remove("on");setTimeout(()=>{n.hidden=true;},800);};
+setTimeout(()=>{n.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add("on")));h=setTimeout(hide,10000);},900);
+document.getElementById("news-x").addEventListener("click",hide);
+}
+</script>
+<script>
+{const box=document.getElementById("clara-box"),btn=document.getElementById("clara-btn"),log=document.getElementById("clara-log"),qs=document.getElementById("clara-qs");
+function add(c,t,st){const m=document.createElement("div");m.className="msg "+c;m.textContent=t;if(st!==undefined){const b=document.createElement("button");b.type="button";b.className="to";b.textContent=T().ui.seeIn;b.addEventListener("click",()=>{if(window.goSt)goSt(st);});m.appendChild(document.createElement("br"));m.appendChild(b);}log.appendChild(m);log.scrollTop=log.scrollHeight;}
+function build(){log.innerHTML="";qs.innerHTML="";add("b",T().ui.hello);let last="";T().qa.forEach(x=>{if(x[0]!==last){const h=document.createElement("div");h.className="gh";h.textContent=x[0];qs.appendChild(h);last=x[0];}const b=document.createElement("button");b.type="button";b.textContent=x[1];b.addEventListener("click",()=>{add("u",x[1]);setTimeout(()=>add("b",x[2],x[3]),250);b.disabled=true;});qs.appendChild(b);});}
+window.reClara=build;build();
+const open=v=>{box.hidden=!v;btn.setAttribute("aria-expanded",String(v));btn.hidden=v;};
+btn.addEventListener("click",()=>open(true));document.getElementById("ask").addEventListener("click",()=>open(true));
+document.getElementById("clara-x").addEventListener("click",()=>{open(false);btn.focus();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)open(false);});
+applyLang(window.LANG||"es");}
+</script>
+<script>
+{const V={es:["Antes de todo: Villaseca","La casona de adobe de 1890 en Buin, donde se casaron los papás y crecieron los tres niños.","Ver los primeros años →","El blog de Villaseca"],en:["Before it all: Villaseca","The 1890 adobe manor house in Buin, where Mom and Dad got married and the three children grew up.","See the early years →","The Villaseca blog"],fr:["Avant tout : Villaseca","La grande maison d’adobe de 1890 à Buin, où papa et maman se sont mariés et où les trois enfants ont grandi.","Voir les premières années →","Le blog de Villaseca"]};
+const f=()=>{const v=V[window.LANG]||V.es;["v-h","v-p","v-a","v-b"].forEach((id,i)=>{document.getElementById(id).textContent=v[i];});};
+const G=["jalna","cena","comedor","living","medicina","maraton","montreal","barcelona","pascal","cafe","luna-mesa"],TALL={jalna:1,comedor:1,medicina:1,maraton:1};
+const GC={es:{k:"En Canadá",h:"La familia hoy",p:"Momentos de los últimos años: la casa de Jalna, las cenas, las celebraciones y Luna siempre presente.",c:{jalna:"Todos juntos en Jalna",cena:"Cena en familia",comedor:"Alrededor de la mesa",living:"En el living de Jalna",medicina:"Faculté de médecine, Universidad de Ottawa",cafe:"Un café juntos",["luna-mesa"]:"Ignacio y Luna, conversando en la mesa",montreal:"A Montreal, en lancha",barcelona:"Barcelona, en bicicleta",pascal:"Con Pascal",maraton:"La maratón de Miguel"}},
+en:{k:"In Canada",h:"The family today",p:"Moments from recent years: the Jalna house, dinners, celebrations and Luna always there.",c:{jalna:"All together at Jalna",cena:"Family dinner",comedor:"Around the table",living:"In the Jalna living room",medicina:"Faculty of Medicine, University of Ottawa",cafe:"A coffee together",["luna-mesa"]:"Ignacio and Luna, chatting at the table",montreal:"To Montreal, by boat",barcelona:"Barcelona, by bike",pascal:"With Pascal",maraton:"Miguel’s marathon"}},
+fr:{k:"Au Canada",h:"La famille aujourd’hui",p:"Des moments de ces dernières années : la maison de Jalna, les repas, les fêtes et Luna toujours là.",c:{jalna:"Tous ensemble à Jalna",cena:"Dîner en famille",comedor:"Autour de la table",living:"Dans le salon de Jalna",medicina:"Faculté de médecine, Université d’Ottawa",cafe:"Un café ensemble",["luna-mesa"]:"Ignacio et Luna, en pleine conversation à table",montreal:"Vers Montréal, en bateau",barcelona:"Barcelone, à vélo",pascal:"Avec Pascal",maraton:"Le marathon de Miguel"}}};
+const g=()=>{const v=GC[window.LANG]||GC.es;document.getElementById("fg-k").textContent=v.k;document.getElementById("fg-h").textContent=v.h;document.getElementById("fg-p").textContent=v.p;document.getElementById("fgal").innerHTML=G.map(k=>`<figure><img class="${TALL[k]?"tall":""}" src="fotos/${k}.jpg" alt="${v.c[k]}" loading="lazy"><figcaption>${v.c[k]}</figcaption></figure>`).join("");};
+const o=window.applyLang;if(o)window.applyLang=l=>{o(l);f();g();};f();g();}
+</script>
+</body>
+</html>
+
+</body></html>
