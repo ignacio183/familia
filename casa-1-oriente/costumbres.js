@@ -2,7 +2,7 @@
    El contexto es general (historia de la vida doméstica en Chile); lo propio de la casa sale de los recuerdos de Marcelo.
    Las palabras clave de cada pieza abren una ficha dentro de la página, nunca un buscador. */
 (function(){
-const SITE="https://claude.ai/artifact/H6KUVyEQdHxB19tqABf1Zw";
+const SITE="../arbol-genealogico-fernandez/";
 const C=[
 {id:"carnivora",kind:"obj",rooms:["27 y 28"],
  terms:{es:["planta carnívora"],en:["carnivorous plant"],fr:["plante carnivore"]},
